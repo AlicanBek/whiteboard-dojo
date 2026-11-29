@@ -2459,3 +2459,16 @@ a.door .door-buttons {
         margin-top: 2.5rem;
     }
 }
+
+/* Privacy, Terms and Cookie settings under the copyright line */
+.footer-legal {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+}
+.footer-legal .footer-link {
+    color: var(--text-muted);
+}
+.footer-legal .footer-link {
+    display: inline;
+    padding: 0;
+}

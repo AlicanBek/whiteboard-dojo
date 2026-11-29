@@ -1,24 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js): loads only on the live site, so local testing is never counted -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      if (/(^|\.)whiteboarddojo\.com$/.test(location.hostname)) {
-        var gaScript = document.createElement('script');
-        gaScript.async = true;
-        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZWR4FHPSWG';
-        document.head.appendChild(gaScript);
-        gtag('js', new Date());
-        gtag('config', 'G-ZWR4FHPSWG');
-      }
-      // Any element with data-track="name" reports a cta_click event when clicked.
-      document.addEventListener('click', function (e) {
-        var el = e.target.closest && e.target.closest('[data-track]');
-        if (el) gtag('event', 'cta_click', { cta: el.getAttribute('data-track'), page_path: location.pathname });
-      });
-    </script>
+    <!-- Analytics: Cloudflare (cookieless) for everyone, Google Analytics only after Accept -->
+    <script src="../js/consent.js"></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,8 +40,8 @@
       "headline": "Free Collaborative Whiteboard: Draw Together Live, No Sign-Up",
       "description": "Draw on the same online whiteboard in real time with up to 10 people. Share a link, no accounts, end-to-end encrypted. How live sessions work and what they are good for.",
       "image": "https://www.whiteboarddojo.com/images/docs/live-session.png",
-      "datePublished": "2026-11-30",
-      "dateModified": "2026-11-30",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": "https://www.whiteboarddojo.com/docs/free-collaborative-whiteboard",
       "author": {
         "@type": "Organization",
