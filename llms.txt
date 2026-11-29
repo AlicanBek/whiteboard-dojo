@@ -30,6 +30,8 @@ Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whitebo
 - [Whiteboard](https://www.whiteboarddojo.com/whiteboard/): the free online whiteboard
 - [Editable diagrams from any AI](https://www.whiteboarddojo.com/ai/): how diagram links work, with examples
 - [Free collaborative whiteboard](https://www.whiteboarddojo.com/docs/free-collaborative-whiteboard): live sessions with a share link, no accounts
+- [Free flowchart maker](https://www.whiteboarddojo.com/docs/free-flowchart-maker): draw flowcharts by hand or have AI draft them
+- [Remote whiteboard interview](https://www.whiteboarddojo.com/docs/remote-whiteboard-interview): run interviews on a shared board with no sign-up for candidates
 - [Dojo](https://www.whiteboarddojo.com/dojo/): whiteboard challenge generator with 150 design prompts and a timer
 - [Design challenge prompts](https://www.whiteboarddojo.com/docs/design-challenge-prompts): 50 prompts by level
 - [Free Miro alternatives](https://www.whiteboarddojo.com/docs/free-miro-alternatives): honest comparison of free whiteboards

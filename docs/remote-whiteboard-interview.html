@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Analytics: Cloudflare (cookieless) for everyone, Google Analytics only after Accept -->
+    <script src="../js/consent.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A practical guide to remote whiteboard interviews: pick a prompt, send one link, and work on the same board in real time. Free, encrypted, and the candidate never signs up.">
+    <meta name="keywords" content="remote whiteboard interview, online whiteboard interview, virtual whiteboard interview, design interview whiteboard, remote design challenge, whiteboard interview tool">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.whiteboarddojo.com/docs/remote-whiteboard-interview">
+    <meta property="og:title" content="How to Run a Remote Whiteboard Interview (No Sign-Up for Candidates) - Whiteboard Dojo">
+    <meta property="og:description" content="A practical guide to remote whiteboard interviews: pick a prompt, send one link, and work on the same board in real time. Free, encrypted, and the candidate never signs up.">
+    <meta property="og:image" content="https://www.whiteboarddojo.com/images/docs/live-session.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.whiteboarddojo.com/docs/remote-whiteboard-interview">
+    <meta property="twitter:title" content="How to Run a Remote Whiteboard Interview (No Sign-Up for Candidates) - Whiteboard Dojo">
+    <meta property="twitter:description" content="A practical guide to remote whiteboard interviews: pick a prompt, send one link, and work on the same board in real time. Free, encrypted, and the candidate never signs up.">
+    <meta property="twitter:image" content="https://www.whiteboarddojo.com/images/docs/live-session.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.whiteboarddojo.com/docs/remote-whiteboard-interview">
+
+    <title>How to Run a Remote Whiteboard Interview (No Sign-Up for Candidates) - Whiteboard Dojo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Run a Remote Whiteboard Interview (No Sign-Up for Candidates)",
+      "description": "A practical guide to remote whiteboard interviews: pick a prompt, send one link, and work on the same board in real time. Free, encrypted, and the candidate never signs up.",
+      "image": "https://www.whiteboarddojo.com/images/docs/live-session.png",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://www.whiteboarddojo.com/docs/remote-whiteboard-interview",
+      "author": {
+        "@type": "Organization",
+        "name": "Whiteboard Dojo",
+        "url": "https://www.whiteboarddojo.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Whiteboard Dojo",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.whiteboarddojo.com/images/logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the candidate need an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They open the link you send and they're on the board. They can type their name so it shows next to their cursor, but even that is optional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can more than one interviewer join?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Up to 10 people can be in one session, so a panel of two or three interviewers plus the candidate fits easily."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the session private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Sessions are end-to-end encrypted. The key is in the link, never reaches our server, and the relay that passes changes between you stores nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep the board after the interview?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every person in the session keeps a copy in their own browser. Save it as a file or export an image for your hiring notes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with Zoom, Google Meet or Teams?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Run the video call as usual and keep the whiteboard open in a browser tab next to it. Nothing needs to be installed in the call."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="../" class="logo">
+                <img src="../images/logo.svg" alt="Whiteboard Dojo Logo" class="logo-image">
+                <span class="logo-text">Whiteboard Dojo</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../whiteboard/" class="nav-link nav-cta" data-track="nav_whiteboard">Open whiteboard</a></li>
+                <li><a href="../dojo/" class="nav-link" data-track="nav_dojo">Dojo</a></li>
+                <li><a href="./" class="nav-link" data-track="nav_docs">Docs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="doc-container">
+        <div class="doc-header">
+            <h1 class="doc-title">How to Run a Remote Whiteboard Interview (No Sign-Up for Candidates)</h1>
+            <p class="doc-meta">Send one link, work on the same board, and skip the account setup</p>
+        </div>
+
+        <div class="doc-content">
+            <p>Remote whiteboard interviews usually start with a small mess: the candidate has to create an account on your whiteboard tool, wait for an invite, or learn an interface in the first five minutes. That time is better spent on the problem. With Whiteboard Dojo, you send one link and you're both on the same board. The candidate doesn't sign up for anything.</p>
+
+            <figure class="doc-figure">
+                <img src="../images/docs/live-session.png" width="1440" height="860" loading="lazy" alt="An interviewer and a candidate building a flow on the same whiteboard, with the candidate's cursor and name visible">
+                <figcaption>Interviewer and candidate on the same board. You see their cursor and name as they work.</figcaption>
+            </figure>
+
+            <h2>Before the interview</h2>
+            <ol>
+                <li><strong>Pick a prompt that fits the role.</strong> The <a href="../dojo/">Dojo</a> has 150 prompts across product, marketing, sales, operations and data, sorted by level. If you write your own, <a href="designing-effective-hiring-challenges">Designing Effective Challenges for Hiring</a> covers what makes a good one.</li>
+                <li><strong>Decide on the time.</strong> 30 to 45 minutes is typical for a design whiteboard round. Leave room for questions at the start and discussion at the end.</li>
+                <li><strong>Agree on what you're assessing.</strong> Write down three or four criteria before you meet anyone, so every candidate is judged the same way. <a href="evaluating-performance-making-decisions">Evaluating Performance and Making Decisions</a> has a scorecard you can adapt.</li>
+                <li><strong>Do a two-minute test.</strong> Open a session with a colleague the day before so you know where everything is.</li>
+            </ol>
+
+            <h2>Set up the board in a minute</h2>
+            <ol>
+                <li>In the <a href="../dojo/">Dojo</a>, choose the prompt and click <strong>Go to Whiteboard</strong>. The board opens with the brief on a card and a timer on your screen. You can also start from a <a href="../whiteboard/">blank board</a> and write the brief yourself.</li>
+                <li>Click <strong>Share</strong>, type your name and click <strong>Start session</strong>.</li>
+                <li>Click <strong>Copy link</strong> and paste it into the meeting chat when the interview starts, or into the calendar invite.</li>
+            </ol>
+            <p>The candidate opens the link, sees the brief and can start drawing right away. The timer runs on your screen, so tell them how long they have and give a heads-up near the end.</p>
+
+            <h2>A simple 45-minute structure</h2>
+            <div class="doc-table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Minutes</th><th>What happens</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0 to 5</td><td>Introductions, how the session works, and a reminder that thinking out loud matters more than a polished drawing</td></tr>
+                        <tr><td>5 to 10</td><td>The candidate reads the brief and asks clarifying questions</td></tr>
+                        <tr><td>10 to 35</td><td>They sketch and talk you through it. You ask follow-up questions</td></tr>
+                        <tr><td>35 to 45</td><td>They summarise, you discuss trade-offs, and they ask you questions</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>During the interview</h2>
+            <ul>
+                <li><strong>Let the candidate own the board.</strong> Point instead of drawing. Press <kbd>K</kbd> for the laser pointer to highlight something without changing it.</li>
+                <li><strong>Keep your notes elsewhere.</strong> Everyone in the session sees the whole board, so write your scoring notes in your own document.</li>
+                <li><strong>Ask about decisions, not drawing skills.</strong> "Why this flow?" and "What would you cut if you had half the time?" tell you more than neat boxes. <a href="running-interview-challenge">Running the Interview Challenge</a> has more questions to use.</li>
+                <li><strong>Don't worry about the connection.</strong> If someone drops, they reconnect on their own and catch up with the board.</li>
+            </ul>
+
+            <h2>After the interview</h2>
+            <ul>
+                <li>Export the board as an image (<strong>Export image</strong> in the menu) and attach it to the candidate's notes, or keep the file with <strong>Save to…</strong>.</li>
+                <li>Score against your criteria while it's fresh, before you talk to the other interviewers.</li>
+                <li>Click <strong>Share</strong> and <strong>Stop session</strong> when you're done. Your copy of the board stays in your browser.</li>
+            </ul>
+            <p>For the debrief, <a href="team-assessment-after-challenge">Team Assessment After the Challenge</a> covers how to compare notes without anchoring on the loudest opinion.</p>
+
+            <h2>If you're the candidate</h2>
+            <p>The best preparation is the real format. Pick a prompt in the <a href="../dojo/">Dojo</a>, start a live session and ask a friend to play interviewer for 30 minutes. <a href="whiteboard-challenge-fundamentals">Whiteboard Challenge Fundamentals</a> explains how to approach the prompt itself.</p>
+
+            <h2>Common questions</h2>
+            <h3>Does the candidate need an account?</h3>
+            <p>No. They open the link you send and they're on the board. They can type their name so it shows next to their cursor, but even that is optional.</p>
+            <h3>Can more than one interviewer join?</h3>
+            <p>Yes. Up to 10 people can be in one session, so a panel of two or three interviewers plus the candidate fits easily.</p>
+            <h3>Is the session private?</h3>
+            <p>Yes. Sessions are end-to-end encrypted. The key is in the link, never reaches our server, and the relay that passes changes between you stores nothing.</p>
+            <h3>Can I keep the board after the interview?</h3>
+            <p>Yes. Every person in the session keeps a copy in their own browser. Save it as a file or export an image for your hiring notes.</p>
+            <h3>Does it work with Zoom, Google Meet or Teams?</h3>
+            <p>Yes. Run the video call as usual and keep the whiteboard open in a browser tab next to it. Nothing needs to be installed in the call.</p>
+
+            <div class="doc-cta">
+                <p>Pick a prompt and send the candidate a link. Nobody needs an account.</p>
+                <a href="../dojo/" class="doc-link-btn" data-track="interview_cta_dojo">Pick a challenge</a>
+                <a href="../whiteboard/" class="doc-link-btn secondary" data-track="interview_cta_board">Open a blank board</a>
+            </div>
+        </div>
+
+        <div class="doc-links">
+            <a href="./" class="doc-link-btn secondary">← Back to Docs</a>
+            <a href="running-interview-challenge" class="doc-link-btn">Next Article →</a>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+    <script src="../js/footer.js"></script>
+</body>
+</html>

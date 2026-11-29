@@ -50,7 +50,12 @@ export async function diagramElements(source) {
     import("@excalidraw/mermaid-to-excalidraw"),
     import("@excalidraw/excalidraw"),
   ]);
-  const { elements, files } = await parseMermaidToExcalidraw(source);
+  // Mermaid sizes each box around its text. Measuring with the board's own font keeps
+  // longer labels from wrapping mid-word inside shapes that came out too narrow.
+  const { elements, files } = await parseMermaidToExcalidraw(source, {
+    fontFamily: "Nunito",
+    themeVariables: { fontFamily: "Nunito" },
+  });
   return {
     elements: convertToExcalidrawElements(elements.map(restyle), { regenerateIds: true }),
     files: files || {},
