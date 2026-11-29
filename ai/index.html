@@ -61,6 +61,14 @@
     },
     {
       "@type": "Question",
+      "name": "Is there an MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add https://mcp.whiteboarddojo.com/mcp as a remote MCP server in Claude, Claude Code, Cursor or any MCP client. It has one tool, create_diagram_board, which turns Mermaid into a Whiteboard Dojo link. It's free and stores nothing."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Is it free?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -131,6 +139,17 @@
                 <li>Each link opens as a new board in the visitor's browser, so opening it twice gives two copies.</li>
             </ul>
 
+            <h2>Use it as an MCP server</h2>
+            <p>If your assistant supports MCP (Claude, Claude Code, ChatGPT developer mode, Cursor and others), you can add Whiteboard Dojo as a tool. The assistant then makes diagram links on its own whenever you ask for a diagram, without the prompt above. It's free and needs no API key.</p>
+            <p>Server URL:</p>
+            <pre class="doc-code"><code>https://mcp.whiteboarddojo.com/mcp</code></pre>
+            <ul>
+                <li><strong>Claude (claude.ai or the desktop app):</strong> Settings, Connectors, Add custom connector, then paste the URL.</li>
+                <li><strong>Claude Code:</strong> run <code>claude mcp add --transport http whiteboard-dojo https://mcp.whiteboarddojo.com/mcp</code></li>
+                <li><strong>Cursor, VS Code and other clients:</strong> add a remote (Streamable HTTP) MCP server with the URL above.</li>
+            </ul>
+            <p>The server has one tool, <code>create_diagram_board</code>. It takes Mermaid code and an optional title and returns the link. It stores nothing: the diagram only exists in the link and in your browser.</p>
+
             <h2>What happens when you open a link</h2>
             <ol>
                 <li>The whiteboard reads the diagram from the link. Because it's after the <code>#</code>, it never reaches our server.</li>
@@ -146,6 +165,8 @@
             <p>No. The diagram is in the part of the link after the #, which browsers never send to a server. It opens straight into your browser and is saved there as a new board.</p>
             <h3>Which diagrams work?</h3>
             <p>Flowcharts, sequence diagrams and class diagrams become real, editable shapes and arrows. Other Mermaid types, like pie charts or Gantt charts, open as an image you can place and annotate.</p>
+            <h3>Is there an MCP server?</h3>
+            <p>Yes. Add <code>https://mcp.whiteboarddojo.com/mcp</code> as a remote MCP server in Claude, Claude Code, Cursor or any MCP client. It has one tool, <code>create_diagram_board</code>, which turns Mermaid into a Whiteboard Dojo link. It's free and stores nothing.</p>
             <h3>Is it free?</h3>
             <p>Yes. There's no account, no paid plan and no limit on how many diagrams you open.</p>
             <h3>Can I edit the diagram with someone else?</h3>

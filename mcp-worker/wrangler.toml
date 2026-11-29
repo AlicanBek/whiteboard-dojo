@@ -1,0 +1,7 @@
+# Remote MCP server: gives AI assistants a tool that turns Mermaid into a Whiteboard Dojo
+# link. Stateless, stores nothing, and runs on the Workers Free plan.
+name = "whiteboard-dojo-mcp"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "mcp.whiteboarddojo.com", custom_domain = true }]

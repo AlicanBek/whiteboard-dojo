@@ -19,6 +19,12 @@ Example (a signup flow):
 
 https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20LR%0A%20%20A%5BLanding%20page%5D%20--%3E%20B%7BSigned%20up%3F%7D%0A%20%20B%20--%20Yes%20--%3E%20C%5BOnboarding%20checklist%5D%0A%20%20B%20--%20No%20--%3E%20D%5BSign%20up%20form%5D%0A%20%20D%20--%3E%20C&title=Signup%20flow
 
+## MCP server
+
+Remote MCP server (Streamable HTTP, no auth, free): https://mcp.whiteboarddojo.com/mcp
+Tool: create_diagram_board(mermaid: string, title?: string) returns the editable board link.
+Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whiteboarddojo.com/mcp
+
 ## Pages
 
 - [Whiteboard](https://www.whiteboarddojo.com/whiteboard/): the free online whiteboard
