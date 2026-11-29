@@ -467,6 +467,25 @@ export default function App() {
 
   const importBoard = useCallback(() => fileInput.current?.click(), []);
 
+  // Downloads the whole board, images included, as one file. "Open board from file"
+  // reads it back as a new board, on this browser or any other.
+  const saveBoardToFile = useCallback(() => {
+    if (!api) return;
+    const json = serializeAsJSON(api.getSceneElements(), api.getAppState(), api.getFiles(), "local");
+    const name = (boards.find((b) => b.id === current?.id)?.title || "Untitled board")
+      .replace(/[\\/:*?"<>|]+/g, " ")
+      .trim();
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${name || "board"}.excalidraw`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    track("board_saved_to_file");
+  }, [api, boards, current]);
+
   const onRename = useCallback(async (id, title) => {
     await renameBoard(id, title.trim() || "Untitled board");
     refreshBoards();
@@ -536,9 +555,10 @@ export default function App() {
         <MainMenu>
           <MainMenu.Item onSelect={newBoard}>New board</MainMenu.Item>
           <MainMenu.Item onSelect={toggleBoards}>My boards</MainMenu.Item>
-          <MainMenu.Item onSelect={importBoard}>Import board…</MainMenu.Item>
           <MainMenu.Item onSelect={() => setLiveDialog(true)}>{live ? "Live session" : "Start live session…"}</MainMenu.Item>
-          <MainMenu.DefaultItems.Export />
+          <MainMenu.Separator />
+          <MainMenu.Item onSelect={saveBoardToFile}>Save board to file</MainMenu.Item>
+          <MainMenu.Item onSelect={importBoard}>Open board from file…</MainMenu.Item>
           <MainMenu.DefaultItems.SaveAsImage />
           <MainMenu.Separator />
           {challenge?.hidden && (
@@ -580,13 +600,13 @@ export default function App() {
                 Get a challenge
               </WelcomeScreen.Center.MenuItemLink>
               <WelcomeScreen.Center.MenuItem onSelect={importBoard} icon={<UploadIcon />}>
-                Import a board
+                Open a saved board
               </WelcomeScreen.Center.MenuItem>
               <WelcomeScreen.Center.MenuItemHelp />
             </WelcomeScreen.Center.Menu>
             <p className="wd-welcome-tips">
-              Pick a tool above or press 1 to 9 · Drop images straight onto the canvas · Boards save automatically in
-              this browser
+              Pick a tool above or press 1 to 9 · Drop images straight onto the canvas · Boards save in this browser,
+              or save one to a file from the menu
             </p>
           </WelcomeScreen.Center>
         </WelcomeScreen>
