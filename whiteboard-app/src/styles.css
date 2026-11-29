@@ -112,6 +112,13 @@ html, body, #root, .wd-app {
 .excalidraw .welcome-screen-menu-item__text { font-family: var(--wd-font-ui); font-weight: 500; }
 .excalidraw .welcome-screen-menu-item__shortcut { font-family: var(--wd-font-ui); }
 
+/* "Start drawing" is the main action, so it reads stronger than the rest */
+.excalidraw .welcome-screen-menu-item.wd-welcome-start,
+.excalidraw .welcome-screen-menu-item.wd-welcome-start .welcome-screen-menu-item__icon {
+  color: var(--wd-brand);
+}
+.excalidraw .welcome-screen-menu-item.wd-welcome-start .welcome-screen-menu-item__text { font-weight: 600; }
+
 .wd-welcome-tips {
   max-width: 420px;
   margin: 0;

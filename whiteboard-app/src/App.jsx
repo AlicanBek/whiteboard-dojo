@@ -33,7 +33,7 @@ import {
 } from "./challenge.js";
 import BoardsPanel from "./BoardsPanel.jsx";
 import ChallengeTimer from "./ChallengeTimer.jsx";
-import { DiceIcon, UploadIcon } from "./icons.jsx";
+import { DiceIcon, PencilIcon, UploadIcon } from "./icons.jsx";
 import { track } from "./track.js";
 
 const THEME_KEY = "wd-theme";
@@ -319,6 +319,17 @@ export default function App() {
               Sketch, wireframe and practice design challenges on an infinite canvas.
             </WelcomeScreen.Center.Heading>
             <WelcomeScreen.Center.Menu>
+              <WelcomeScreen.Center.MenuItem
+                className="wd-welcome-start"
+                onSelect={() => {
+                  api?.setActiveTool({ type: "freedraw" });
+                  track("start_drawing");
+                }}
+                icon={<PencilIcon />}
+                shortcut="P"
+              >
+                Start drawing
+              </WelcomeScreen.Center.MenuItem>
               <WelcomeScreen.Center.MenuItemLink href="../dojo/" icon={<DiceIcon />}>
                 Get a challenge
               </WelcomeScreen.Center.MenuItemLink>
