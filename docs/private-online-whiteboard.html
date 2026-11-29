@@ -97,10 +97,10 @@
         <div class="doc-content">
             <p>Most online whiteboards want an account before you draw a single box, and then they keep everything you make on their servers. That's fine for team boards. It's less fine when you're sketching an unreleased product, mapping out client work, or just thinking out loud and don't want it stored somewhere you can't see.</p>
 
-            <p>Whiteboard Dojo works the other way around. There's no account, and your boards never leave your browser.</p>
+            <p>Whiteboard Dojo works the other way around. There's no account, your boards are stored only in your browser, and when you want to draw with other people, the live session is end-to-end encrypted.</p>
 
             <h2>How it works</h2>
-            <p>When you draw on the <a href="../whiteboard/">board</a>, every change is saved to your browser's own storage on your device. The website itself is just a set of files. There's no server behind it that could receive your drawings, and no database of boards on our side. We couldn't read your boards if we wanted to.</p>
+            <p>When you draw on the <a href="../whiteboard/">board</a>, every change is saved to your browser's own storage on your device. The website itself is just a set of files. There's no database of boards on our side, and we couldn't read your boards if we wanted to.</p>
             <p>That covers everything on the board: shapes, text, images you drop in, and your shape library. We do use Google Analytics, the way most websites do, to count visits and a few anonymous actions like creating a board or starting a challenge timer. That tells us which parts of the site people use. It never includes anything you draw or write.</p>
 
             <figure class="doc-figure">
@@ -113,7 +113,8 @@
                 <li><strong>No sign-up.</strong> Open the page and start drawing. No email, no password, no trial.</li>
                 <li><strong>No board limits.</strong> Make as many boards as you want and switch between them from <strong>My boards</strong>.</li>
                 <li><strong>Autosave.</strong> Every change is saved as you make it. Close the tab and your board is waiting when you come back.</li>
-                <li><strong>Privacy by default.</strong> Nothing to leak, because nothing is uploaded.</li>
+                <li><strong>Privacy by default.</strong> Nothing to leak, because your boards aren't stored anywhere but your browser.</li>
+                <li><strong>Live sessions.</strong> Share a link and draw together in real time, still with no accounts and end-to-end encryption.</li>
             </ul>
 
             <h2>What you give up</h2>
@@ -121,9 +122,14 @@
             <ul>
                 <li><strong>Your boards live on one device.</strong> A board you made on your laptop won't appear on your phone or another browser.</li>
                 <li><strong>Clearing your browser data deletes them.</strong> If you clear site data or cookies for whiteboarddojo.com, your boards go with it. The same happens when you close a private or incognito window.</li>
-                <li><strong>No live collaboration.</strong> Two people can't edit the same board at once. To share, you send a file or an image.</li>
+                <li><strong>Sessions don't keep a shared copy.</strong> A live session lasts while people are in it. Everyone keeps the board in their own browser afterwards, but there's no shared board in the cloud to come back to.</li>
             </ul>
-            <p>If you need real-time teamwork, a cloud tool is the better fit. Our <a href="free-miro-alternatives">comparison of free Miro alternatives</a> covers the options.</p>
+            <p>If you need a permanent team workspace with comments and permissions, a cloud tool is the better fit. Our <a href="free-miro-alternatives">comparison of free Miro alternatives</a> covers the options.</p>
+
+            <h2>Live sessions stay private too</h2>
+            <p>When you click <strong>Share</strong> and start a live session, the board creates a random room and a random encryption key. Both go into the link you send. The key sits in the part of the link after the <code>#</code>, which browsers never send to a server.</p>
+            <p>Every change is encrypted in your browser before it leaves, passes through our relay, and is decrypted in the other person's browser. The relay only sees scrambled data it has no key for, and it doesn't store anything: when the last person leaves, the room is gone. Each person keeps the board in their own browser. <a href="free-collaborative-whiteboard">More about live sessions</a>.</p>
+            <p>Anyone with the link can join and edit, so share it the way you'd share a document: with the people you mean to invite.</p>
 
             <h2>Back up a board in two clicks</h2>
             <p>For anything you care about, keep a copy as a file. Open the menu, choose <strong>Save to…</strong>, and you'll download a <code>.excalidraw</code> file with everything on the board, images included. It's a plain file you own, so you can put it in a folder, a cloud drive, or an email to yourself.</p>
@@ -138,15 +144,15 @@
             <p>The same file format works in Excalidraw, so you can also open your boards there, or bring Excalidraw drawings here.</p>
 
             <h2>Sharing with someone else</h2>
-            <p>If they only need to look, export an image: <strong>Export image</strong> in the menu gives you a PNG or SVG. If they need to edit, send the <code>.excalidraw</code> file and they can import it. Their copy is their own from then on, so changes won't sync back to you.</p>
+            <p>To work on it together, start a live session from <strong>Share</strong> and send the link. If they only need to look, export an image: <strong>Export image</strong> in the menu gives you a PNG or SVG. If they need their own copy to edit later, send the <code>.excalidraw</code> file and they can import it.</p>
 
             <h2>Common questions</h2>
             <h3>Can you see my boards?</h3>
-            <p>No. They're stored in your browser and never sent to us.</p>
+            <p>No. They're stored in your browser. In a live session, changes pass through our relay encrypted with a key we never receive, so we can't read them there either.</p>
             <h3>Is it really free?</h3>
             <p>Yes. There's no paid plan and no limit on boards.</p>
             <h3>Is it safe for confidential work?</h3>
-            <p>Your boards don't leave your device, so the risks are the same as any file on your computer. Anyone with access to your browser can open them, and any file you save or send is yours to protect.</p>
+            <p>Your boards stay on your device, so the risks are the same as any file on your computer. Anyone with access to your browser can open them, and any file you save or link you share is yours to protect.</p>
             <h3>What happens if I switch browsers?</h3>
             <p>Each browser keeps its own boards. Save the ones you need with <strong>Save to…</strong> and import them in the new browser.</p>
 

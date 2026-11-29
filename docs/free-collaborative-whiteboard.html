@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js): loads only on the live site, so local testing is never counted -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      if (/(^|\.)whiteboarddojo\.com$/.test(location.hostname)) {
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZWR4FHPSWG';
+        document.head.appendChild(gaScript);
+        gtag('js', new Date());
+        gtag('config', 'G-ZWR4FHPSWG');
+      }
+      // Any element with data-track="name" reports a cta_click event when clicked.
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest && e.target.closest('[data-track]');
+        if (el) gtag('event', 'cta_click', { cta: el.getAttribute('data-track'), page_path: location.pathname });
+      });
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Draw on the same online whiteboard in real time with up to 10 people. Share a link, no accounts, end-to-end encrypted. How live sessions work and what they are good for.">
+    <meta name="keywords" content="free collaborative whiteboard, online whiteboard collaboration, collaborative whiteboard no sign up, real time whiteboard, whiteboard share link, remote whiteboard interview">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.whiteboarddojo.com/docs/free-collaborative-whiteboard">
+    <meta property="og:title" content="Free Collaborative Whiteboard: Draw Together Live, No Sign-Up - Whiteboard Dojo">
+    <meta property="og:description" content="Draw on the same online whiteboard in real time with up to 10 people. Share a link, no accounts, end-to-end encrypted. How live sessions work and what they are good for.">
+    <meta property="og:image" content="https://www.whiteboarddojo.com/images/docs/live-session.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.whiteboarddojo.com/docs/free-collaborative-whiteboard">
+    <meta property="twitter:title" content="Free Collaborative Whiteboard: Draw Together Live, No Sign-Up - Whiteboard Dojo">
+    <meta property="twitter:description" content="Draw on the same online whiteboard in real time with up to 10 people. Share a link, no accounts, end-to-end encrypted. How live sessions work and what they are good for.">
+    <meta property="twitter:image" content="https://www.whiteboarddojo.com/images/docs/live-session.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.whiteboarddojo.com/docs/free-collaborative-whiteboard">
+
+    <title>Free Collaborative Whiteboard: Draw Together Live, No Sign-Up - Whiteboard Dojo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Free Collaborative Whiteboard: Draw Together Live, No Sign-Up",
+      "description": "Draw on the same online whiteboard in real time with up to 10 people. Share a link, no accounts, end-to-end encrypted. How live sessions work and what they are good for.",
+      "image": "https://www.whiteboarddojo.com/images/docs/live-session.png",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "mainEntityOfPage": "https://www.whiteboarddojo.com/docs/free-collaborative-whiteboard",
+      "author": {
+        "@type": "Organization",
+        "name": "Whiteboard Dojo",
+        "url": "https://www.whiteboarddojo.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Whiteboard Dojo",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.whiteboarddojo.com/images/logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the collaborative whiteboard free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Live sessions are free, with no paid plan, no trial and no accounts for anyone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do the people I invite need an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They open the link and they're on the board. They can type a name so others see who's who, but even that is optional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many people can join a live session?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 10 people can be in one session at the same time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Whiteboard Dojo see what we draw?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Sessions are end-to-end encrypted. The key is in the part of the link after the #, which browsers never send to a server, so our relay only passes along data it can't read. It also doesn't store anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when the session ends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Everyone keeps the board in their own browser, exactly as it was. There's no shared copy left in the cloud. To pick up later, start a new session from the same board and send a new link."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on a phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Open the link in any modern mobile browser. To start a session from a phone, open the menu and choose Start live session."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="../" class="logo">
+                <img src="../images/logo.svg" alt="Whiteboard Dojo Logo" class="logo-image">
+                <span class="logo-text">Whiteboard Dojo</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../whiteboard/" class="nav-link nav-cta" data-track="nav_whiteboard">Open whiteboard</a></li>
+                <li><a href="../dojo/" class="nav-link" data-track="nav_dojo">Dojo</a></li>
+                <li><a href="./" class="nav-link" data-track="nav_docs">Docs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="doc-container">
+        <div class="doc-header">
+            <h1 class="doc-title">Free Collaborative Whiteboard: Draw Together Live, No Sign-Up</h1>
+            <p class="doc-meta">Send a link, draw on the same board in real time. No accounts, end-to-end encrypted</p>
+        </div>
+
+        <div class="doc-content">
+            <p>Most collaborative whiteboards make everyone sign up before they can draw a single line, and then they keep your boards on their servers. Whiteboard Dojo does it differently: you send a link, people open it, and you're all drawing on the same board. Nobody creates an account, and the session is end-to-end encrypted.</p>
+
+            <figure class="doc-figure">
+                <img src="../images/docs/live-session.png" width="1440" height="860" loading="lazy" alt="Two people building a flow on the same whiteboard in a live session, with the other person's cursor and name visible">
+                <figcaption>A live session: the second person's cursor and name show up on your screen as they draw.</figcaption>
+            </figure>
+
+            <h2>Start a live session in three steps</h2>
+            <ol>
+                <li>Open the <a href="../whiteboard/" data-track="collab_open_board">whiteboard</a> and click <strong>Share</strong> in the top right. On a phone, it's <strong>Start live session</strong> in the menu.</li>
+                <li>Type your name if you like, then click <strong>Start session</strong>.</li>
+                <li>Click <strong>Copy link</strong> and send it in a chat, an email or a calendar invite. Anyone who opens it joins the board.</li>
+            </ol>
+            <p>That's it. There's no workspace to set up and no invite to accept. The person who opens the link gets the whole board as it is right now, and from then on every change shows up for everyone within a fraction of a second.</p>
+
+            <h2>What you get in a session</h2>
+            <ul>
+                <li><strong>Real-time editing.</strong> Shapes, arrows, text, frames and images sync as you draw. Two people can work on different parts of the board at the same time.</li>
+                <li><strong>Live cursors with names.</strong> You see where everyone is pointing, which makes it easy to talk through a board on a call.</li>
+                <li><strong>The full toolset.</strong> Everything that works on your own works in a session: connected arrows, frames, the shape library, dark mode and the keyboard shortcuts.</li>
+                <li><strong>Automatic reconnect.</strong> If someone's connection drops, they rejoin on their own and catch up.</li>
+                <li><strong>Everyone keeps a copy.</strong> Each person's browser saves the board as you go, so nobody loses work when the session ends.</li>
+            </ul>
+
+            <h2>Private by design</h2>
+            <p>When you start a session, your browser creates a random room and a random encryption key, and puts both in the link. The key lives after the <code>#</code> in the link, the part browsers never send to a server.</p>
+            <p>Every change is encrypted in your browser, sent through our relay, and decrypted in the other person's browser. The relay forwards scrambled data it can't read and keeps nothing: there's no database of boards, and when the last person leaves, the room is gone. The <a href="private-online-whiteboard">privacy guide</a> has more on how boards are stored.</p>
+            <p>Anyone with the link can join and edit, so share it the way you'd share a document: with the people you mean to invite.</p>
+
+            <h2>What people use it for</h2>
+            <ul>
+                <li><strong>Remote whiteboard interviews.</strong> Send a candidate the link, pick a prompt from the <a href="../dojo/">Dojo</a>, and watch them think on the same board, with no account for them to create first.</li>
+                <li><strong>Mock interviews with a friend.</strong> Open a challenge, share the link and have a friend play interviewer. It's the closest practice to the real thing. <a href="whiteboard-challenge-fundamentals">Whiteboard Challenge Fundamentals</a> covers how to approach the prompt.</li>
+                <li><strong>Quick team sketches.</strong> Map a flow, a system or a plan during a call without asking everyone to join yet another tool.</li>
+                <li><strong>Workshops and teaching.</strong> Up to 10 people can add ideas to the same board, and the laser pointer (press <kbd>K</kbd>) helps you walk through it.</li>
+                <li><strong>Wireframing together.</strong> One person blocks out screens while another connects the flow. The <a href="free-wireframing-tool">wireframing guide</a> shows the basics.</li>
+            </ul>
+
+            <h2>Good to know</h2>
+            <ul>
+                <li><strong>Up to 10 people per session.</strong> That covers interviews, pairs and small workshops. For a whole department, a cloud tool like Miro is the better fit.</li>
+                <li><strong>No permanent shared board.</strong> A session lasts while people are in it. Everyone keeps their copy afterwards, but there's nothing left on a server to come back to. To continue, start a new session from the same board.</li>
+                <li><strong>Very large images may not sync.</strong> Most screenshots and photos are fine. If an image is too big to send, you'll get a message and everything else keeps syncing.</li>
+            </ul>
+            <p>Comparing options? Our <a href="free-miro-alternatives">guide to free Miro alternatives</a> puts Whiteboard Dojo next to Miro, FigJam, Excalidraw and tldraw.</p>
+
+            <h2>Common questions</h2>
+            <h3>Is the collaborative whiteboard free?</h3>
+            <p>Yes. Live sessions are free, with no paid plan, no trial and no accounts for anyone.</p>
+            <h3>Do the people I invite need an account?</h3>
+            <p>No. They open the link and they're on the board. They can type a name so others see who's who, but even that is optional.</p>
+            <h3>How many people can join a live session?</h3>
+            <p>Up to 10 people can be in one session at the same time.</p>
+            <h3>Can Whiteboard Dojo see what we draw?</h3>
+            <p>No. Sessions are end-to-end encrypted. The key is in the part of the link after the #, which browsers never send to a server, so our relay only passes along data it can't read. It also doesn't store anything.</p>
+            <h3>What happens when the session ends?</h3>
+            <p>Everyone keeps the board in their own browser, exactly as it was. There's no shared copy left in the cloud. To pick up later, start a new session from the same board and send a new link.</p>
+            <h3>Does it work on a phone?</h3>
+            <p>Yes. Open the link in any modern mobile browser. To start a session from a phone, open the menu and choose Start live session.</p>
+
+            <div class="doc-cta">
+                <p>Start a live session now. Nobody needs an account.</p>
+                <a href="../whiteboard/" class="doc-link-btn" data-track="collab_cta_open_board">Open the whiteboard</a>
+                <a href="../dojo/" class="doc-link-btn secondary" data-track="collab_cta_get_challenge">Get a challenge to practice</a>
+            </div>
+        </div>
+
+        <div class="doc-links">
+            <a href="./" class="doc-link-btn secondary">← Back to Docs</a>
+            <a href="free-miro-alternatives" class="doc-link-btn">Next Article →</a>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+    <script src="../js/footer.js"></script>
+</body>
+</html>
