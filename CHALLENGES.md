@@ -2,209 +2,209 @@
 
 All 150 challenges, organized by category and level. The source of truth is `js/challenges.js`.
 
-Each one reads as a sentence: Design <design> for <for>, to help <toHelp>. Keep them concrete and drawable in about 20 minutes: a real product, a real person, one clear moment. Beginner is one screen or artifact, intermediate a flow with a tension, advanced two sides or a hard constraint.
+Each one reads as a sentence: Design <design> for <for>, to help <toHelp>. Every challenge should end in a picture, not a paragraph: a screen, a poster, a map, a floor plan, a storyboard, a chart. Keep them playful and drawable in about 20 minutes.
 
 ## Product & UX Design
 
 ### Beginner
 
-1. Design a sign-up screen for a running app to help first-time runners get to their first run in under a minute.
-2. Design a fridge-to-dinner screen for a recipe app to help tired parents plan dinner from what is already in the fridge.
-3. Design a profile page for a book swap app to help neighbors see which books they can borrow from each other.
-4. Design a search results screen for a plant shop app to help new plant owners find plants that survive in a dark apartment.
-5. Design a notification settings screen for a meditation app to help stressed workers get reminders that do not feel like nagging.
-6. Design a wishlist for a secondhand furniture app to help bargain hunters hear when a saved item drops in price.
-7. Design a first-day welcome screen for a habit tracker to help new users pick one small habit instead of ten.
-8. Design a daily mood check-in for a journaling app to help teenagers log how they feel without typing a word.
-9. Design a home screen for a smart home app to help grandparents turn on the lights and heating with one tap.
-10. Design a streak celebration screen for a language learning app to help learners feel proud after 30 days in a row.
+1. Design a smartwatch screen for a dog walking app to help owners see how happy their dog is after a walk.
+2. Design a home screen for a plant care app to help forgetful owners see which plant is thirsty today.
+3. Design a pizza builder for a pizza delivery app to help hungry friends build one pizza together.
+4. Design a lock screen widget for a weather app to help cyclists decide if they need a raincoat.
+5. Design an alarm screen for a sleep app to help heavy sleepers actually get out of bed.
+6. Design a boarding pass for an airline app to help first-time flyers find their gate without stress.
+7. Design a recipe step screen for a cooking app to help cooks with messy hands follow along.
+8. Design a game picker for a board game night app to help friends choose a game in under a minute.
+9. Design a ticket machine screen for a train station to help tourists buy a ticket without speaking the language.
+10. Design a profile picker for a family streaming app to help small kids find their own shows without reading.
 
 ### Intermediate
 
-1. Design a checkout flow for a grocery delivery app to help older shoppers with weak eyesight order without help.
-2. Design a shared playlist feature for a music app to help friends on a road trip take turns picking songs.
-3. Design a weekly dashboard for a time tracker for freelancers to help freelancers see which clients are worth keeping.
-4. Design a meal planner for a family nutrition app to help a family with one vegan, one picky eater and one allergy plan a week of dinners.
-5. Design a booking flow for a dog walking app to help busy owners find a trusted walker for tomorrow morning.
-6. Design a reviews and ratings section for a holiday rental site to help travelers trust a place they have never seen.
-7. Design a group trip planner for a travel app to help five friends agree on dates, budget and a destination.
-8. Design a gift finder for a shopping app to help people who are bad at gifts find something thoughtful in five minutes.
-9. Design a volunteer matching screen for a volunteering app to help people offer real skills, like design or cooking, to local charities.
-10. Design a 5-minute lesson player for a learning app to help commuters finish a lesson between two metro stops.
+1. Design a car dashboard for an electric car to help drivers find a charger before the battery runs out.
+2. Design a fridge door screen for a smart family kitchen to help everyone see what is missing before shopping.
+3. Design a festival map for a music festival app to help friends find each other in a crowd of 50,000.
+4. Design an elevator panel for a 60-floor hotel to help guests reach the rooftop bar without getting lost.
+5. Design a self-order kiosk for a burger restaurant to help a group of six order together on one screen.
+6. Design a feeding schedule for a smart cat feeder app to help owners on holiday know their cat ate.
+7. Design a workout screen for a smart rowing machine to help beginners learn good form.
+8. Design a treasure hunt mode for an art museum app to help kids explore paintings like explorers.
+9. Design a slope finder for a ski resort app to help skiers pick slopes that match their level.
+10. Design a parking finder for a city parking app to help drivers find a free spot before they arrive.
 
 ### Advanced
 
-1. Design a shift handover board for a hospital ward app to help day and night nurses pass on patient updates without missing anything.
-2. Design a content moderation queue for a social platform to help moderators decide hard cases fast without burning out.
-3. Design a shared money dashboard for a banking app to help couples split some costs and keep others private.
-4. Design a role-based admin panel for a school management tool to help teachers, parents and principals each see only what they need.
-5. Design an emergency coordination map for a city emergency service to help fire, police and ambulance teams share one picture during a flood.
-6. Design an offline-first field app for a vaccination program to help health workers in villages with no signal record visits and sync later.
-7. Design a recommendations screen for a video streaming app to help viewers see why something was recommended and change it.
-8. Design a consent center for a health records app to help patients choose which doctors and researchers can see their data.
-9. Design a self-checkout kiosk for a supermarket chain to help first-time users finish their shopping without calling staff.
-10. Design an accessibility mode for a ride hailing app to help blind riders request, find and get into the right car.
+1. Design a pilot station for a drone delivery company to help one pilot watch 10 drones at once.
+2. Design a cabin control panel for a space tourism company to help tourists with no training stay safe in orbit.
+3. Design a passenger screen for a self-driving taxi to help nervous riders trust the car.
+4. Design a check-in screen for a family care app for grandparents to help family members check in without being intrusive.
+5. Design a bedside screen for a children's hospital to help kids understand what happens next.
+6. Design a virtual showroom for a furniture brand to help people try a sofa in their own living room.
+7. Design a storm mode for an air traffic control screen to help controllers handle a sudden storm at a small airport.
+8. Design a voice-only shopping flow for a smart speaker to help blind users order groceries without a screen.
+9. Design a game master screen for a tabletop role-playing app to help the host run a session for six players.
+10. Design a control room display for a metro line to help operators handle a delay before platforms get crowded.
 
 ## Marketing & Growth
 
 ### Beginner
 
-1. Design an Instagram post series for a neighborhood bakery to help regulars find out what comes out of the oven each morning.
-2. Design a monthly newsletter for a book club to help members remember the next meeting and actually finish the book.
-3. Design a referral card for a coffee bean subscription to help happy customers invite one friend this month.
-4. Design a content calendar for a small yoga studio to help the owner post three times a week without stress.
-5. Design a testimonial section for a local plumber's website to help first-time visitors trust them enough to call.
-6. Design a slow-morning promotion for a coffee shop loyalty app to help the owner fill empty tables between 9 and 11 am.
-7. Design a photo sharing campaign for a pet food brand to help owners share photos of their pets with the product.
-8. Design a welcome email series for an online guitar course to help new students play their first song in week one.
-9. Design a birthday reward for a skincare subscription box to help customers feel remembered and stay another year.
-10. Design a TikTok video series for a secondhand clothing shop to help Gen Z shoppers discover the shop through outfit videos.
+1. Design a shop window display for a neighborhood bakery to help people walking by come in for a croissant.
+2. Design a poster for a community garden to help neighbors join the first planting day.
+3. Design a coffee cup design for a new coffee chain to help customers post a photo of their cup.
+4. Design a mascot for a recycling app to help kids get excited about sorting trash.
+5. Design a race T-shirt for a city marathon to help runners keep wearing it long after race day.
+6. Design a bottle label for a hot sauce brand to help shoppers spot it on a crowded shelf.
+7. Design a food truck paint job for a taco truck to help hungry people spot it from across the street.
+8. Design an app icon for a meditation app to help stressed people feel calm before the app even opens.
+9. Design a sticker pack for a messaging app to help friends share feelings without words.
+10. Design a menu board for an ice cream shop to help kids pick a flavor without a meltdown.
 
 ### Intermediate
 
-1. Design a launch landing page for a new budgeting app to help visitors understand it in five seconds and start a free trial.
-2. Design a fundraising campaign for an animal shelter to help adopters, donors and volunteers each find their way to help.
-3. Design an invite loop for a group chat app to help each new user bring their whole friend group along.
-4. Design a search content plan for an accounting tool for small businesses to help shop owners find it when they search for tax help.
-5. Design an influencer program for a protein snack startup to help skeptical gym-goers give the product a try.
-6. Design a win-back campaign for a mobile puzzle game to help players who left 30 days ago come back for one more level.
-7. Design a podcast ad for a boutique travel agency to help listeners book a trip they would never plan alone.
-8. Design a contributor program for an open source project to help casual users make their first contribution.
-9. Design a neighborhood launch plan for a grocery delivery app to help the first 1,000 households in a new area place an order.
-10. Design a customer journey map for a credit card for students to help first-time cardholders build good habits and stay.
+1. Design a billboard for a sunscreen brand to help drivers get the message in three seconds.
+2. Design a launch stage for a new phone to help the audience remember one big feature.
+3. Design a pop-up store for a sneaker brand to help visitors line up and post about it.
+4. Design a festival booth for an energy drink to help festival goers stop by and try one.
+5. Design a 5-frame Instagram story for a travel agency to help followers dream about a trip and tap to book.
+6. Design a loyalty card for a small bookshop to help readers come back every month.
+7. Design an adoption campaign for an animal shelter to help people fall in love with one dog and adopt.
+8. Design a bus wrap for a new streaming show to help commuters search for the show that night.
+9. Design an unboxing experience for a snack subscription box to help customers film the moment they open it.
+10. Design a late-night event poster for a science museum to help teenagers spend a Friday night at the museum.
 
 ### Advanced
 
-1. Design a cart recovery flow for an online furniture store to help shoppers who left a sofa in their cart come back and buy it.
-2. Design a growth experiment board for a fintech startup to help the team pick which 5 of 40 ideas to test first.
-3. Design an ambassador program for a developer tools company to help developers who love the product spread it inside their companies.
-4. Design a zero-budget campaign for a climate startup to help a team of two reach 100,000 people without paying for ads.
-5. Design a measurement plan for a consumer app with no tracking cookies to help marketers know which campaigns work while respecting privacy.
-6. Design a rebrand rollout for a 50-year-old family hardware store to help loyal older customers stay while younger ones start coming in.
-7. Design a city expansion playbook for a food delivery startup to help the team launch in 10 new cities on a small budget.
-8. Design a thought leadership plan for a B2B AI startup to help the founder become a voice people quote and invite to speak.
-9. Design a friends challenge campaign for a fitness app with a smartwatch to help friends push each other across the watch, the app and social media.
-10. Design a trend response playbook for a snack brand for Gen Z to help the social team join viral moments within hours without looking forced.
+1. Design a city-wide treasure hunt for a sneaker launch to help fans race across the city to find hidden pairs.
+2. Design a theme park ride for a candy brand to help visitors remember the brand all day.
+3. Design a rebrand for a 50-year-old hardware store to help young people walk in for the first time.
+4. Design a street stunt for a tiny climate startup to help the whole city talk about them with zero ad budget.
+5. Design a halftime show for a soda brand to help viewers still talk about it the next morning.
+6. Design a street campaign for a bike-sharing service to help car drivers try a bike for one week.
+7. Design a try-on filter for a fashion brand to help shoppers try outfits on their phone and share them.
+8. Design a store of the future for a supermarket chain to help families enjoy the weekly shop.
+9. Design a tour merch line for a touring band to help fans in every city get something unique to their city.
+10. Design a character universe for a kids' savings app to help kids keep saving for years.
 
 ## Sales & Pitching
 
 ### Beginner
 
-1. Design a 60-second pitch for a babysitting app for busy parents to help a founder explain the idea to a stranger at a meetup.
-2. Design a demo flow for a to-do list app to help a salesperson show the three features people love most.
-3. Design a cold email for a website builder for restaurants to help restaurant owners agree to a 15-minute call.
-4. Design a discovery call plan for a small branding studio to help the studio learn what a new client really needs.
-5. Design a follow-up email sequence for a freelance web designer to help potential clients still remember them a week after the first chat.
-6. Design a price conversation for a wedding photographer to help the photographer state their price without apologizing.
-7. Design a LinkedIn message for a tech recruiter to help engineers reply instead of ignoring it.
-8. Design a demo booking page for a scheduling tool to help visitors book a demo in two clicks.
-9. Design a referral ask for a real estate agent to help happy buyers introduce friends who are about to move.
-10. Design a market stall pitch for a homemade candle brand to help people walking by stop, smell and buy within a minute.
+1. Design a napkin sketch pitch for a dog walking startup to help an investor get the idea over one coffee.
+2. Design a 3-panel comic for a reusable water bottle to help buyers see the problem it solves.
+3. Design a business card for a tattoo artist to help people remember them after one meeting.
+4. Design a demo storyboard for a robot vacuum to help shoppers see it dodge socks and cables.
+5. Design a market stall setup for a homemade candle brand to help people walking by stop, smell and buy.
+6. Design a before-and-after picture for a home cleaning service to help customers see the difference at a glance.
+7. Design a price board for a car wash to help drivers choose the premium wash.
+8. Design a flyer for a mobile dog grooming van to help owners book a visit right away.
+9. Design a tasting tray for a cheese shop to help shoppers taste and buy their favorite.
+10. Design a one-page poster pitch for a school bake sale to help parents buy a box for the whole class.
 
 ### Intermediate
 
-1. Design a sales deck for an HR software to help a CFO see how it pays for itself within a year.
-2. Design an objection map for a premium online coaching program to help prospects who say "too expensive" see the real value.
-3. Design a battle card for a CRM sales team to help reps answer "why not the cheaper competitor?" with confidence.
-4. Design a value pitch for a custom software agency to help clients compare the price with the cost of doing nothing.
-5. Design a negotiation plan for an office space broker to help the broker close a lease between a landlord and a growing startup.
-6. Design a champion kit for an enterprise sales rep to help an internal fan convince their own boss.
-7. Design a donor pitch for a school meals charity to help donors feel the story and trust the numbers.
-8. Design a pilot proposal for a data consulting firm to help a cautious client say yes to a small 6-week trial.
-9. Design a hospital pitch for a patient scheduling tool to help doctors, nurses and administrators each see what is in it for them.
-10. Design a renewal conversation for a software customer success team to help customers who barely use the product renew and grow.
+1. Design a trade show booth for a drone startup to help visitors stop and watch a live demo.
+2. Design a 30-second ad storyboard for an electric scooter to help commuters picture themselves skipping traffic.
+3. Design a showroom layout for an e-bike shop to help first-time buyers take a test ride.
+4. Design a pitch in 5 sketches for a vertical farm startup to help restaurant owners order fresh greens every week.
+5. Design a demo day stage for a language learning robot to help parents see their kid learning.
+6. Design a comparison graphic for a smart bike helmet to help cyclists see why it is worth the price.
+7. Design a sample kit for a new office chair to help office managers test it with their team.
+8. Design a crowdfunding page for a foldable kayak to help backers trust it will really float.
+9. Design a test drive route map for an electric car dealer to help drivers feel the speed and the silence.
+10. Design a sample box for a small tea brand to help cafes put it on their menu.
 
 ### Advanced
 
-1. Design an account map for a software vendor selling to a large bank to help the team win over 12 decision makers one by one.
-2. Design a seed investor pitch for an early startup raising €2M to help investors believe in the story within 10 slides.
-3. Design a partnership proposal for a booking platform and a hotel chain to help both sides see how they earn more together.
-4. Design a board pitch for a consulting firm to help skeptical board members approve a big reorganization.
-5. Design a market entry playbook for a software company entering Japan to help sales reps adapt their pitch to a different business culture.
-6. Design a new category pitch for a startup selling a kind of product nobody has seen to help prospects realize they have a problem worth solving.
-7. Design a crisis call script for a cybersecurity firm to help a panicked company hire them in the middle of an attack.
-8. Design a public tender plan for a smart traffic light company to help three city departments agree on one joint purchase.
-9. Design a marketplace pitch for a wholesale platform for restaurants to help owners change how they have bought supplies for 20 years.
-10. Design a price increase announcement for a popular design tool to help loyal customers accept a higher price without leaving.
+1. Design an investor pitch in 10 sketches for a startup building floating houses to help investors believe it can really work.
+2. Design a hotel pitch for a robot room service startup to help a hotel chain try it in one hotel.
+3. Design a city council pitch for a rooftop garden company to help councillors approve gardens on top of bus stops.
+4. Design a stadium pitch for a seat delivery food app to help a football club let fans order food to their seat.
+5. Design an airline pitch for a new airplane seat design to help the airline try it on one route.
+6. Design a school pitch for a playground design studio to help principals choose a playground every kid can use.
+7. Design a supermarket pitch for a plant-based cheese brand to help the buyer give it shelf space in 100 stores.
+8. Design a film studio pitch for a new movie monster to help producers fund the movie.
+9. Design a theme park pitch for a new roller coaster to help the park choose it over a cheaper ride.
+10. Design a museum pitch for an interactive dinosaur exhibit to help the director book it for the summer.
 
 ## Strategy & Operations
 
 ### Beginner
 
-1. Design a project timeline for a website redesign to help designers, developers and the client stay on the same page.
-2. Design a support playbook for a five-person support team to help every customer get the same quality answer.
-3. Design a weekly workload board for a small marketing agency to help the team share client work fairly.
-4. Design a meeting format for a remote startup to help the team finish weekly meetings in 30 minutes with clear next steps.
-5. Design an inventory system for a small bookstore to help the owner never run out of bestsellers.
-6. Design a client onboarding checklist for a freelance consultant to help every new project start smoothly.
-7. Design a capacity plan for a 10-person design studio to help the studio get through busy months without burnout.
-8. Design a prioritization matrix for a product team with 50 feature requests to help the team choose what to build next.
-9. Design an opening routine for a small restaurant to help every shift start the same way, whoever opens.
-10. Design a supplier scorecard for a small furniture workshop to help the owner pick reliable wood suppliers.
+1. Design a kitchen layout for a food truck to help two cooks serve 100 tacos an hour.
+2. Design a morning routine chart for a family with three kids to help everyone leave the house on time.
+3. Design a seating plan for a wedding to help guests who do not know each other have fun.
+4. Design a picnic plan for a company picnic for 50 people to help nobody forget the drinks.
+5. Design a shelf layout for a corner shop to help customers find the milk in five seconds.
+6. Design a packing map for a weekend camping trip to help four friends pack without arguing.
+7. Design a chore wheel for a shared flat to help flatmates share the cleaning fairly.
+8. Design a field trip route for a primary school to help teachers keep 30 kids together at the zoo.
+9. Design a party plan for a 7-year-old's birthday to help parents survive two hours with 15 kids.
+10. Design a garden plan for a small balcony to help a beginner grow tomatoes and herbs.
 
 ### Intermediate
 
-1. Design a quarterly goals board for a fast-growing startup to help five teams pull in the same direction.
-2. Design a tool comparison for an operations team choosing a CRM to help the team decide without endless debate.
-3. Design a city launch checklist for a scooter rental company to help the team open in a new city within 30 days.
-4. Design a peak season plan for an online toy shop to help the team get through Black Friday without losing orders.
-5. Design a delivery network sketch for a coffee brand that sells online to help customers get fresh beans while shipping costs drop.
-6. Design a hybrid work policy for an office-first company to help people keep the culture and gain flexibility.
-7. Design a launch day plan for a software company with five departments to help engineering, marketing, sales and support ship on the same day.
-8. Design a customer health score for a B2B subscription company to help account managers spot at-risk customers early.
-9. Design a responsibility chart for a company where people have two managers to help everyone know who decides what.
-10. Design a post-incident review for a payments app after an outage to help the team learn from the outage without blaming anyone.
+1. Design a site map for a 3-day music festival to help 20,000 people move between stages without crushes.
+2. Design a floor plan for a busy brunch restaurant to help waiters serve faster on Sunday mornings.
+3. Design a warehouse layout for an online toy shop to help packers ship every Black Friday order on time.
+4. Design a queue design for a theme park ride to help visitors wait less and enjoy the wait.
+5. Design a delivery route for a bakery with three vans to help bread arrives warm before 8 am.
+6. Design a patient flow for a small hospital emergency room to help the sickest patients are seen first.
+7. Design a match day plan for a football stadium to help 40,000 fans get in before kickoff.
+8. Design a moving day plan for a family moving across the country to help the family and the cat arrive on the same day.
+9. Design an office layout for a 30-person startup to help quiet workers and loud teams both feel at home.
+10. Design a security checkpoint layout for a holiday airport to help families with kids get through calmly.
 
 ### Advanced
 
-1. Design a digital shift plan for a print newspaper to help the newsroom grow online subscribers while print revenue falls.
-2. Design a merger plan for two software companies joining to help teams combine tools, processes and cultures in 100 days.
-3. Design a three-year roadmap for a startup preparing to go public to help leaders balance growth with profitability.
-4. Design a seller rules system for a marketplace with a million sellers to help the platform keep quality high without scaring off small sellers.
-5. Design a cost reset plan for a public company under investor pressure to help leaders cut costs while still funding new bets.
-6. Design an operating model for a company with offices in 30 countries to help teams work the same way despite different labor laws.
-7. Design a net zero plan for a group of factories to help the company cut emissions without stopping production.
-8. Design a response strategy for an old bank facing a mobile-only rival to help the bank fight back with what it already does well.
-9. Design a compliance map for a fintech becoming a bank to help the team meet the rules in five countries at once.
-10. Design an innovation lab model for a large tech company to help small teams take wild bets while staying accountable.
+1. Design a bike station network for a hilly city to help commuters never find their station full.
+2. Design a base layout for the first Mars crew to help six people live and work there for a year.
+3. Design a relief camp for an earthquake zone to help 5,000 people get water, food and shelter.
+4. Design a shooting schedule for a one-week indie film to help the crew finish on time and on budget.
+5. Design a village plan for an Olympic host city to help athletes, fans and locals all get around.
+6. Design a lift network for a growing ski resort to help skiers spend more time skiing than waiting.
+7. Design a kitchen system for a zero-waste restaurant to help the kitchen throw away almost nothing.
+8. Design a timetable for a school with 1,000 students to help students and teachers have fewer clashes.
+9. Design a snow day plan for a city hit by a blizzard to help buses keep running the next morning.
+10. Design a mission timeline for a moon landing to help the crew land, explore and come home safely.
 
 ## Data & Analytics
 
 ### Beginner
 
-1. Design a growth dashboard for a YouTube creator to help the creator see which videos bring new subscribers.
-2. Design a daily sales report for a corner shop to help the owner spot best sellers and slow days.
-3. Design an app review summary for a weather app with 2,000 reviews to help the team find the top three complaints.
-4. Design a website traffic report for a personal portfolio site to help the owner see which projects visitors look at.
-5. Design an expense tracker for a freelancer's business to help the freelancer see where the money goes each month.
-6. Design a post performance report for a local restaurant's Instagram to help the owner learn which posts bring people in.
-7. Design a sign-up funnel for a free ebook landing page to help the marketer see where visitors give up.
-8. Design a satisfaction scorecard for a hair salon to help the owner spot unhappy customers before they leave.
-9. Design a sprint summary for a small product team to help the manager see what is blocked and why.
-10. Design a newsletter report for a growing newsletter to help the writer learn which topics readers open and click.
+1. Design an infographic for a cat's typical day to help cat owners laugh and share it.
+2. Design a coffee chart for an office's week of coffee to help the team crown the biggest coffee drinker.
+3. Design a scoreboard for a family chore competition to help kids see who is winning this week.
+4. Design a progress chart for a 30-day reading challenge to help readers see how far they have come.
+5. Design a weather poster for a seaside holiday town to help tourists pick the best month to visit.
+6. Design a survey chart for a class pizza party to help the teacher order the right pizzas.
+7. Design a step graphic for a walking club to help members compare their weekly steps.
+8. Design a sleep chart for a newborn baby to help tired parents see when the baby actually sleeps.
+9. Design a spending chart for a teenager's pocket money to help teens see where their money goes.
+10. Design a year-in-music poster for a music app to help listeners discover their top artists of the year.
 
 ### Intermediate
 
-1. Design a retention chart for a meal kit subscription to help the team see when and why customers cancel.
-2. Design an A/B test plan for an online shoe store's product page to help the team know which version really sells more.
-3. Design customer segments for a project management tool to help marketers send the right message to each group.
-4. Design a funnel breakdown for a car insurance quote site to help the team find the step where most people quit.
-5. Design a revenue forecast for a growing software company to help the founders plan next year's hiring.
-6. Design a customer value calculator for a razor subscription to help marketers know how much they can spend to win a customer.
-7. Design a feature usage map for a note-taking app to help product managers see which features nobody uses.
-8. Design a seasonality dashboard for a fashion retailer to help buyers order the right stock before each season.
-9. Design a channel contribution report for a marketing team to help the team see which channels really bring customers.
-10. Design an onboarding drop-off analysis for a banking app to help the team fix the step where new users give up.
+1. Design a dashboard for a pizza restaurant to help the owner know when to make more dough.
+2. Design a bike map for a city bike service to help the team see where bikes pile up.
+3. Design a training dashboard for a marathon runner to help runners see if they are ready for race day.
+4. Design a match graphic for a TV football show to help viewers understand why the team lost.
+5. Design an infographic for a zoo's food bill to help visitors see how much an elephant eats in a year.
+6. Design an election night board for a school student election to help students follow the count live.
+7. Design a heat map for a supermarket to help managers see where shoppers spend time.
+8. Design a trip tracker for a family road trip to help kids see how far it is to the beach.
+9. Design a mood chart for a team's week to help the team see how the week really felt.
+10. Design a garden dashboard for a smart greenhouse to help gardeners know when to water and harvest.
 
 ### Advanced
 
-1. Design a churn early warning system for a streaming service to help the retention team reach unhappy subscribers before they cancel.
-2. Design a delivery time predictor for a food delivery app to help customers get honest arrival times, even in the rain.
-3. Design an anomaly alert dashboard for a busy online store to help the on-call team catch problems before customers notice.
-4. Design an experiment readout for a product team that shipped a redesign in December to help leaders tell whether growth came from the redesign or the holidays.
-5. Design a surge pricing model for a ride hailing app to help riders and drivers both find the price fair at rush hour.
-6. Design a fraud review queue for a payments company to help analysts stop fraud without blocking honest customers.
-7. Design a recommendation quality report for a music streaming app to help the team see if recommendations help people discover new artists.
-8. Design a supply and demand dashboard for a freelancer marketplace to help the team balance client demand and freelancer supply.
-9. Design a personalized homepage plan for a news site to help readers get relevant stories without missing the big news of the day.
-10. Design a data quality checklist for a company with 200 data sources to help analysts trust the numbers in every report.
+1. Design a live race map for a city marathon to help organizers spot problems along the route.
+2. Design a data story for a city's air quality over a year to help residents see when and where the air is worst.
+3. Design a control room screen for a music festival to help the team see crowds, queues and weather at once.
+4. Design an interactive tour map for a band's ten years of concerts to help fans explore every city and setlist.
+5. Design a pit wall dashboard for a Formula 1 team to help engineers decide when to pit.
+6. Design a delay map for a busy airport to help travelers understand why their flight is late.
+7. Design a level funnel for a mobile puzzle game to help designers see which level makes players quit.
+8. Design a wildlife tracker for a national park to help rangers follow a wolf pack without disturbing it.
+9. Design a neighborhood dashboard for a city's recycling program to help residents see if their street is improving.
+10. Design a voyage map for a sailing ship crossing the Atlantic to help viewers follow the trip day by day.

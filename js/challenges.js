@@ -1,797 +1,798 @@
 // All Dojo challenges, shared by the home page and the Dojo page.
 //
 // Each one reads as a sentence: Design <design> for <for>, to help <toHelp>.
-// Keep them concrete and drawable in about 20 minutes: a real product, a real person,
-// one clear moment. Beginner is one screen or artifact, intermediate a flow with a
-// tension, advanced two sides or a hard constraint.
+// Every challenge should end in a picture, not a paragraph: a screen, a poster, a map,
+// a floor plan, a storyboard, a chart. Keep them playful and drawable in about
+// 20 minutes. Beginner is one simple thing, intermediate has a few parts, advanced is
+// a whole system or two sides to balance.
 const challenges = {
     "product-ux-design": {
         beginner: [
             {
-                design: "a sign-up screen",
-                for: "a running app",
-                toHelp: "first-time runners get to their first run in under a minute"
-            },
-            {
-                design: "a fridge-to-dinner screen",
-                for: "a recipe app",
-                toHelp: "tired parents plan dinner from what is already in the fridge"
-            },
-            {
-                design: "a profile page",
-                for: "a book swap app",
-                toHelp: "neighbors see which books they can borrow from each other"
-            },
-            {
-                design: "a search results screen",
-                for: "a plant shop app",
-                toHelp: "new plant owners find plants that survive in a dark apartment"
-            },
-            {
-                design: "a notification settings screen",
-                for: "a meditation app",
-                toHelp: "stressed workers get reminders that do not feel like nagging"
-            },
-            {
-                design: "a wishlist",
-                for: "a secondhand furniture app",
-                toHelp: "bargain hunters hear when a saved item drops in price"
-            },
-            {
-                design: "a first-day welcome screen",
-                for: "a habit tracker",
-                toHelp: "new users pick one small habit instead of ten"
-            },
-            {
-                design: "a daily mood check-in",
-                for: "a journaling app",
-                toHelp: "teenagers log how they feel without typing a word"
+                design: "a smartwatch screen",
+                for: "a dog walking app",
+                toHelp: "owners see how happy their dog is after a walk"
             },
             {
                 design: "a home screen",
-                for: "a smart home app",
-                toHelp: "grandparents turn on the lights and heating with one tap"
+                for: "a plant care app",
+                toHelp: "forgetful owners see which plant is thirsty today"
             },
             {
-                design: "a streak celebration screen",
-                for: "a language learning app",
-                toHelp: "learners feel proud after 30 days in a row"
+                design: "a pizza builder",
+                for: "a pizza delivery app",
+                toHelp: "hungry friends build one pizza together"
+            },
+            {
+                design: "a lock screen widget",
+                for: "a weather app",
+                toHelp: "cyclists decide if they need a raincoat"
+            },
+            {
+                design: "an alarm screen",
+                for: "a sleep app",
+                toHelp: "heavy sleepers actually get out of bed"
+            },
+            {
+                design: "a boarding pass",
+                for: "an airline app",
+                toHelp: "first-time flyers find their gate without stress"
+            },
+            {
+                design: "a recipe step screen",
+                for: "a cooking app",
+                toHelp: "cooks with messy hands follow along"
+            },
+            {
+                design: "a game picker",
+                for: "a board game night app",
+                toHelp: "friends choose a game in under a minute"
+            },
+            {
+                design: "a ticket machine screen",
+                for: "a train station",
+                toHelp: "tourists buy a ticket without speaking the language"
+            },
+            {
+                design: "a profile picker",
+                for: "a family streaming app",
+                toHelp: "small kids find their own shows without reading"
             }
         ],
         intermediate: [
             {
-                design: "a checkout flow",
-                for: "a grocery delivery app",
-                toHelp: "older shoppers with weak eyesight order without help"
+                design: "a car dashboard",
+                for: "an electric car",
+                toHelp: "drivers find a charger before the battery runs out"
             },
             {
-                design: "a shared playlist feature",
-                for: "a music app",
-                toHelp: "friends on a road trip take turns picking songs"
+                design: "a fridge door screen",
+                for: "a smart family kitchen",
+                toHelp: "everyone see what is missing before shopping"
             },
             {
-                design: "a weekly dashboard",
-                for: "a time tracker for freelancers",
-                toHelp: "freelancers see which clients are worth keeping"
+                design: "a festival map",
+                for: "a music festival app",
+                toHelp: "friends find each other in a crowd of 50,000"
             },
             {
-                design: "a meal planner",
-                for: "a family nutrition app",
-                toHelp: "a family with one vegan, one picky eater and one allergy plan a week of dinners"
+                design: "an elevator panel",
+                for: "a 60-floor hotel",
+                toHelp: "guests reach the rooftop bar without getting lost"
             },
             {
-                design: "a booking flow",
-                for: "a dog walking app",
-                toHelp: "busy owners find a trusted walker for tomorrow morning"
+                design: "a self-order kiosk",
+                for: "a burger restaurant",
+                toHelp: "a group of six order together on one screen"
             },
             {
-                design: "a reviews and ratings section",
-                for: "a holiday rental site",
-                toHelp: "travelers trust a place they have never seen"
+                design: "a feeding schedule",
+                for: "a smart cat feeder app",
+                toHelp: "owners on holiday know their cat ate"
             },
             {
-                design: "a group trip planner",
-                for: "a travel app",
-                toHelp: "five friends agree on dates, budget and a destination"
+                design: "a workout screen",
+                for: "a smart rowing machine",
+                toHelp: "beginners learn good form"
             },
             {
-                design: "a gift finder",
-                for: "a shopping app",
-                toHelp: "people who are bad at gifts find something thoughtful in five minutes"
+                design: "a treasure hunt mode",
+                for: "an art museum app",
+                toHelp: "kids explore paintings like explorers"
             },
             {
-                design: "a volunteer matching screen",
-                for: "a volunteering app",
-                toHelp: "people offer real skills, like design or cooking, to local charities"
+                design: "a slope finder",
+                for: "a ski resort app",
+                toHelp: "skiers pick slopes that match their level"
             },
             {
-                design: "a 5-minute lesson player",
-                for: "a learning app",
-                toHelp: "commuters finish a lesson between two metro stops"
+                design: "a parking finder",
+                for: "a city parking app",
+                toHelp: "drivers find a free spot before they arrive"
             }
         ],
         advanced: [
             {
-                design: "a shift handover board",
-                for: "a hospital ward app",
-                toHelp: "day and night nurses pass on patient updates without missing anything"
+                design: "a pilot station",
+                for: "a drone delivery company",
+                toHelp: "one pilot watch 10 drones at once"
             },
             {
-                design: "a content moderation queue",
-                for: "a social platform",
-                toHelp: "moderators decide hard cases fast without burning out"
+                design: "a cabin control panel",
+                for: "a space tourism company",
+                toHelp: "tourists with no training stay safe in orbit"
             },
             {
-                design: "a shared money dashboard",
-                for: "a banking app",
-                toHelp: "couples split some costs and keep others private"
+                design: "a passenger screen",
+                for: "a self-driving taxi",
+                toHelp: "nervous riders trust the car"
             },
             {
-                design: "a role-based admin panel",
-                for: "a school management tool",
-                toHelp: "teachers, parents and principals each see only what they need"
+                design: "a check-in screen",
+                for: "a family care app for grandparents",
+                toHelp: "family members check in without being intrusive"
             },
             {
-                design: "an emergency coordination map",
-                for: "a city emergency service",
-                toHelp: "fire, police and ambulance teams share one picture during a flood"
+                design: "a bedside screen",
+                for: "a children's hospital",
+                toHelp: "kids understand what happens next"
             },
             {
-                design: "an offline-first field app",
-                for: "a vaccination program",
-                toHelp: "health workers in villages with no signal record visits and sync later"
+                design: "a virtual showroom",
+                for: "a furniture brand",
+                toHelp: "people try a sofa in their own living room"
             },
             {
-                design: "a recommendations screen",
-                for: "a video streaming app",
-                toHelp: "viewers see why something was recommended and change it"
+                design: "a storm mode",
+                for: "an air traffic control screen",
+                toHelp: "controllers handle a sudden storm at a small airport"
             },
             {
-                design: "a consent center",
-                for: "a health records app",
-                toHelp: "patients choose which doctors and researchers can see their data"
+                design: "a voice-only shopping flow",
+                for: "a smart speaker",
+                toHelp: "blind users order groceries without a screen"
             },
             {
-                design: "a self-checkout kiosk",
-                for: "a supermarket chain",
-                toHelp: "first-time users finish their shopping without calling staff"
+                design: "a game master screen",
+                for: "a tabletop role-playing app",
+                toHelp: "the host run a session for six players"
             },
             {
-                design: "an accessibility mode",
-                for: "a ride hailing app",
-                toHelp: "blind riders request, find and get into the right car"
+                design: "a control room display",
+                for: "a metro line",
+                toHelp: "operators handle a delay before platforms get crowded"
             }
         ]
     },
     "marketing-growth": {
         beginner: [
             {
-                design: "an Instagram post series",
+                design: "a shop window display",
                 for: "a neighborhood bakery",
-                toHelp: "regulars find out what comes out of the oven each morning"
+                toHelp: "people walking by come in for a croissant"
             },
             {
-                design: "a monthly newsletter",
-                for: "a book club",
-                toHelp: "members remember the next meeting and actually finish the book"
+                design: "a poster",
+                for: "a community garden",
+                toHelp: "neighbors join the first planting day"
             },
             {
-                design: "a referral card",
-                for: "a coffee bean subscription",
-                toHelp: "happy customers invite one friend this month"
+                design: "a coffee cup design",
+                for: "a new coffee chain",
+                toHelp: "customers post a photo of their cup"
             },
             {
-                design: "a content calendar",
-                for: "a small yoga studio",
-                toHelp: "the owner post three times a week without stress"
+                design: "a mascot",
+                for: "a recycling app",
+                toHelp: "kids get excited about sorting trash"
             },
             {
-                design: "a testimonial section",
-                for: "a local plumber's website",
-                toHelp: "first-time visitors trust them enough to call"
+                design: "a race T-shirt",
+                for: "a city marathon",
+                toHelp: "runners keep wearing it long after race day"
             },
             {
-                design: "a slow-morning promotion",
-                for: "a coffee shop loyalty app",
-                toHelp: "the owner fill empty tables between 9 and 11 am"
+                design: "a bottle label",
+                for: "a hot sauce brand",
+                toHelp: "shoppers spot it on a crowded shelf"
             },
             {
-                design: "a photo sharing campaign",
-                for: "a pet food brand",
-                toHelp: "owners share photos of their pets with the product"
+                design: "a food truck paint job",
+                for: "a taco truck",
+                toHelp: "hungry people spot it from across the street"
             },
             {
-                design: "a welcome email series",
-                for: "an online guitar course",
-                toHelp: "new students play their first song in week one"
+                design: "an app icon",
+                for: "a meditation app",
+                toHelp: "stressed people feel calm before the app even opens"
             },
             {
-                design: "a birthday reward",
-                for: "a skincare subscription box",
-                toHelp: "customers feel remembered and stay another year"
+                design: "a sticker pack",
+                for: "a messaging app",
+                toHelp: "friends share feelings without words"
             },
             {
-                design: "a TikTok video series",
-                for: "a secondhand clothing shop",
-                toHelp: "Gen Z shoppers discover the shop through outfit videos"
+                design: "a menu board",
+                for: "an ice cream shop",
+                toHelp: "kids pick a flavor without a meltdown"
             }
         ],
         intermediate: [
             {
-                design: "a launch landing page",
-                for: "a new budgeting app",
-                toHelp: "visitors understand it in five seconds and start a free trial"
+                design: "a billboard",
+                for: "a sunscreen brand",
+                toHelp: "drivers get the message in three seconds"
             },
             {
-                design: "a fundraising campaign",
+                design: "a launch stage",
+                for: "a new phone",
+                toHelp: "the audience remember one big feature"
+            },
+            {
+                design: "a pop-up store",
+                for: "a sneaker brand",
+                toHelp: "visitors line up and post about it"
+            },
+            {
+                design: "a festival booth",
+                for: "an energy drink",
+                toHelp: "festival goers stop by and try one"
+            },
+            {
+                design: "a 5-frame Instagram story",
+                for: "a travel agency",
+                toHelp: "followers dream about a trip and tap to book"
+            },
+            {
+                design: "a loyalty card",
+                for: "a small bookshop",
+                toHelp: "readers come back every month"
+            },
+            {
+                design: "an adoption campaign",
                 for: "an animal shelter",
-                toHelp: "adopters, donors and volunteers each find their way to help"
+                toHelp: "people fall in love with one dog and adopt"
             },
             {
-                design: "an invite loop",
-                for: "a group chat app",
-                toHelp: "each new user bring their whole friend group along"
+                design: "a bus wrap",
+                for: "a new streaming show",
+                toHelp: "commuters search for the show that night"
             },
             {
-                design: "a search content plan",
-                for: "an accounting tool for small businesses",
-                toHelp: "shop owners find it when they search for tax help"
+                design: "an unboxing experience",
+                for: "a snack subscription box",
+                toHelp: "customers film the moment they open it"
             },
             {
-                design: "an influencer program",
-                for: "a protein snack startup",
-                toHelp: "skeptical gym-goers give the product a try"
-            },
-            {
-                design: "a win-back campaign",
-                for: "a mobile puzzle game",
-                toHelp: "players who left 30 days ago come back for one more level"
-            },
-            {
-                design: "a podcast ad",
-                for: "a boutique travel agency",
-                toHelp: "listeners book a trip they would never plan alone"
-            },
-            {
-                design: "a contributor program",
-                for: "an open source project",
-                toHelp: "casual users make their first contribution"
-            },
-            {
-                design: "a neighborhood launch plan",
-                for: "a grocery delivery app",
-                toHelp: "the first 1,000 households in a new area place an order"
-            },
-            {
-                design: "a customer journey map",
-                for: "a credit card for students",
-                toHelp: "first-time cardholders build good habits and stay"
+                design: "a late-night event poster",
+                for: "a science museum",
+                toHelp: "teenagers spend a Friday night at the museum"
             }
         ],
         advanced: [
             {
-                design: "a cart recovery flow",
-                for: "an online furniture store",
-                toHelp: "shoppers who left a sofa in their cart come back and buy it"
+                design: "a city-wide treasure hunt",
+                for: "a sneaker launch",
+                toHelp: "fans race across the city to find hidden pairs"
             },
             {
-                design: "a growth experiment board",
-                for: "a fintech startup",
-                toHelp: "the team pick which 5 of 40 ideas to test first"
+                design: "a theme park ride",
+                for: "a candy brand",
+                toHelp: "visitors remember the brand all day"
             },
             {
-                design: "an ambassador program",
-                for: "a developer tools company",
-                toHelp: "developers who love the product spread it inside their companies"
+                design: "a rebrand",
+                for: "a 50-year-old hardware store",
+                toHelp: "young people walk in for the first time"
             },
             {
-                design: "a zero-budget campaign",
-                for: "a climate startup",
-                toHelp: "a team of two reach 100,000 people without paying for ads"
+                design: "a street stunt",
+                for: "a tiny climate startup",
+                toHelp: "the whole city talk about them with zero ad budget"
             },
             {
-                design: "a measurement plan",
-                for: "a consumer app with no tracking cookies",
-                toHelp: "marketers know which campaigns work while respecting privacy"
+                design: "a halftime show",
+                for: "a soda brand",
+                toHelp: "viewers still talk about it the next morning"
             },
             {
-                design: "a rebrand rollout",
-                for: "a 50-year-old family hardware store",
-                toHelp: "loyal older customers stay while younger ones start coming in"
+                design: "a street campaign",
+                for: "a bike-sharing service",
+                toHelp: "car drivers try a bike for one week"
             },
             {
-                design: "a city expansion playbook",
-                for: "a food delivery startup",
-                toHelp: "the team launch in 10 new cities on a small budget"
+                design: "a try-on filter",
+                for: "a fashion brand",
+                toHelp: "shoppers try outfits on their phone and share them"
             },
             {
-                design: "a thought leadership plan",
-                for: "a B2B AI startup",
-                toHelp: "the founder become a voice people quote and invite to speak"
+                design: "a store of the future",
+                for: "a supermarket chain",
+                toHelp: "families enjoy the weekly shop"
             },
             {
-                design: "a friends challenge campaign",
-                for: "a fitness app with a smartwatch",
-                toHelp: "friends push each other across the watch, the app and social media"
+                design: "a tour merch line",
+                for: "a touring band",
+                toHelp: "fans in every city get something unique to their city"
             },
             {
-                design: "a trend response playbook",
-                for: "a snack brand for Gen Z",
-                toHelp: "the social team join viral moments within hours without looking forced"
+                design: "a character universe",
+                for: "a kids' savings app",
+                toHelp: "kids keep saving for years"
             }
         ]
     },
     "sales-pitching": {
         beginner: [
             {
-                design: "a 60-second pitch",
-                for: "a babysitting app for busy parents",
-                toHelp: "a founder explain the idea to a stranger at a meetup"
+                design: "a napkin sketch pitch",
+                for: "a dog walking startup",
+                toHelp: "an investor get the idea over one coffee"
             },
             {
-                design: "a demo flow",
-                for: "a to-do list app",
-                toHelp: "a salesperson show the three features people love most"
+                design: "a 3-panel comic",
+                for: "a reusable water bottle",
+                toHelp: "buyers see the problem it solves"
             },
             {
-                design: "a cold email",
-                for: "a website builder for restaurants",
-                toHelp: "restaurant owners agree to a 15-minute call"
+                design: "a business card",
+                for: "a tattoo artist",
+                toHelp: "people remember them after one meeting"
             },
             {
-                design: "a discovery call plan",
-                for: "a small branding studio",
-                toHelp: "the studio learn what a new client really needs"
+                design: "a demo storyboard",
+                for: "a robot vacuum",
+                toHelp: "shoppers see it dodge socks and cables"
             },
             {
-                design: "a follow-up email sequence",
-                for: "a freelance web designer",
-                toHelp: "potential clients still remember them a week after the first chat"
-            },
-            {
-                design: "a price conversation",
-                for: "a wedding photographer",
-                toHelp: "the photographer state their price without apologizing"
-            },
-            {
-                design: "a LinkedIn message",
-                for: "a tech recruiter",
-                toHelp: "engineers reply instead of ignoring it"
-            },
-            {
-                design: "a demo booking page",
-                for: "a scheduling tool",
-                toHelp: "visitors book a demo in two clicks"
-            },
-            {
-                design: "a referral ask",
-                for: "a real estate agent",
-                toHelp: "happy buyers introduce friends who are about to move"
-            },
-            {
-                design: "a market stall pitch",
+                design: "a market stall setup",
                 for: "a homemade candle brand",
-                toHelp: "people walking by stop, smell and buy within a minute"
+                toHelp: "people walking by stop, smell and buy"
+            },
+            {
+                design: "a before-and-after picture",
+                for: "a home cleaning service",
+                toHelp: "customers see the difference at a glance"
+            },
+            {
+                design: "a price board",
+                for: "a car wash",
+                toHelp: "drivers choose the premium wash"
+            },
+            {
+                design: "a flyer",
+                for: "a mobile dog grooming van",
+                toHelp: "owners book a visit right away"
+            },
+            {
+                design: "a tasting tray",
+                for: "a cheese shop",
+                toHelp: "shoppers taste and buy their favorite"
+            },
+            {
+                design: "a one-page poster pitch",
+                for: "a school bake sale",
+                toHelp: "parents buy a box for the whole class"
             }
         ],
         intermediate: [
             {
-                design: "a sales deck",
-                for: "an HR software",
-                toHelp: "a CFO see how it pays for itself within a year"
+                design: "a trade show booth",
+                for: "a drone startup",
+                toHelp: "visitors stop and watch a live demo"
             },
             {
-                design: "an objection map",
-                for: "a premium online coaching program",
-                toHelp: "prospects who say \"too expensive\" see the real value"
+                design: "a 30-second ad storyboard",
+                for: "an electric scooter",
+                toHelp: "commuters picture themselves skipping traffic"
             },
             {
-                design: "a battle card",
-                for: "a CRM sales team",
-                toHelp: "reps answer \"why not the cheaper competitor?\" with confidence"
+                design: "a showroom layout",
+                for: "an e-bike shop",
+                toHelp: "first-time buyers take a test ride"
             },
             {
-                design: "a value pitch",
-                for: "a custom software agency",
-                toHelp: "clients compare the price with the cost of doing nothing"
+                design: "a pitch in 5 sketches",
+                for: "a vertical farm startup",
+                toHelp: "restaurant owners order fresh greens every week"
             },
             {
-                design: "a negotiation plan",
-                for: "an office space broker",
-                toHelp: "the broker close a lease between a landlord and a growing startup"
+                design: "a demo day stage",
+                for: "a language learning robot",
+                toHelp: "parents see their kid learning"
             },
             {
-                design: "a champion kit",
-                for: "an enterprise sales rep",
-                toHelp: "an internal fan convince their own boss"
+                design: "a comparison graphic",
+                for: "a smart bike helmet",
+                toHelp: "cyclists see why it is worth the price"
             },
             {
-                design: "a donor pitch",
-                for: "a school meals charity",
-                toHelp: "donors feel the story and trust the numbers"
+                design: "a sample kit",
+                for: "a new office chair",
+                toHelp: "office managers test it with their team"
             },
             {
-                design: "a pilot proposal",
-                for: "a data consulting firm",
-                toHelp: "a cautious client say yes to a small 6-week trial"
+                design: "a crowdfunding page",
+                for: "a foldable kayak",
+                toHelp: "backers trust it will really float"
             },
             {
-                design: "a hospital pitch",
-                for: "a patient scheduling tool",
-                toHelp: "doctors, nurses and administrators each see what is in it for them"
+                design: "a test drive route map",
+                for: "an electric car dealer",
+                toHelp: "drivers feel the speed and the silence"
             },
             {
-                design: "a renewal conversation",
-                for: "a software customer success team",
-                toHelp: "customers who barely use the product renew and grow"
+                design: "a sample box",
+                for: "a small tea brand",
+                toHelp: "cafes put it on their menu"
             }
         ],
         advanced: [
             {
-                design: "an account map",
-                for: "a software vendor selling to a large bank",
-                toHelp: "the team win over 12 decision makers one by one"
+                design: "an investor pitch in 10 sketches",
+                for: "a startup building floating houses",
+                toHelp: "investors believe it can really work"
             },
             {
-                design: "a seed investor pitch",
-                for: "an early startup raising €2M",
-                toHelp: "investors believe in the story within 10 slides"
+                design: "a hotel pitch",
+                for: "a robot room service startup",
+                toHelp: "a hotel chain try it in one hotel"
             },
             {
-                design: "a partnership proposal",
-                for: "a booking platform and a hotel chain",
-                toHelp: "both sides see how they earn more together"
+                design: "a city council pitch",
+                for: "a rooftop garden company",
+                toHelp: "councillors approve gardens on top of bus stops"
             },
             {
-                design: "a board pitch",
-                for: "a consulting firm",
-                toHelp: "skeptical board members approve a big reorganization"
+                design: "a stadium pitch",
+                for: "a seat delivery food app",
+                toHelp: "a football club let fans order food to their seat"
             },
             {
-                design: "a market entry playbook",
-                for: "a software company entering Japan",
-                toHelp: "sales reps adapt their pitch to a different business culture"
+                design: "an airline pitch",
+                for: "a new airplane seat design",
+                toHelp: "the airline try it on one route"
             },
             {
-                design: "a new category pitch",
-                for: "a startup selling a kind of product nobody has seen",
-                toHelp: "prospects realize they have a problem worth solving"
+                design: "a school pitch",
+                for: "a playground design studio",
+                toHelp: "principals choose a playground every kid can use"
             },
             {
-                design: "a crisis call script",
-                for: "a cybersecurity firm",
-                toHelp: "a panicked company hire them in the middle of an attack"
+                design: "a supermarket pitch",
+                for: "a plant-based cheese brand",
+                toHelp: "the buyer give it shelf space in 100 stores"
             },
             {
-                design: "a public tender plan",
-                for: "a smart traffic light company",
-                toHelp: "three city departments agree on one joint purchase"
+                design: "a film studio pitch",
+                for: "a new movie monster",
+                toHelp: "producers fund the movie"
             },
             {
-                design: "a marketplace pitch",
-                for: "a wholesale platform for restaurants",
-                toHelp: "owners change how they have bought supplies for 20 years"
+                design: "a theme park pitch",
+                for: "a new roller coaster",
+                toHelp: "the park choose it over a cheaper ride"
             },
             {
-                design: "a price increase announcement",
-                for: "a popular design tool",
-                toHelp: "loyal customers accept a higher price without leaving"
+                design: "a museum pitch",
+                for: "an interactive dinosaur exhibit",
+                toHelp: "the director book it for the summer"
             }
         ]
     },
     "strategy-operations": {
         beginner: [
             {
-                design: "a project timeline",
-                for: "a website redesign",
-                toHelp: "designers, developers and the client stay on the same page"
+                design: "a kitchen layout",
+                for: "a food truck",
+                toHelp: "two cooks serve 100 tacos an hour"
             },
             {
-                design: "a support playbook",
-                for: "a five-person support team",
-                toHelp: "every customer get the same quality answer"
+                design: "a morning routine chart",
+                for: "a family with three kids",
+                toHelp: "everyone leave the house on time"
             },
             {
-                design: "a weekly workload board",
-                for: "a small marketing agency",
-                toHelp: "the team share client work fairly"
+                design: "a seating plan",
+                for: "a wedding",
+                toHelp: "guests who do not know each other have fun"
             },
             {
-                design: "a meeting format",
-                for: "a remote startup",
-                toHelp: "the team finish weekly meetings in 30 minutes with clear next steps"
+                design: "a picnic plan",
+                for: "a company picnic for 50 people",
+                toHelp: "nobody forget the drinks"
             },
             {
-                design: "an inventory system",
-                for: "a small bookstore",
-                toHelp: "the owner never run out of bestsellers"
+                design: "a shelf layout",
+                for: "a corner shop",
+                toHelp: "customers find the milk in five seconds"
             },
             {
-                design: "a client onboarding checklist",
-                for: "a freelance consultant",
-                toHelp: "every new project start smoothly"
+                design: "a packing map",
+                for: "a weekend camping trip",
+                toHelp: "four friends pack without arguing"
             },
             {
-                design: "a capacity plan",
-                for: "a 10-person design studio",
-                toHelp: "the studio get through busy months without burnout"
+                design: "a chore wheel",
+                for: "a shared flat",
+                toHelp: "flatmates share the cleaning fairly"
             },
             {
-                design: "a prioritization matrix",
-                for: "a product team with 50 feature requests",
-                toHelp: "the team choose what to build next"
+                design: "a field trip route",
+                for: "a primary school",
+                toHelp: "teachers keep 30 kids together at the zoo"
             },
             {
-                design: "an opening routine",
-                for: "a small restaurant",
-                toHelp: "every shift start the same way, whoever opens"
+                design: "a party plan",
+                for: "a 7-year-old's birthday",
+                toHelp: "parents survive two hours with 15 kids"
             },
             {
-                design: "a supplier scorecard",
-                for: "a small furniture workshop",
-                toHelp: "the owner pick reliable wood suppliers"
+                design: "a garden plan",
+                for: "a small balcony",
+                toHelp: "a beginner grow tomatoes and herbs"
             }
         ],
         intermediate: [
             {
-                design: "a quarterly goals board",
-                for: "a fast-growing startup",
-                toHelp: "five teams pull in the same direction"
+                design: "a site map",
+                for: "a 3-day music festival",
+                toHelp: "20,000 people move between stages without crushes"
             },
             {
-                design: "a tool comparison",
-                for: "an operations team choosing a CRM",
-                toHelp: "the team decide without endless debate"
+                design: "a floor plan",
+                for: "a busy brunch restaurant",
+                toHelp: "waiters serve faster on Sunday mornings"
             },
             {
-                design: "a city launch checklist",
-                for: "a scooter rental company",
-                toHelp: "the team open in a new city within 30 days"
-            },
-            {
-                design: "a peak season plan",
+                design: "a warehouse layout",
                 for: "an online toy shop",
-                toHelp: "the team get through Black Friday without losing orders"
+                toHelp: "packers ship every Black Friday order on time"
             },
             {
-                design: "a delivery network sketch",
-                for: "a coffee brand that sells online",
-                toHelp: "customers get fresh beans while shipping costs drop"
+                design: "a queue design",
+                for: "a theme park ride",
+                toHelp: "visitors wait less and enjoy the wait"
             },
             {
-                design: "a hybrid work policy",
-                for: "an office-first company",
-                toHelp: "people keep the culture and gain flexibility"
+                design: "a delivery route",
+                for: "a bakery with three vans",
+                toHelp: "bread arrives warm before 8 am"
             },
             {
-                design: "a launch day plan",
-                for: "a software company with five departments",
-                toHelp: "engineering, marketing, sales and support ship on the same day"
+                design: "a patient flow",
+                for: "a small hospital emergency room",
+                toHelp: "the sickest patients are seen first"
             },
             {
-                design: "a customer health score",
-                for: "a B2B subscription company",
-                toHelp: "account managers spot at-risk customers early"
+                design: "a match day plan",
+                for: "a football stadium",
+                toHelp: "40,000 fans get in before kickoff"
             },
             {
-                design: "a responsibility chart",
-                for: "a company where people have two managers",
-                toHelp: "everyone know who decides what"
+                design: "a moving day plan",
+                for: "a family moving across the country",
+                toHelp: "the family and the cat arrive on the same day"
             },
             {
-                design: "a post-incident review",
-                for: "a payments app after an outage",
-                toHelp: "the team learn from the outage without blaming anyone"
+                design: "an office layout",
+                for: "a 30-person startup",
+                toHelp: "quiet workers and loud teams both feel at home"
+            },
+            {
+                design: "a security checkpoint layout",
+                for: "a holiday airport",
+                toHelp: "families with kids get through calmly"
             }
         ],
         advanced: [
             {
-                design: "a digital shift plan",
-                for: "a print newspaper",
-                toHelp: "the newsroom grow online subscribers while print revenue falls"
+                design: "a bike station network",
+                for: "a hilly city",
+                toHelp: "commuters never find their station full"
             },
             {
-                design: "a merger plan",
-                for: "two software companies joining",
-                toHelp: "teams combine tools, processes and cultures in 100 days"
+                design: "a base layout",
+                for: "the first Mars crew",
+                toHelp: "six people live and work there for a year"
             },
             {
-                design: "a three-year roadmap",
-                for: "a startup preparing to go public",
-                toHelp: "leaders balance growth with profitability"
+                design: "a relief camp",
+                for: "an earthquake zone",
+                toHelp: "5,000 people get water, food and shelter"
             },
             {
-                design: "a seller rules system",
-                for: "a marketplace with a million sellers",
-                toHelp: "the platform keep quality high without scaring off small sellers"
+                design: "a shooting schedule",
+                for: "a one-week indie film",
+                toHelp: "the crew finish on time and on budget"
             },
             {
-                design: "a cost reset plan",
-                for: "a public company under investor pressure",
-                toHelp: "leaders cut costs while still funding new bets"
+                design: "a village plan",
+                for: "an Olympic host city",
+                toHelp: "athletes, fans and locals all get around"
             },
             {
-                design: "an operating model",
-                for: "a company with offices in 30 countries",
-                toHelp: "teams work the same way despite different labor laws"
+                design: "a lift network",
+                for: "a growing ski resort",
+                toHelp: "skiers spend more time skiing than waiting"
             },
             {
-                design: "a net zero plan",
-                for: "a group of factories",
-                toHelp: "the company cut emissions without stopping production"
+                design: "a kitchen system",
+                for: "a zero-waste restaurant",
+                toHelp: "the kitchen throw away almost nothing"
             },
             {
-                design: "a response strategy",
-                for: "an old bank facing a mobile-only rival",
-                toHelp: "the bank fight back with what it already does well"
+                design: "a timetable",
+                for: "a school with 1,000 students",
+                toHelp: "students and teachers have fewer clashes"
             },
             {
-                design: "a compliance map",
-                for: "a fintech becoming a bank",
-                toHelp: "the team meet the rules in five countries at once"
+                design: "a snow day plan",
+                for: "a city hit by a blizzard",
+                toHelp: "buses keep running the next morning"
             },
             {
-                design: "an innovation lab model",
-                for: "a large tech company",
-                toHelp: "small teams take wild bets while staying accountable"
+                design: "a mission timeline",
+                for: "a moon landing",
+                toHelp: "the crew land, explore and come home safely"
             }
         ]
     },
     "data-analytics": {
         beginner: [
             {
-                design: "a growth dashboard",
-                for: "a YouTube creator",
-                toHelp: "the creator see which videos bring new subscribers"
+                design: "an infographic",
+                for: "a cat's typical day",
+                toHelp: "cat owners laugh and share it"
             },
             {
-                design: "a daily sales report",
-                for: "a corner shop",
-                toHelp: "the owner spot best sellers and slow days"
+                design: "a coffee chart",
+                for: "an office's week of coffee",
+                toHelp: "the team crown the biggest coffee drinker"
             },
             {
-                design: "an app review summary",
-                for: "a weather app with 2,000 reviews",
-                toHelp: "the team find the top three complaints"
+                design: "a scoreboard",
+                for: "a family chore competition",
+                toHelp: "kids see who is winning this week"
             },
             {
-                design: "a website traffic report",
-                for: "a personal portfolio site",
-                toHelp: "the owner see which projects visitors look at"
+                design: "a progress chart",
+                for: "a 30-day reading challenge",
+                toHelp: "readers see how far they have come"
             },
             {
-                design: "an expense tracker",
-                for: "a freelancer's business",
-                toHelp: "the freelancer see where the money goes each month"
+                design: "a weather poster",
+                for: "a seaside holiday town",
+                toHelp: "tourists pick the best month to visit"
             },
             {
-                design: "a post performance report",
-                for: "a local restaurant's Instagram",
-                toHelp: "the owner learn which posts bring people in"
+                design: "a survey chart",
+                for: "a class pizza party",
+                toHelp: "the teacher order the right pizzas"
             },
             {
-                design: "a sign-up funnel",
-                for: "a free ebook landing page",
-                toHelp: "the marketer see where visitors give up"
+                design: "a step graphic",
+                for: "a walking club",
+                toHelp: "members compare their weekly steps"
             },
             {
-                design: "a satisfaction scorecard",
-                for: "a hair salon",
-                toHelp: "the owner spot unhappy customers before they leave"
+                design: "a sleep chart",
+                for: "a newborn baby",
+                toHelp: "tired parents see when the baby actually sleeps"
             },
             {
-                design: "a sprint summary",
-                for: "a small product team",
-                toHelp: "the manager see what is blocked and why"
+                design: "a spending chart",
+                for: "a teenager's pocket money",
+                toHelp: "teens see where their money goes"
             },
             {
-                design: "a newsletter report",
-                for: "a growing newsletter",
-                toHelp: "the writer learn which topics readers open and click"
+                design: "a year-in-music poster",
+                for: "a music app",
+                toHelp: "listeners discover their top artists of the year"
             }
         ],
         intermediate: [
             {
-                design: "a retention chart",
-                for: "a meal kit subscription",
-                toHelp: "the team see when and why customers cancel"
+                design: "a dashboard",
+                for: "a pizza restaurant",
+                toHelp: "the owner know when to make more dough"
             },
             {
-                design: "an A/B test plan",
-                for: "an online shoe store's product page",
-                toHelp: "the team know which version really sells more"
+                design: "a bike map",
+                for: "a city bike service",
+                toHelp: "the team see where bikes pile up"
             },
             {
-                design: "customer segments",
-                for: "a project management tool",
-                toHelp: "marketers send the right message to each group"
+                design: "a training dashboard",
+                for: "a marathon runner",
+                toHelp: "runners see if they are ready for race day"
             },
             {
-                design: "a funnel breakdown",
-                for: "a car insurance quote site",
-                toHelp: "the team find the step where most people quit"
+                design: "a match graphic",
+                for: "a TV football show",
+                toHelp: "viewers understand why the team lost"
             },
             {
-                design: "a revenue forecast",
-                for: "a growing software company",
-                toHelp: "the founders plan next year's hiring"
+                design: "an infographic",
+                for: "a zoo's food bill",
+                toHelp: "visitors see how much an elephant eats in a year"
             },
             {
-                design: "a customer value calculator",
-                for: "a razor subscription",
-                toHelp: "marketers know how much they can spend to win a customer"
+                design: "an election night board",
+                for: "a school student election",
+                toHelp: "students follow the count live"
             },
             {
-                design: "a feature usage map",
-                for: "a note-taking app",
-                toHelp: "product managers see which features nobody uses"
+                design: "a heat map",
+                for: "a supermarket",
+                toHelp: "managers see where shoppers spend time"
             },
             {
-                design: "a seasonality dashboard",
-                for: "a fashion retailer",
-                toHelp: "buyers order the right stock before each season"
+                design: "a trip tracker",
+                for: "a family road trip",
+                toHelp: "kids see how far it is to the beach"
             },
             {
-                design: "a channel contribution report",
-                for: "a marketing team",
-                toHelp: "the team see which channels really bring customers"
+                design: "a mood chart",
+                for: "a team's week",
+                toHelp: "the team see how the week really felt"
             },
             {
-                design: "an onboarding drop-off analysis",
-                for: "a banking app",
-                toHelp: "the team fix the step where new users give up"
+                design: "a garden dashboard",
+                for: "a smart greenhouse",
+                toHelp: "gardeners know when to water and harvest"
             }
         ],
         advanced: [
             {
-                design: "a churn early warning system",
-                for: "a streaming service",
-                toHelp: "the retention team reach unhappy subscribers before they cancel"
+                design: "a live race map",
+                for: "a city marathon",
+                toHelp: "organizers spot problems along the route"
             },
             {
-                design: "a delivery time predictor",
-                for: "a food delivery app",
-                toHelp: "customers get honest arrival times, even in the rain"
+                design: "a data story",
+                for: "a city's air quality over a year",
+                toHelp: "residents see when and where the air is worst"
             },
             {
-                design: "an anomaly alert dashboard",
-                for: "a busy online store",
-                toHelp: "the on-call team catch problems before customers notice"
+                design: "a control room screen",
+                for: "a music festival",
+                toHelp: "the team see crowds, queues and weather at once"
             },
             {
-                design: "an experiment readout",
-                for: "a product team that shipped a redesign in December",
-                toHelp: "leaders tell whether growth came from the redesign or the holidays"
+                design: "an interactive tour map",
+                for: "a band's ten years of concerts",
+                toHelp: "fans explore every city and setlist"
             },
             {
-                design: "a surge pricing model",
-                for: "a ride hailing app",
-                toHelp: "riders and drivers both find the price fair at rush hour"
+                design: "a pit wall dashboard",
+                for: "a Formula 1 team",
+                toHelp: "engineers decide when to pit"
             },
             {
-                design: "a fraud review queue",
-                for: "a payments company",
-                toHelp: "analysts stop fraud without blocking honest customers"
+                design: "a delay map",
+                for: "a busy airport",
+                toHelp: "travelers understand why their flight is late"
             },
             {
-                design: "a recommendation quality report",
-                for: "a music streaming app",
-                toHelp: "the team see if recommendations help people discover new artists"
+                design: "a level funnel",
+                for: "a mobile puzzle game",
+                toHelp: "designers see which level makes players quit"
             },
             {
-                design: "a supply and demand dashboard",
-                for: "a freelancer marketplace",
-                toHelp: "the team balance client demand and freelancer supply"
+                design: "a wildlife tracker",
+                for: "a national park",
+                toHelp: "rangers follow a wolf pack without disturbing it"
             },
             {
-                design: "a personalized homepage plan",
-                for: "a news site",
-                toHelp: "readers get relevant stories without missing the big news of the day"
+                design: "a neighborhood dashboard",
+                for: "a city's recycling program",
+                toHelp: "residents see if their street is improving"
             },
             {
-                design: "a data quality checklist",
-                for: "a company with 200 data sources",
-                toHelp: "analysts trust the numbers in every report"
+                design: "a voyage map",
+                for: "a sailing ship crossing the Atlantic",
+                toHelp: "viewers follow the trip day by day"
             }
         ]
     }

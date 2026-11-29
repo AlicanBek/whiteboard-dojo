@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DownloadIcon, ImageIcon, PeopleIcon, RenameIcon, UploadIcon } from "./icons.jsx";
 
 const timeFormat = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
 
@@ -11,7 +12,19 @@ function relativeTime(ms) {
   return timeFormat.format(Math.round(hours / 24), "day");
 }
 
-export default function BoardsPanel({ boards, currentId, onOpen, onNew, onImport, onRename, onDelete }) {
+export default function BoardsPanel({
+  boards,
+  currentId,
+  live,
+  onOpen,
+  onNew,
+  onImport,
+  onSave,
+  onExportImage,
+  onDrawTogether,
+  onRename,
+  onDelete,
+}) {
   const [editingId, setEditingId] = useState(null);
   const [draft, setDraft] = useState("");
 
@@ -27,9 +40,35 @@ export default function BoardsPanel({ boards, currentId, onOpen, onNew, onImport
 
   return (
     <div className="wd-boards">
-      <div className="wd-boards-actions">
-        <button className="wd-btn wd-btn-primary" onClick={onNew}>New board</button>
-        <button className="wd-btn" onClick={onImport}>Import…</button>
+      <div className="wd-boards-section">
+        <h3 className="wd-boards-heading">This board</h3>
+        <button className="wd-boards-item" onClick={onDrawTogether}>
+          <PeopleIcon />
+          {live ? "Live session" : "Draw together"}
+        </button>
+        <button className="wd-boards-item" onClick={onSave}>
+          <DownloadIcon />
+          Save board to file
+        </button>
+        <button className="wd-boards-item" onClick={onExportImage}>
+          <ImageIcon />
+          Export as image
+        </button>
+        <button className="wd-boards-item" onClick={() => {
+          const board = boards.find((b) => b.id === currentId);
+          if (board) startRename(board);
+        }}>
+          <RenameIcon />
+          Rename
+        </button>
+      </div>
+
+      <div className="wd-boards-section">
+        <h3 className="wd-boards-heading">All boards</h3>
+        <div className="wd-boards-actions">
+          <button className="wd-btn wd-btn-primary" onClick={onNew}>New board</button>
+          <button className="wd-btn wd-btn-icon" onClick={onImport}><UploadIcon />Open from file…</button>
+        </div>
       </div>
 
       <ul className="wd-boards-list">
@@ -70,7 +109,7 @@ export default function BoardsPanel({ boards, currentId, onOpen, onNew, onImport
       </ul>
 
       <p className="wd-boards-note">
-        Boards are stored only in this browser. Use “Save to…” in the menu to keep a copy as a file.
+        Boards are stored only in this browser. Save a board to a file to keep a backup or open it on another device.
       </p>
     </div>
   );

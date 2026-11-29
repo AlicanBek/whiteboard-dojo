@@ -539,10 +539,10 @@ export default function App() {
             <button
               className={`wd-share-btn${live ? " is-live" : ""}`}
               onClick={() => setLiveDialog(true)}
-              title={live ? "Live session" : "Draw together in a live session"}
+              title={live ? "Live session settings" : "Invite people to draw on this board with you, live"}
             >
-              <PeopleIcon />
-              <span>Share</span>
+              {live ? <span className="wd-live-dot" aria-hidden="true" /> : <PeopleIcon />}
+              <span>{live ? "Live" : "Draw together"}</span>
               {live?.peerCount > 0 && <span className="wd-share-count">{live.peerCount + 1}</span>}
             </button>
             <button className="wd-board-pill" onClick={toggleBoards} title="My boards">
@@ -619,6 +619,10 @@ export default function App() {
             onOpen={(id) => id !== current.id && openBoard(id)}
             onNew={newBoard}
             onImport={importBoard}
+            live={Boolean(live)}
+            onSave={saveBoardToFile}
+            onExportImage={() => api?.updateScene({ appState: { openDialog: { name: "imageExport" } } })}
+            onDrawTogether={() => setLiveDialog(true)}
             onRename={onRename}
             onDelete={onDelete}
           />

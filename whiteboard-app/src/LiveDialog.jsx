@@ -36,16 +36,17 @@ export default function LiveDialog({ live, name, onNameChange, onStart, onStop, 
     <div className="wd-dialog-backdrop" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="wd-dialog" role="dialog" aria-modal="true" aria-labelledby="wd-live-title">
         <button className="wd-dialog-close" onClick={onClose} aria-label="Close">×</button>
-        <h2 id="wd-live-title">Live session</h2>
+        <h2 id="wd-live-title">{live ? "You are live" : "Draw together, live"}</h2>
 
         {!live ? (
           <>
             <p>
-              Invite people to draw on this board with you, in real time. No accounts. The session is end-to-end
-              encrypted, so not even Whiteboard Dojo can see the board.
+              Send a link and draw on this board together in real time. Everyone sees each other's cursors and
+              changes instantly. No accounts needed, and the session is end-to-end encrypted, so not even
+              Whiteboard Dojo can see the board.
             </p>
             <NameField name={name} onNameChange={onNameChange} />
-            <button className="wd-btn wd-btn-primary" onClick={onStart}>Start session</button>
+            <button className="wd-btn wd-btn-primary" onClick={onStart}>Start and get the link</button>
           </>
         ) : (
           <>

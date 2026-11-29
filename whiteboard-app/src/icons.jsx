@@ -50,3 +50,32 @@ export function PeopleIcon() {
     </Icon>
   );
 }
+
+export function DownloadIcon() {
+  return (
+    <Icon>
+      <path d="M12 4v11" />
+      <path d="M7.5 10.5 12 15l4.5-4.5" />
+      <path d="M5 19h14" />
+    </Icon>
+  );
+}
+
+export function ImageIcon() {
+  return (
+    <Icon>
+      <rect x="4" y="5" width="16" height="14" rx="2" />
+      <circle cx="9" cy="10" r="1.5" />
+      <path d="m20 16-4.5-4.5L7 19" />
+    </Icon>
+  );
+}
+
+export function RenameIcon() {
+  return (
+    <Icon>
+      <path d="M14.5 5.5 18.5 9.5" />
+      <path d="M5 19l1-4L16 5a2 2 0 0 1 3 3L9 18l-4 1z" />
+    </Icon>
+  );
+}
