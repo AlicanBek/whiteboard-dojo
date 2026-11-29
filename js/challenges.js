@@ -1,476 +1,481 @@
 // All Dojo challenges, shared by the home page and the Dojo page.
+//
+// Each one reads as a sentence: Design <design> for <for>, to help <toHelp>.
+// Keep them concrete and drawable in about 20 minutes: a real product, a real person,
+// one clear moment. Beginner is one screen or artifact, intermediate a flow with a
+// tension, advanced two sides or a hard constraint.
 const challenges = {
     "product-ux-design": {
         beginner: [
             {
-                design: "a login screen",
-                for: "a fitness app",
-                toHelp: "busy professionals"
+                design: "a sign-up screen",
+                for: "a running app",
+                toHelp: "first-time runners get to their first run in under a minute"
             },
             {
-                design: "a shopping cart view",
+                design: "a fridge-to-dinner screen",
                 for: "a recipe app",
-                toHelp: "college students"
+                toHelp: "tired parents plan dinner from what is already in the fridge"
             },
             {
                 design: "a profile page",
-                for: "a music streaming app",
-                toHelp: "commuters"
+                for: "a book swap app",
+                toHelp: "neighbors see which books they can borrow from each other"
             },
             {
-                design: "a search results view",
-                for: "a book reading app",
-                toHelp: "bookworms"
+                design: "a search results screen",
+                for: "a plant shop app",
+                toHelp: "new plant owners find plants that survive in a dark apartment"
             },
             {
                 design: "a notification settings screen",
                 for: "a meditation app",
-                toHelp: "stressed workers"
+                toHelp: "stressed workers get reminders that do not feel like nagging"
             },
             {
-                design: "a favorites/wishlist feature",
-                for: "an e-commerce mobile app",
-                toHelp: "price-conscious shoppers track items they want"
+                design: "a wishlist",
+                for: "a secondhand furniture app",
+                toHelp: "bargain hunters hear when a saved item drops in price"
             },
             {
-                design: "an onboarding flow",
-                for: "a project management tool",
-                toHelp: "new users understand core features quickly"
+                design: "a first-day welcome screen",
+                for: "a habit tracker",
+                toHelp: "new users pick one small habit instead of ten"
             },
             {
-                design: "a daily mood tracker interface",
-                for: "a mental wellness companion app",
-                toHelp: "teenagers express emotions without typing"
+                design: "a daily mood check-in",
+                for: "a journaling app",
+                toHelp: "teenagers log how they feel without typing a word"
             },
             {
-                design: "a voice command tutorial screen",
-                for: "a smart home control app",
-                toHelp: "elderly users discover hands-free features"
+                design: "a home screen",
+                for: "a smart home app",
+                toHelp: "grandparents turn on the lights and heating with one tap"
             },
             {
-                design: "a progress celebration screen",
+                design: "a streak celebration screen",
                 for: "a language learning app",
-                toHelp: "motivate learners when they reach milestones"
+                toHelp: "learners feel proud after 30 days in a row"
             }
         ],
         intermediate: [
             {
-                design: "a multi-step checkout flow",
-                for: "an e-commerce platform",
-                toHelp: "elderly users with accessibility needs"
+                design: "a checkout flow",
+                for: "a grocery delivery app",
+                toHelp: "older shoppers with weak eyesight order without help"
             },
             {
-                design: "a collaborative playlist feature",
-                for: "a music streaming service",
-                toHelp: "remote teams who want to bond"
+                design: "a shared playlist feature",
+                for: "a music app",
+                toHelp: "friends on a road trip take turns picking songs"
             },
             {
-                design: "a habit tracking dashboard",
-                for: "a productivity app",
-                toHelp: "freelancers and consultants"
+                design: "a weekly dashboard",
+                for: "a time tracker for freelancers",
+                toHelp: "freelancers see which clients are worth keeping"
             },
             {
-                design: "a meal planning interface",
-                for: "a nutrition app",
-                toHelp: "families with dietary restrictions"
+                design: "a meal planner",
+                for: "a family nutrition app",
+                toHelp: "a family with one vegan, one picky eater and one allergy plan a week of dinners"
             },
             {
-                design: "a project management dashboard",
-                for: "a team collaboration tool",
-                toHelp: "creative agencies"
+                design: "a booking flow",
+                for: "a dog walking app",
+                toHelp: "busy owners find a trusted walker for tomorrow morning"
             },
             {
-                design: "a social proof/review system",
-                for: "a booking platform (hotels, flights, restaurants)",
-                toHelp: "increase user trust and conversion rates"
+                design: "a reviews and ratings section",
+                for: "a holiday rental site",
+                toHelp: "travelers trust a place they have never seen"
             },
             {
-                design: "an activity feed for a social app",
-                for: "a professional networking platform",
-                toHelp: "users discover relevant content and connections"
+                design: "a group trip planner",
+                for: "a travel app",
+                toHelp: "five friends agree on dates, budget and a destination"
             },
             {
-                design: "a gift recommendation engine interface",
-                for: "a social marketplace app",
-                toHelp: "users who struggle with choosing thoughtful presents"
+                design: "a gift finder",
+                for: "a shopping app",
+                toHelp: "people who are bad at gifts find something thoughtful in five minutes"
             },
             {
-                design: "a skill-based matchmaking system",
-                for: "a volunteer coordination platform",
-                toHelp: "connect nonprofits with people's actual talents"
+                design: "a volunteer matching screen",
+                for: "a volunteering app",
+                toHelp: "people offer real skills, like design or cooking, to local charities"
             },
             {
-                design: "a micro-learning challenge interface",
-                for: "a professional development app",
-                toHelp: "users learn new skills during their commute"
+                design: "a 5-minute lesson player",
+                for: "a learning app",
+                toHelp: "commuters finish a lesson between two metro stops"
             }
         ],
         advanced: [
             {
-                design: "a real-time collaboration system",
-                for: "a design tool",
-                toHelp: "distributed teams across different time zones"
+                design: "a shift handover board",
+                for: "a hospital ward app",
+                toHelp: "day and night nurses pass on patient updates without missing anything"
             },
             {
-                design: "an AI-powered content moderation interface",
-                for: "a social media platform",
-                toHelp: "moderators handling complex policy violations"
+                design: "a content moderation queue",
+                for: "a social platform",
+                toHelp: "moderators decide hard cases fast without burning out"
             },
             {
-                design: "a financial planning dashboard",
-                for: "a fintech application",
-                toHelp: "both individual investors and financial advisors"
+                design: "a shared money dashboard",
+                for: "a banking app",
+                toHelp: "couples split some costs and keep others private"
             },
             {
-                design: "a multi-tenant analytics platform",
-                for: "an enterprise SaaS tool",
-                toHelp: "different business units with varying needs"
+                design: "a role-based admin panel",
+                for: "a school management tool",
+                toHelp: "teachers, parents and principals each see only what they need"
             },
             {
-                design: "a crisis management communication system",
-                for: "an emergency response platform",
-                toHelp: "first responders coordinating across multiple agencies"
+                design: "an emergency coordination map",
+                for: "a city emergency service",
+                toHelp: "fire, police and ambulance teams share one picture during a flood"
             },
             {
-                design: "a machine learning model monitoring dashboard",
-                for: "a data science platform",
-                toHelp: "data scientists track model performance and detect drift"
+                design: "an offline-first field app",
+                for: "a vaccination program",
+                toHelp: "health workers in villages with no signal record visits and sync later"
             },
             {
-                design: "a personalization engine interface",
-                for: "a content streaming service",
-                toHelp: "support both algorithmic recommendations and user preferences"
+                design: "a recommendations screen",
+                for: "a video streaming app",
+                toHelp: "viewers see why something was recommended and change it"
             },
             {
-                design: "a dynamic consent management system",
-                for: "a healthcare data platform",
-                toHelp: "patients control access across multiple providers and research institutions"
+                design: "a consent center",
+                for: "a health records app",
+                toHelp: "patients choose which doctors and researchers can see their data"
             },
             {
-                design: "an ethical AI decision-visualization tool",
-                for: "an autonomous vehicle control system",
-                toHelp: "engineers audit and understand edge-case behaviors"
+                design: "a self-checkout kiosk",
+                for: "a supermarket chain",
+                toHelp: "first-time users finish their shopping without calling staff"
             },
             {
-                design: "a cross-reality collaboration workspace",
-                for: "a spatial computing platform",
-                toHelp: "users seamlessly switch between VR, AR, and traditional screens"
+                design: "an accessibility mode",
+                for: "a ride hailing app",
+                toHelp: "blind riders request, find and get into the right car"
             }
         ]
     },
     "marketing-growth": {
         beginner: [
             {
-                design: "a social media post template",
-                for: "a bakery's Instagram account",
-                toHelp: "increase daily engagement with local customers"
+                design: "an Instagram post series",
+                for: "a neighborhood bakery",
+                toHelp: "regulars find out what comes out of the oven each morning"
             },
             {
-                design: "an email newsletter layout",
+                design: "a monthly newsletter",
                 for: "a book club",
-                toHelp: "keep members informed about upcoming meetings"
+                toHelp: "members remember the next meeting and actually finish the book"
             },
             {
-                design: "a referral program interface",
-                for: "a mobile app startup",
-                toHelp: "incentivize users to invite friends"
+                design: "a referral card",
+                for: "a coffee bean subscription",
+                toHelp: "happy customers invite one friend this month"
             },
             {
                 design: "a content calendar",
-                for: "a lifestyle blogger",
-                toHelp: "plan and schedule consistent posts across platforms"
+                for: "a small yoga studio",
+                toHelp: "the owner post three times a week without stress"
             },
             {
-                design: "a customer testimonial showcase",
-                for: "a local service business website",
-                toHelp: "build trust with potential first-time customers"
+                design: "a testimonial section",
+                for: "a local plumber's website",
+                toHelp: "first-time visitors trust them enough to call"
             },
             {
-                design: "a seasonal promotion campaign",
-                for: "a coffee shop's loyalty app",
-                toHelp: "drive foot traffic during slow morning hours"
+                design: "a slow-morning promotion",
+                for: "a coffee shop loyalty app",
+                toHelp: "the owner fill empty tables between 9 and 11 am"
             },
             {
-                design: "a user-generated content strategy",
-                for: "a pet product brand",
-                toHelp: "encourage customers to share photos with their purchases"
+                design: "a photo sharing campaign",
+                for: "a pet food brand",
+                toHelp: "owners share photos of their pets with the product"
             },
             {
                 design: "a welcome email series",
-                for: "an online course platform",
-                toHelp: "engage new sign-ups during their first week"
+                for: "an online guitar course",
+                toHelp: "new students play their first song in week one"
             },
             {
-                design: "a birthday rewards campaign",
-                for: "a beauty products subscription box",
-                toHelp: "increase customer retention and personal connection"
+                design: "a birthday reward",
+                for: "a skincare subscription box",
+                toHelp: "customers feel remembered and stay another year"
             },
             {
-                design: "a TikTok content strategy",
-                for: "a sustainable fashion brand",
-                toHelp: "reach Gen Z shoppers through authentic storytelling"
+                design: "a TikTok video series",
+                for: "a secondhand clothing shop",
+                toHelp: "Gen Z shoppers discover the shop through outfit videos"
             }
         ],
         intermediate: [
             {
-                design: "a landing page for a marketing campaign",
-                for: "a SaaS product launch",
-                toHelp: "convert free trial users to paid subscribers"
+                design: "a launch landing page",
+                for: "a new budgeting app",
+                toHelp: "visitors understand it in five seconds and start a free trial"
             },
             {
-                design: "a multi-channel campaign strategy",
-                for: "a non-profit fundraising event",
-                toHelp: "reach diverse donor demographics across platforms"
+                design: "a fundraising campaign",
+                for: "an animal shelter",
+                toHelp: "adopters, donors and volunteers each find their way to help"
             },
             {
-                design: "a viral loop strategy",
-                for: "a social networking app",
-                toHelp: "achieve exponential user growth through network effects"
+                design: "an invite loop",
+                for: "a group chat app",
+                toHelp: "each new user bring their whole friend group along"
             },
             {
-                design: "a content distribution strategy",
-                for: "a B2B software company",
-                toHelp: "maximize reach across owned, earned, and paid channels"
+                design: "a search content plan",
+                for: "an accounting tool for small businesses",
+                toHelp: "shop owners find it when they search for tax help"
             },
             {
-                design: "an influencer partnership program",
-                for: "a health and wellness startup",
-                toHelp: "build credibility with skeptical audiences"
+                design: "an influencer program",
+                for: "a protein snack startup",
+                toHelp: "skeptical gym-goers give the product a try"
             },
             {
-                design: "a re-engagement campaign",
-                for: "a gaming app with churned users",
-                toHelp: "bring back players who haven't logged in for 30+ days"
+                design: "a win-back campaign",
+                for: "a mobile puzzle game",
+                toHelp: "players who left 30 days ago come back for one more level"
             },
             {
-                design: "a podcast advertising strategy",
-                for: "a luxury travel booking service",
-                toHelp: "reach affluent listeners ready to book experiences"
+                design: "a podcast ad",
+                for: "a boutique travel agency",
+                toHelp: "listeners book a trip they would never plan alone"
             },
             {
-                design: "a community activation plan",
-                for: "an open-source developer platform",
-                toHelp: "turn casual users into active contributors"
+                design: "a contributor program",
+                for: "an open source project",
+                toHelp: "casual users make their first contribution"
             },
             {
-                design: "a location-based marketing campaign",
+                design: "a neighborhood launch plan",
                 for: "a grocery delivery app",
-                toHelp: "target users in newly launched neighborhoods"
+                toHelp: "the first 1,000 households in a new area place an order"
             },
             {
-                design: "a lifecycle marketing framework",
-                for: "a fintech credit card",
-                toHelp: "nurture customers from application to power user"
+                design: "a customer journey map",
+                for: "a credit card for students",
+                toHelp: "first-time cardholders build good habits and stay"
             }
         ],
         advanced: [
             {
-                design: "a comprehensive marketing automation flow",
-                for: "an e-commerce platform",
-                toHelp: "reduce cart abandonment and increase customer lifetime value"
+                design: "a cart recovery flow",
+                for: "an online furniture store",
+                toHelp: "shoppers who left a sofa in their cart come back and buy it"
             },
             {
-                design: "a growth experiment framework",
+                design: "a growth experiment board",
                 for: "a fintech startup",
-                toHelp: "systematically test and optimize acquisition channels"
+                toHelp: "the team pick which 5 of 40 ideas to test first"
             },
             {
-                design: "a community-driven growth strategy",
-                for: "a developer tools platform",
-                toHelp: "build organic adoption through influencers and advocates"
+                design: "an ambassador program",
+                for: "a developer tools company",
+                toHelp: "developers who love the product spread it inside their companies"
             },
             {
-                design: "a zero-budget viral campaign",
-                for: "a climate tech startup",
-                toHelp: "achieve 100K impressions through creativity alone"
+                design: "a zero-budget campaign",
+                for: "a climate startup",
+                toHelp: "a team of two reach 100,000 people without paying for ads"
             },
             {
-                design: "a privacy-first attribution system",
-                for: "a consumer app in a cookieless world",
-                toHelp: "measure campaign effectiveness without invasive tracking"
+                design: "a measurement plan",
+                for: "a consumer app with no tracking cookies",
+                toHelp: "marketers know which campaigns work while respecting privacy"
             },
             {
-                design: "a narrative-driven brand evolution",
-                for: "a legacy company entering Web3",
-                toHelp: "reposition brand for crypto-native audiences while retaining existing customers"
+                design: "a rebrand rollout",
+                for: "a 50-year-old family hardware store",
+                toHelp: "loyal older customers stay while younger ones start coming in"
             },
             {
-                design: "a hyperlocal expansion playbook",
-                for: "a food delivery platform",
-                toHelp: "launch in 50 new cities with limited marketing budget"
+                design: "a city expansion playbook",
+                for: "a food delivery startup",
+                toHelp: "the team launch in 10 new cities on a small budget"
             },
             {
-                design: "a thought leadership engine",
-                for: "a B2B AI infrastructure company",
-                toHelp: "establish CEO as industry visionary and drive inbound leads"
+                design: "a thought leadership plan",
+                for: "a B2B AI startup",
+                toHelp: "the founder become a voice people quote and invite to speak"
             },
             {
-                design: "a cross-platform gamification strategy",
-                for: "a fitness app ecosystem",
-                toHelp: "create network effects between hardware, mobile app, and social community"
+                design: "a friends challenge campaign",
+                for: "a fitness app with a smartwatch",
+                toHelp: "friends push each other across the watch, the app and social media"
             },
             {
-                design: "a cultural moment hijacking framework",
-                for: "a Gen Z-focused brand",
-                toHelp: "authentically participate in trending conversations without seeming forced"
+                design: "a trend response playbook",
+                for: "a snack brand for Gen Z",
+                toHelp: "the social team join viral moments within hours without looking forced"
             }
         ]
     },
     "sales-pitching": {
         beginner: [
             {
-                design: "a 60-second elevator pitch",
-                for: "a mobile app for busy parents",
-                toHelp: "clearly communicate value to potential investors"
+                design: "a 60-second pitch",
+                for: "a babysitting app for busy parents",
+                toHelp: "a founder explain the idea to a stranger at a meetup"
             },
             {
-                design: "a product demo script",
-                for: "a productivity software tool",
-                toHelp: "showcase key features to prospective customers"
+                design: "a demo flow",
+                for: "a to-do list app",
+                toHelp: "a salesperson show the three features people love most"
             },
             {
-                design: "a cold email template",
-                for: "a B2B SaaS sales team",
-                toHelp: "book discovery calls with enterprise prospects"
+                design: "a cold email",
+                for: "a website builder for restaurants",
+                toHelp: "restaurant owners agree to a 15-minute call"
             },
             {
-                design: "a discovery call framework",
-                for: "a consulting services firm",
-                toHelp: "uncover client pain points and qualify opportunities"
+                design: "a discovery call plan",
+                for: "a small branding studio",
+                toHelp: "the studio learn what a new client really needs"
             },
             {
                 design: "a follow-up email sequence",
                 for: "a freelance web designer",
-                toHelp: "stay top-of-mind with potential clients after initial meeting"
+                toHelp: "potential clients still remember them a week after the first chat"
             },
             {
-                design: "a pricing conversation script",
-                for: "a boutique marketing agency",
-                toHelp: "confidently present fees without underselling services"
+                design: "a price conversation",
+                for: "a wedding photographer",
+                toHelp: "the photographer state their price without apologizing"
             },
             {
-                design: "a LinkedIn outreach message",
-                for: "a B2B sales development rep",
-                toHelp: "start conversations with cold prospects"
+                design: "a LinkedIn message",
+                for: "a tech recruiter",
+                toHelp: "engineers reply instead of ignoring it"
             },
             {
-                design: "a demo booking landing page",
-                for: "a project management software",
-                toHelp: "convert website visitors into qualified leads"
+                design: "a demo booking page",
+                for: "a scheduling tool",
+                toHelp: "visitors book a demo in two clicks"
             },
             {
-                design: "a referral request script",
+                design: "a referral ask",
                 for: "a real estate agent",
-                toHelp: "ask satisfied clients for introductions naturally"
+                toHelp: "happy buyers introduce friends who are about to move"
             },
             {
-                design: "a voicemail script",
-                for: "an insurance sales professional",
-                toHelp: "get prospects to return calls"
+                design: "a market stall pitch",
+                for: "a homemade candle brand",
+                toHelp: "people walking by stop, smell and buy within a minute"
             }
         ],
         intermediate: [
             {
-                design: "a sales presentation deck",
-                for: "an enterprise software solution",
-                toHelp: "convince C-level executives to adopt the platform"
+                design: "a sales deck",
+                for: "an HR software",
+                toHelp: "a CFO see how it pays for itself within a year"
             },
             {
-                design: "an objection handling framework",
-                for: "a high-ticket coaching program",
-                toHelp: "address common concerns and move prospects to close"
+                design: "an objection map",
+                for: "a premium online coaching program",
+                toHelp: "prospects who say \"too expensive\" see the real value"
             },
             {
-                design: "a competitive battle card",
-                for: "a SaaS sales team facing strong competition",
-                toHelp: "position unique value and counter competitor claims"
+                design: "a battle card",
+                for: "a CRM sales team",
+                toHelp: "reps answer \"why not the cheaper competitor?\" with confidence"
             },
             {
-                design: "a value-based pricing pitch",
-                for: "a custom software development agency",
-                toHelp: "justify premium pricing through ROI calculations"
+                design: "a value pitch",
+                for: "a custom software agency",
+                toHelp: "clients compare the price with the cost of doing nothing"
             },
             {
-                design: "a negotiation framework",
-                for: "a commercial real estate broker",
-                toHelp: "navigate complex multi-party deals while protecting margins"
+                design: "a negotiation plan",
+                for: "an office space broker",
+                toHelp: "the broker close a lease between a landlord and a growing startup"
             },
             {
-                design: "a champion-building strategy",
+                design: "a champion kit",
                 for: "an enterprise sales rep",
-                toHelp: "identify and empower internal advocates within prospect organizations"
+                toHelp: "an internal fan convince their own boss"
             },
             {
-                design: "a storytelling pitch structure",
-                for: "a social impact startup",
-                toHelp: "emotionally engage donors while demonstrating measurable impact"
+                design: "a donor pitch",
+                for: "a school meals charity",
+                toHelp: "donors feel the story and trust the numbers"
             },
             {
-                design: "a proof-of-concept proposal",
-                for: "a data analytics consulting firm",
-                toHelp: "de-risk large contracts with pilot programs"
+                design: "a pilot proposal",
+                for: "a data consulting firm",
+                toHelp: "a cautious client say yes to a small 6-week trial"
             },
             {
-                design: "a multi-stakeholder presentation",
-                for: "a healthcare technology vendor",
-                toHelp: "address diverse concerns of doctors, administrators, and patients"
+                design: "a hospital pitch",
+                for: "a patient scheduling tool",
+                toHelp: "doctors, nurses and administrators each see what is in it for them"
             },
             {
-                design: "a renewal conversation framework",
-                for: "a SaaS customer success manager",
-                toHelp: "expand accounts while addressing usage gaps"
+                design: "a renewal conversation",
+                for: "a software customer success team",
+                toHelp: "customers who barely use the product renew and grow"
             }
         ],
         advanced: [
             {
-                design: "a strategic account plan",
-                for: "an enterprise software vendor targeting Fortune 500",
-                toHelp: "orchestrate complex multi-stakeholder sales cycles"
+                design: "an account map",
+                for: "a software vendor selling to a large bank",
+                toHelp: "the team win over 12 decision makers one by one"
             },
             {
-                design: "an investor pitch deck",
-                for: "a seed-stage startup raising Series A",
-                toHelp: "secure $5M funding with compelling growth narrative"
+                design: "a seed investor pitch",
+                for: "an early startup raising €2M",
+                toHelp: "investors believe in the story within 10 slides"
             },
             {
                 design: "a partnership proposal",
-                for: "a marketplace platform seeking channel partners",
-                toHelp: "structure mutually beneficial co-selling agreements"
+                for: "a booking platform and a hotel chain",
+                toHelp: "both sides see how they earn more together"
             },
             {
-                design: "a boardroom transformation pitch",
-                for: "a management consulting firm",
-                toHelp: "sell a $2M organizational change initiative to skeptical board members"
+                design: "a board pitch",
+                for: "a consulting firm",
+                toHelp: "skeptical board members approve a big reorganization"
             },
             {
-                design: "a global expansion sales playbook",
-                for: "a SaaS company entering Asia-Pacific markets",
-                toHelp: "adapt messaging and tactics for diverse cultural contexts"
+                design: "a market entry playbook",
+                for: "a software company entering Japan",
+                toHelp: "sales reps adapt their pitch to a different business culture"
             },
             {
-                design: "a category creation pitch",
-                for: "a startup defining a new market",
-                toHelp: "convince prospects they have a problem they didn't know existed"
+                design: "a new category pitch",
+                for: "a startup selling a kind of product nobody has seen",
+                toHelp: "prospects realize they have a problem worth solving"
             },
             {
-                design: "a hostile takeover defense presentation",
-                for: "a boutique investment bank",
-                toHelp: "persuade shareholders to reject acquisition offer"
-            },
-            {
-                design: "a crisis turnkey sales plan",
+                design: "a crisis call script",
                 for: "a cybersecurity firm",
-                toHelp: "sell emergency incident response during active data breach"
+                toHelp: "a panicked company hire them in the middle of an attack"
             },
             {
-                design: "a consortium sale strategy",
-                for: "an infrastructure technology vendor",
-                toHelp: "coordinate bid across multiple government agencies and contractors"
+                design: "a public tender plan",
+                for: "a smart traffic light company",
+                toHelp: "three city departments agree on one joint purchase"
             },
             {
-                design: "a platform ecosystem pitch",
-                for: "a B2B marketplace",
-                toHelp: "sell vision that requires prospects to change entire business model"
+                design: "a marketplace pitch",
+                for: "a wholesale platform for restaurants",
+                toHelp: "owners change how they have bought supplies for 20 years"
+            },
+            {
+                design: "a price increase announcement",
+                for: "a popular design tool",
+                toHelp: "loyal customers accept a higher price without leaving"
             }
         ]
     },
@@ -478,315 +483,315 @@ const challenges = {
         beginner: [
             {
                 design: "a project timeline",
-                for: "a website redesign project",
-                toHelp: "coordinate designers, developers, and stakeholders"
+                for: "a website redesign",
+                toHelp: "designers, developers and the client stay on the same page"
             },
             {
-                design: "a process documentation",
-                for: "a customer support team",
-                toHelp: "standardize ticket handling and reduce response times"
+                design: "a support playbook",
+                for: "a five-person support team",
+                toHelp: "every customer get the same quality answer"
             },
             {
-                design: "a resource allocation plan",
+                design: "a weekly workload board",
                 for: "a small marketing agency",
-                toHelp: "balance team workload across client projects"
+                toHelp: "the team share client work fairly"
             },
             {
-                design: "a meeting agenda framework",
-                for: "a remote-first startup",
-                toHelp: "run efficient, productive team sync meetings"
+                design: "a meeting format",
+                for: "a remote startup",
+                toHelp: "the team finish weekly meetings in 30 minutes with clear next steps"
             },
             {
-                design: "a simple inventory system",
-                for: "a small retail store",
-                toHelp: "track stock levels and prevent shortages"
+                design: "an inventory system",
+                for: "a small bookstore",
+                toHelp: "the owner never run out of bestsellers"
             },
             {
                 design: "a client onboarding checklist",
-                for: "a freelance consulting business",
-                toHelp: "ensure smooth project kickoffs every time"
+                for: "a freelance consultant",
+                toHelp: "every new project start smoothly"
             },
             {
-                design: "a team capacity planning spreadsheet",
-                for: "a creative agency with 10 people",
-                toHelp: "prevent burnout and overcommitment"
+                design: "a capacity plan",
+                for: "a 10-person design studio",
+                toHelp: "the studio get through busy months without burnout"
             },
             {
-                design: "a decision-making framework",
-                for: "a product team evaluating feature requests",
-                toHelp: "prioritize based on impact and effort"
+                design: "a prioritization matrix",
+                for: "a product team with 50 feature requests",
+                toHelp: "the team choose what to build next"
             },
             {
-                design: "a standard operating procedure",
-                for: "a restaurant opening routine",
-                toHelp: "ensure consistency across multiple shifts"
+                design: "an opening routine",
+                for: "a small restaurant",
+                toHelp: "every shift start the same way, whoever opens"
             },
             {
-                design: "a supplier evaluation checklist",
-                for: "a small manufacturing business",
-                toHelp: "choose reliable vendors for raw materials"
+                design: "a supplier scorecard",
+                for: "a small furniture workshop",
+                toHelp: "the owner pick reliable wood suppliers"
             }
         ],
         intermediate: [
             {
-                design: "a quarterly OKR framework",
-                for: "a fast-growing tech startup",
-                toHelp: "align cross-functional teams around strategic priorities"
+                design: "a quarterly goals board",
+                for: "a fast-growing startup",
+                toHelp: "five teams pull in the same direction"
             },
             {
-                design: "a vendor evaluation matrix",
-                for: "an operations team selecting a CRM system",
-                toHelp: "systematically compare solutions and make data-driven decisions"
+                design: "a tool comparison",
+                for: "an operations team choosing a CRM",
+                toHelp: "the team decide without endless debate"
             },
             {
-                design: "a scaling operations playbook",
-                for: "a marketplace expanding to new markets",
-                toHelp: "replicate success while adapting to local contexts"
+                design: "a city launch checklist",
+                for: "a scooter rental company",
+                toHelp: "the team open in a new city within 30 days"
             },
             {
-                design: "a crisis response plan",
-                for: "an e-commerce company during peak season",
-                toHelp: "handle operational failures and maintain customer satisfaction"
+                design: "a peak season plan",
+                for: "an online toy shop",
+                toHelp: "the team get through Black Friday without losing orders"
             },
             {
-                design: "a supply chain optimization strategy",
-                for: "a direct-to-consumer brand",
-                toHelp: "reduce shipping costs without compromising delivery speed"
+                design: "a delivery network sketch",
+                for: "a coffee brand that sells online",
+                toHelp: "customers get fresh beans while shipping costs drop"
             },
             {
-                design: "a remote work policy framework",
-                for: "a traditionally office-based company",
-                toHelp: "maintain culture and productivity while offering flexibility"
+                design: "a hybrid work policy",
+                for: "an office-first company",
+                toHelp: "people keep the culture and gain flexibility"
             },
             {
-                design: "a product launch coordination plan",
-                for: "a SaaS company with multiple departments",
-                toHelp: "synchronize engineering, marketing, sales, and support efforts"
+                design: "a launch day plan",
+                for: "a software company with five departments",
+                toHelp: "engineering, marketing, sales and support ship on the same day"
             },
             {
-                design: "a customer health scoring system",
-                for: "a B2B subscription service",
-                toHelp: "proactively identify churn risks and expansion opportunities"
+                design: "a customer health score",
+                for: "a B2B subscription company",
+                toHelp: "account managers spot at-risk customers early"
             },
             {
-                design: "a cross-team collaboration model",
-                for: "a matrixed organization",
-                toHelp: "clarify ownership when people report to multiple managers"
+                design: "a responsibility chart",
+                for: "a company where people have two managers",
+                toHelp: "everyone know who decides what"
             },
             {
-                design: "a post-mortem analysis framework",
-                for: "a fintech experiencing service outages",
-                toHelp: "learn from incidents without blame culture"
+                design: "a post-incident review",
+                for: "a payments app after an outage",
+                toHelp: "the team learn from the outage without blaming anyone"
             }
         ],
         advanced: [
             {
-                design: "a business model transformation strategy",
-                for: "a traditional media company pivoting to digital",
-                toHelp: "navigate organizational change while maintaining revenue"
+                design: "a digital shift plan",
+                for: "a print newspaper",
+                toHelp: "the newsroom grow online subscribers while print revenue falls"
             },
             {
-                design: "a merger integration plan",
-                for: "two SaaS companies combining operations",
-                toHelp: "unify processes, systems, and cultures efficiently"
+                design: "a merger plan",
+                for: "two software companies joining",
+                toHelp: "teams combine tools, processes and cultures in 100 days"
             },
             {
-                design: "a multi-year strategic roadmap",
-                for: "a scaling startup planning IPO",
-                toHelp: "balance growth, profitability, and operational excellence"
+                design: "a three-year roadmap",
+                for: "a startup preparing to go public",
+                toHelp: "leaders balance growth with profitability"
             },
             {
-                design: "a platform governance framework",
-                for: "a marketplace with millions of third-party sellers",
-                toHelp: "enforce quality standards without stifling entrepreneurship"
+                design: "a seller rules system",
+                for: "a marketplace with a million sellers",
+                toHelp: "the platform keep quality high without scaring off small sellers"
             },
             {
-                design: "a zero-based budgeting initiative",
-                for: "a public company under activist investor pressure",
-                toHelp: "cut costs strategically while investing in growth areas"
+                design: "a cost reset plan",
+                for: "a public company under investor pressure",
+                toHelp: "leaders cut costs while still funding new bets"
             },
             {
-                design: "a distributed workforce operating model",
-                for: "a global enterprise with 10,000+ employees",
-                toHelp: "standardize processes across 30 countries with different labor laws"
+                design: "an operating model",
+                for: "a company with offices in 30 countries",
+                toHelp: "teams work the same way despite different labor laws"
             },
             {
-                design: "a sustainability transformation program",
-                for: "a manufacturing conglomerate",
-                toHelp: "achieve carbon neutrality without disrupting production"
+                design: "a net zero plan",
+                for: "a group of factories",
+                toHelp: "the company cut emissions without stopping production"
             },
             {
-                design: "a competitive response strategy",
-                for: "an incumbent threatened by disruptive startup",
-                toHelp: "leverage existing strengths while building new capabilities"
+                design: "a response strategy",
+                for: "an old bank facing a mobile-only rival",
+                toHelp: "the bank fight back with what it already does well"
             },
             {
-                design: "a regulatory compliance framework",
-                for: "a fintech expanding into banking services",
-                toHelp: "navigate complex regulations across multiple jurisdictions"
+                design: "a compliance map",
+                for: "a fintech becoming a bank",
+                toHelp: "the team meet the rules in five countries at once"
             },
             {
-                design: "a moonshot project incubation model",
-                for: "a tech giant exploring emerging technologies",
-                toHelp: "balance innovation freedom with accountability to core business"
+                design: "an innovation lab model",
+                for: "a large tech company",
+                toHelp: "small teams take wild bets while staying accountable"
             }
         ]
     },
     "data-analytics": {
         beginner: [
             {
-                design: "a basic metrics dashboard",
-                for: "a content creator tracking audience growth",
-                toHelp: "visualize key performance indicators across platforms"
+                design: "a growth dashboard",
+                for: "a YouTube creator",
+                toHelp: "the creator see which videos bring new subscribers"
             },
             {
-                design: "a sales report template",
-                for: "a small retail business",
-                toHelp: "track daily revenue and identify top-selling products"
+                design: "a daily sales report",
+                for: "a corner shop",
+                toHelp: "the owner spot best sellers and slow days"
             },
             {
-                design: "a customer feedback analysis",
-                for: "a mobile app with user reviews",
-                toHelp: "categorize feedback themes and prioritize improvements"
+                design: "an app review summary",
+                for: "a weather app with 2,000 reviews",
+                toHelp: "the team find the top three complaints"
             },
             {
                 design: "a website traffic report",
-                for: "a blog or portfolio site",
-                toHelp: "understand visitor behavior and popular content"
+                for: "a personal portfolio site",
+                toHelp: "the owner see which projects visitors look at"
             },
             {
-                design: "a monthly expense tracker",
-                for: "a freelancer managing business finances",
-                toHelp: "categorize spending and identify cost-saving opportunities"
+                design: "an expense tracker",
+                for: "a freelancer's business",
+                toHelp: "the freelancer see where the money goes each month"
             },
             {
-                design: "a social media engagement report",
+                design: "a post performance report",
                 for: "a local restaurant's Instagram",
-                toHelp: "identify which posts drive the most customer interest"
+                toHelp: "the owner learn which posts bring people in"
             },
             {
-                design: "a simple conversion funnel",
-                for: "a lead magnet landing page",
-                toHelp: "see where potential customers drop off"
+                design: "a sign-up funnel",
+                for: "a free ebook landing page",
+                toHelp: "the marketer see where visitors give up"
             },
             {
-                design: "a customer satisfaction scorecard",
-                for: "a service business collecting survey responses",
-                toHelp: "spot trends in customer happiness over time"
+                design: "a satisfaction scorecard",
+                for: "a hair salon",
+                toHelp: "the owner spot unhappy customers before they leave"
             },
             {
-                design: "a team productivity dashboard",
-                for: "a project manager tracking task completion",
-                toHelp: "visualize team velocity and identify blockers"
+                design: "a sprint summary",
+                for: "a small product team",
+                toHelp: "the manager see what is blocked and why"
             },
             {
-                design: "an email campaign performance report",
-                for: "a newsletter with growing subscribers",
-                toHelp: "understand open rates and click patterns"
+                design: "a newsletter report",
+                for: "a growing newsletter",
+                toHelp: "the writer learn which topics readers open and click"
             }
         ],
         intermediate: [
             {
-                design: "a cohort retention analysis",
-                for: "a subscription-based mobile app",
-                toHelp: "identify when and why users churn"
+                design: "a retention chart",
+                for: "a meal kit subscription",
+                toHelp: "the team see when and why customers cancel"
             },
             {
-                design: "an A/B test framework",
-                for: "an e-commerce product page",
-                toHelp: "determine which design variation drives more conversions"
+                design: "an A/B test plan",
+                for: "an online shoe store's product page",
+                toHelp: "the team know which version really sells more"
             },
             {
-                design: "a customer segmentation model",
-                for: "a SaaS platform with diverse user base",
-                toHelp: "personalize marketing and product experiences"
+                design: "customer segments",
+                for: "a project management tool",
+                toHelp: "marketers send the right message to each group"
             },
             {
-                design: "a funnel conversion analysis",
-                for: "a lead generation website",
-                toHelp: "identify drop-off points and optimization opportunities"
+                design: "a funnel breakdown",
+                for: "a car insurance quote site",
+                toHelp: "the team find the step where most people quit"
             },
             {
-                design: "a revenue forecasting model",
-                for: "a growing SaaS business",
-                toHelp: "predict monthly recurring revenue based on historical trends"
+                design: "a revenue forecast",
+                for: "a growing software company",
+                toHelp: "the founders plan next year's hiring"
             },
             {
-                design: "a customer lifetime value calculator",
-                for: "a subscription box service",
-                toHelp: "determine how much to spend on customer acquisition"
+                design: "a customer value calculator",
+                for: "a razor subscription",
+                toHelp: "marketers know how much they can spend to win a customer"
             },
             {
-                design: "a product usage heat map",
-                for: "a mobile app development team",
-                toHelp: "visualize which features users engage with most"
+                design: "a feature usage map",
+                for: "a note-taking app",
+                toHelp: "product managers see which features nobody uses"
             },
             {
-                design: "a seasonality analysis dashboard",
-                for: "an e-commerce fashion retailer",
-                toHelp: "prepare inventory based on predictable demand patterns"
+                design: "a seasonality dashboard",
+                for: "a fashion retailer",
+                toHelp: "buyers order the right stock before each season"
             },
             {
-                design: "a multi-touch attribution report",
-                for: "a digital marketing team",
-                toHelp: "understand which channels contribute to conversions"
+                design: "a channel contribution report",
+                for: "a marketing team",
+                toHelp: "the team see which channels really bring customers"
             },
             {
-                design: "a user journey mapping analysis",
-                for: "a fintech onboarding flow",
-                toHelp: "identify friction points in the sign-up process"
+                design: "an onboarding drop-off analysis",
+                for: "a banking app",
+                toHelp: "the team fix the step where new users give up"
             }
         ],
         advanced: [
             {
-                design: "a predictive churn model",
-                for: "a subscription service",
-                toHelp: "proactively identify at-risk customers for retention campaigns"
+                design: "a churn early warning system",
+                for: "a streaming service",
+                toHelp: "the retention team reach unhappy subscribers before they cancel"
             },
             {
-                design: "an attribution modeling system",
-                for: "a multi-channel marketing operation",
-                toHelp: "understand true impact of each touchpoint on conversions"
+                design: "a delivery time predictor",
+                for: "a food delivery app",
+                toHelp: "customers get honest arrival times, even in the rain"
             },
             {
-                design: "a real-time anomaly detection dashboard",
-                for: "a high-traffic e-commerce platform",
-                toHelp: "immediately identify and respond to unusual patterns or issues"
+                design: "an anomaly alert dashboard",
+                for: "a busy online store",
+                toHelp: "the on-call team catch problems before customers notice"
             },
             {
-                design: "a causal inference framework",
-                for: "a product team testing new features",
-                toHelp: "distinguish correlation from causation in user behavior changes"
+                design: "an experiment readout",
+                for: "a product team that shipped a redesign in December",
+                toHelp: "leaders tell whether growth came from the redesign or the holidays"
             },
             {
-                design: "a dynamic pricing algorithm",
-                for: "a ride-sharing platform",
-                toHelp: "optimize supply-demand matching across cities in real-time"
+                design: "a surge pricing model",
+                for: "a ride hailing app",
+                toHelp: "riders and drivers both find the price fair at rush hour"
             },
             {
-                design: "a fraud detection system",
-                for: "a payment processing company",
-                toHelp: "identify suspicious transactions without blocking legitimate users"
+                design: "a fraud review queue",
+                for: "a payments company",
+                toHelp: "analysts stop fraud without blocking honest customers"
             },
             {
-                design: "a recommendation engine performance audit",
-                for: "a streaming entertainment platform",
-                toHelp: "measure and improve algorithmic content discovery"
+                design: "a recommendation quality report",
+                for: "a music streaming app",
+                toHelp: "the team see if recommendations help people discover new artists"
             },
             {
-                design: "a multi-dimensional cohort analysis",
-                for: "a marketplace with buyers and sellers",
-                toHelp: "understand network effects and cross-side dynamics"
+                design: "a supply and demand dashboard",
+                for: "a freelancer marketplace",
+                toHelp: "the team balance client demand and freelancer supply"
             },
             {
-                design: "a real-time personalization engine",
-                for: "a news media platform",
-                toHelp: "serve individualized content while maintaining editorial standards"
+                design: "a personalized homepage plan",
+                for: "a news site",
+                toHelp: "readers get relevant stories without missing the big news of the day"
             },
             {
-                design: "a data quality governance framework",
-                for: "an enterprise with siloed data systems",
-                toHelp: "ensure consistency and accuracy across hundreds of data sources"
+                design: "a data quality checklist",
+                for: "a company with 200 data sources",
+                toHelp: "analysts trust the numbers in every report"
             }
         ]
     }
