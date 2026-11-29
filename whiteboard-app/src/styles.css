@@ -334,3 +334,94 @@ html, body, #root, .wd-app {
   content: "Select something on the board, right-click and choose Add to library.";
   font-size: 0.875rem;
 }
+
+/* Live session dialog */
+.wd-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.wd-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--wd-surface);
+  color: var(--wd-text);
+  box-shadow: var(--wd-shadow);
+  font-family: var(--wd-font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.wd-dialog h2 {
+  margin: 0 0 12px;
+  font-family: var(--wd-font-display);
+  font-size: 20px;
+}
+.wd-dialog p { margin: 0 0 16px; color: var(--wd-muted); }
+.wd-dialog .wd-btn { height: 38px; padding: 0 16px; }
+.wd-dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wd-muted);
+  font-size: 22px;
+  cursor: pointer;
+}
+.wd-dialog-close:hover { background: var(--wd-hover); }
+.wd-field { display: block; margin-bottom: 16px; }
+.wd-field > span { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+.wd-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--wd-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wd-text);
+  font: inherit;
+  box-sizing: border-box;
+}
+.wd-link-row { display: flex; gap: 8px; }
+.wd-link-row input { min-width: 0; flex: 1; }
+.wd-live-status { font-weight: 600; }
+.wd-dialog .wd-live-status.is-connected { color: #15803d; }
+.wd-dialog .wd-live-status.is-full { color: var(--wd-brand); }
+.wd-dialog-note { font-size: 13px; }
+.wd-btn-danger { border-color: var(--wd-brand); color: var(--wd-brand); }
+
+/* Share button in the site's red instead of Excalidraw's purple and green */
+.excalidraw .collab-button,
+.excalidraw .collab-button.active.active {
+  --button-bg: var(--wd-brand);
+  --button-border: var(--wd-brand);
+  --button-hover-bg: var(--wd-brand-dark);
+  --button-hover-border: var(--wd-brand-dark);
+  --button-active-bg: var(--wd-brand-dark);
+  background-color: var(--wd-brand);
+  border-color: var(--wd-brand);
+  color: #fff;
+}
+.excalidraw .collab-button.active.active:hover,
+.excalidraw .collab-button.active.active:active {
+  background-color: var(--wd-brand-dark);
+  border-color: var(--wd-brand-dark);
+}
+.excalidraw .CollabButton-collaborators {
+  background-color: #fff;
+  color: var(--wd-brand);
+  font-family: var(--wd-font-ui);
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--wd-brand);
+}

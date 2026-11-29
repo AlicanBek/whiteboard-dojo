@@ -2,11 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CaptureUpdateAction,
   Excalidraw,
+  LiveCollaborationTrigger,
   MainMenu,
   Sidebar,
   WelcomeScreen,
   getSceneVersion,
   loadFromBlob,
+  reconcileElements,
   restoreElements,
   serializeAsJSON,
   useHandleLibrary,
@@ -33,11 +35,19 @@ import {
 } from "./challenge.js";
 import BoardsPanel from "./BoardsPanel.jsx";
 import ChallengeTimer from "./ChallengeTimer.jsx";
+import LiveDialog from "./LiveDialog.jsx";
+import { LiveSession, newRoom, readRoomFromUrl, roomLink, setRoomInUrl } from "./collab.js";
 import { DiceIcon, PencilIcon, UploadIcon } from "./icons.jsx";
 import { track } from "./track.js";
 
 const THEME_KEY = "wd-theme";
 const SAVE_DELAY_MS = 600;
+const NAME_KEY = "wd-name";
+const LIVE_BOARDS_KEY = "wd-live-boards"; // room id -> board id, so rejoining reopens the same board
+const SEND_DELAY_MS = 50;
+const POINTER_DELAY_MS = 40;
+const FULL_SYNC_MS = 20000;
+const MAX_LIVE_MESSAGE_CHARS = 1_500_000; // the relay drops anything over 2 MB
 // New boards start clean: the "Normal" font and straight "Architect" lines
 // instead of Excalidraw's handwritten, sketchy defaults.
 const EMPTY_VIEW = {
@@ -48,6 +58,18 @@ const EMPTY_VIEW = {
   currentItemFontFamily: NORMAL_FONT_FAMILY,
   currentItemRoughness: 0,
 };
+
+function readName() {
+  try { return localStorage.getItem(NAME_KEY) || ""; } catch { return ""; }
+}
+
+function readLiveBoards() {
+  try { return JSON.parse(localStorage.getItem(LIVE_BOARDS_KEY)) || {}; } catch { return {}; }
+}
+
+function rememberLiveBoard(roomId, boardId) {
+  try { localStorage.setItem(LIVE_BOARDS_KEY, JSON.stringify({ ...readLiveBoards(), [roomId]: boardId })); } catch { /* storage blocked */ }
+}
 
 function readTheme() {
   try { return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch { return "light"; }
@@ -73,6 +95,9 @@ export default function App() {
   const [boards, setBoards] = useState([]);
   const [current, setCurrent] = useState(null); // { id, data, isNew }
   const [theme, setTheme] = useState(readTheme);
+  const [live, setLive] = useState(null); // { room, boardId, link, status, peerCount }
+  const [liveDialog, setLiveDialog] = useState(false);
+  const [name, setName] = useState(readName);
 
   const pending = useRef(null);
   const saveTimer = useRef(null);
@@ -121,9 +146,19 @@ export default function App() {
     refreshBoards();
   }, [flush, refreshBoards]);
 
-  // First load: a challenge from the Dojo gets its own board; otherwise reopen the last one.
+  // First load: a live session link opens that session's board, a challenge from the Dojo
+  // gets its own board, otherwise reopen the last one.
+  const joinRoom = useRef(readRoomFromUrl());
   useEffect(() => {
     (async () => {
+      const room = joinRoom.current;
+      if (room) {
+        const known = readLiveBoards()[room.roomId];
+        const id = (known && (await loadBoard(known)) && known) || (await createBoard({ title: "Live session" }));
+        rememberLiveBoard(room.roomId, id);
+        track("live_session_joined");
+        return openBoard(id, { isNew: true });
+      }
       const challenge = readChallengeFromUrl();
       if (challenge) {
         const id = await createBoard({ title: challengeTitle(challenge), challenge });
@@ -190,6 +225,169 @@ export default function App() {
     })();
   }, [api, current]);
 
+  // ---- Live session ----------------------------------------------------------------
+  // Each element is sent when its version moves past what the room already has, and
+  // incoming elements are merged with reconcileElements, the same way Excalidraw's own
+  // collaboration does it.
+  const session = useRef(null);
+  const roomVersions = useRef(new Map()); // element id -> highest version sent or received
+  const roomFiles = useRef(new Set()); // image file ids the room already has
+  const collaborators = useRef(new Map());
+  const sendTimer = useRef(null);
+  const pointerTimer = useRef(null);
+  const lastPointer = useRef(null);
+  const warnedLarge = useRef(false);
+  const nameRef = useRef(name);
+  nameRef.current = name;
+
+  const sendScene = useCallback((full = false) => {
+    const s = session.current;
+    if (!api || !s?.isOpen) return;
+    const files = api.getFiles();
+    const elements = api.getSceneElementsIncludingDeleted().filter(
+      (el) => full || el.version > (roomVersions.current.get(el.id) ?? -1),
+    );
+    if (!elements.length) return;
+    const newFiles = {};
+    for (const el of elements) {
+      if (el.isDeleted || !el.fileId || !files[el.fileId]) continue;
+      if (full || !roomFiles.current.has(el.fileId)) newFiles[el.fileId] = files[el.fileId];
+    }
+    let payload = { type: "scene", elements, files: newFiles };
+    if (JSON.stringify(payload).length > MAX_LIVE_MESSAGE_CHARS) {
+      payload = { type: "scene", elements, files: {} };
+      if (!warnedLarge.current) {
+        warnedLarge.current = true;
+        window.alert("Some images are too large to share in a live session. Everything else is still shared.");
+      }
+    }
+    for (const el of elements) roomVersions.current.set(el.id, Math.max(el.version, roomVersions.current.get(el.id) ?? -1));
+    for (const id of Object.keys(payload.files)) roomFiles.current.add(id);
+    s.send(payload);
+  }, [api]);
+
+  const scheduleSend = useCallback(() => {
+    if (!session.current || sendTimer.current) return;
+    sendTimer.current = setTimeout(() => {
+      sendTimer.current = null;
+      sendScene();
+    }, SEND_DELAY_MS);
+  }, [sendScene]);
+
+  const applyRemote = useCallback((payload, from) => {
+    if (!api) return;
+    if (payload.type === "scene") {
+      const remote = restoreElements(payload.elements, null);
+      for (const el of remote) roomVersions.current.set(el.id, Math.max(el.version, roomVersions.current.get(el.id) ?? -1));
+      const fileList = Object.values(payload.files || {});
+      for (const f of fileList) roomFiles.current.add(f.id);
+      if (fileList.length) api.addFiles(fileList);
+      const merged = reconcileElements(api.getSceneElementsIncludingDeleted(), remote, api.getAppState());
+      api.updateScene({ elements: merged, captureUpdate: CaptureUpdateAction.NEVER });
+    } else if (payload.type === "pointer") {
+      collaborators.current.set(from, {
+        id: from,
+        socketId: from,
+        username: payload.name || "Guest",
+        pointer: payload.pointer,
+        button: payload.button,
+        selectedElementIds: payload.selected || {},
+      });
+      api.updateScene({ collaborators: new Map(collaborators.current) });
+    }
+  }, [api]);
+
+  const removeCollaborator = useCallback((id) => {
+    if (!collaborators.current.delete(id)) return;
+    api?.updateScene({ collaborators: new Map(collaborators.current) });
+  }, [api]);
+
+  const startSession = useCallback((room, boardId) => {
+    session.current?.close();
+    roomVersions.current = new Map();
+    roomFiles.current = new Set();
+    collaborators.current = new Map();
+    setRoomInUrl(room);
+    rememberLiveBoard(room.roomId, boardId);
+    setLive({ room, boardId, link: roomLink(room), status: "connecting", peerCount: 0 });
+    const update = (patch) => setLive((l) => (l && l.room.roomId === room.roomId ? { ...l, ...patch } : l));
+    session.current = new LiveSession(room, {
+      onStatus: (status) => update({ status }),
+      onWelcome: (peers) => update({ peerCount: peers.length }),
+      // Whoever is already here sends the whole board to the newcomer.
+      onPeerJoined: () => {
+        update({ peerCount: session.current.peers.size });
+        setTimeout(() => sendScene(true), 100);
+      },
+      onPeerLeft: (id) => {
+        update({ peerCount: session.current?.peers.size ?? 0 });
+        removeCollaborator(id);
+      },
+      onMessage: applyRemote,
+    });
+  }, [sendScene, applyRemote, removeCollaborator]);
+
+  const stopSession = useCallback(() => {
+    session.current?.close();
+    session.current = null;
+    clearTimeout(sendTimer.current);
+    sendTimer.current = null;
+    collaborators.current = new Map();
+    api?.updateScene({ collaborators: new Map() });
+    setRoomInUrl(null);
+    setLive(null);
+  }, [api]);
+
+  // Join the room from the link once its board is on screen.
+  useEffect(() => {
+    const room = joinRoom.current;
+    if (!api || !room || !current || shownBoardId.current !== current.id) return;
+    joinRoom.current = null;
+    startSession(room, current.id);
+  }, [api, current, startSession]);
+
+  // Switching to another board ends the session for this browser.
+  useEffect(() => {
+    if (live && current && live.boardId !== current.id) stopSession();
+  }, [live, current, stopSession]);
+
+  // A periodic full sync repairs anything a dropped message missed.
+  useEffect(() => {
+    if (live?.status !== "connected") return;
+    const timer = setInterval(() => sendScene(true), FULL_SYNC_MS);
+    return () => clearInterval(timer);
+  }, [live?.status, sendScene]);
+
+  useEffect(() => () => session.current?.close(), []);
+
+  const onPointerUpdate = useCallback(({ pointer, button }) => {
+    if (!session.current) return;
+    lastPointer.current = { pointer, button };
+    if (pointerTimer.current) return;
+    pointerTimer.current = setTimeout(() => {
+      pointerTimer.current = null;
+      const p = lastPointer.current;
+      session.current?.send({
+        type: "pointer",
+        pointer: p.pointer,
+        button: p.button,
+        name: nameRef.current.trim() || "Guest",
+        selected: api?.getAppState().selectedElementIds,
+      });
+    }, POINTER_DELAY_MS);
+  }, [api]);
+
+  const onNameChange = useCallback((value) => {
+    setName(value);
+    try { localStorage.setItem(NAME_KEY, value); } catch { /* storage blocked */ }
+  }, []);
+
+  const onStartLive = useCallback(() => {
+    if (!current) return;
+    track("live_session_started");
+    startSession(newRoom(), current.id);
+  }, [current, startSession]);
+
   const onChange = useCallback((elements, appState, files) => {
     const boardId = shownBoardId.current;
     if (!boardId) return;
@@ -205,10 +403,11 @@ export default function App() {
       editedThisSession.current.add(boardId);
       track("board_edited");
     }
+    if (changed) scheduleSend();
     pending.current = { id: boardId, elements, appState, files, version, changed };
     clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(flush, SAVE_DELAY_MS);
-  }, [theme, flush]);
+  }, [theme, flush, scheduleSend]);
 
   const newBoard = useCallback(async () => {
     const id = await createBoard();
@@ -279,13 +478,20 @@ export default function App() {
         excalidrawAPI={setApi}
         initialData={initialData.current}
         onChange={onChange}
+        onPointerUpdate={onPointerUpdate}
+        isCollaborating={Boolean(live)}
         UIOptions={{ canvasActions: { loadScene: false } }}
         // Phones get no room up there; "My boards" is in the menu instead.
-        renderTopRightUI={(isMobile) => !isMobile && (
-          <button className="wd-board-pill" onClick={toggleBoards} title="My boards">
-            <span className="wd-board-pill-title">{title}</span>
-            <span aria-hidden="true">▾</span>
-          </button>
+        renderTopRightUI={(isMobile) => (
+          <>
+            <LiveCollaborationTrigger isCollaborating={Boolean(live)} onSelect={() => setLiveDialog(true)} />
+            {!isMobile && (
+              <button className="wd-board-pill" onClick={toggleBoards} title="My boards">
+                <span className="wd-board-pill-title">{title}</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+            )}
+          </>
         )}
       >
         <MainMenu>
@@ -366,6 +572,17 @@ export default function App() {
 
       {challenge && !challenge.hidden && (
         <ChallengeTimer key={current.id} challenge={challenge} onClose={() => setChallengeHidden(true)} />
+      )}
+
+      {liveDialog && (
+        <LiveDialog
+          live={live}
+          name={name}
+          onNameChange={onNameChange}
+          onStart={onStartLive}
+          onStop={() => { stopSession(); setLiveDialog(false); }}
+          onClose={() => setLiveDialog(false)}
+        />
       )}
 
       <input

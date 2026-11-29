@@ -1,0 +1,16 @@
+# Relay for live sessions on the whiteboard. It only forwards encrypted messages
+# between people in the same room and stores nothing.
+name = "whiteboard-dojo-collab"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "collab.whiteboarddojo.com", custom_domain = true }]
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+# SQLite-backed Durable Objects are available on the Workers Free plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
