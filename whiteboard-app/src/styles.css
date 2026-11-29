@@ -401,27 +401,40 @@ html, body, #root, .wd-app {
 .wd-dialog-note { font-size: 13px; }
 .wd-btn-danger { border-color: var(--wd-brand); color: var(--wd-brand); }
 
-/* Share button in the site's red instead of Excalidraw's purple and green */
-.excalidraw .collab-button,
-.excalidraw .collab-button.active.active {
-  --button-bg: var(--wd-brand);
-  --button-border: var(--wd-brand);
-  --button-hover-bg: var(--wd-brand-dark);
-  --button-hover-border: var(--wd-brand-dark);
-  --button-active-bg: var(--wd-brand-dark);
-  background-color: var(--wd-brand);
-  border-color: var(--wd-brand);
-  color: #fff;
-}
-.excalidraw .collab-button.active.active:hover,
-.excalidraw .collab-button.active.active:active {
-  background-color: var(--wd-brand-dark);
-  border-color: var(--wd-brand-dark);
-}
-.excalidraw .CollabButton-collaborators {
-  background-color: #fff;
+/* Share button: outlined in the site's red, quieter than a filled button */
+.wd-share-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid var(--wd-brand);
+  border-radius: 8px;
+  background: var(--island-bg-color);
   color: var(--wd-brand);
-  font-family: var(--wd-font-ui);
-  font-weight: 700;
-  box-shadow: 0 0 0 1px var(--wd-brand);
+  box-shadow: var(--shadow-island);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wd-share-btn:hover { background: var(--button-hover-bg); }
+.wd-share-btn svg { width: 18px; height: 18px; }
+.wd-share-btn.is-live { background: #fdecec; }
+.wd-app[data-theme="dark"] .wd-share-btn.is-live { background: rgba(227, 39, 39, 0.16); }
+.wd-share-count {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--wd-brand);
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  box-sizing: border-box;
 }

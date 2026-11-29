@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CaptureUpdateAction,
   Excalidraw,
-  LiveCollaborationTrigger,
   MainMenu,
   Sidebar,
   WelcomeScreen,
@@ -37,7 +36,7 @@ import BoardsPanel from "./BoardsPanel.jsx";
 import ChallengeTimer from "./ChallengeTimer.jsx";
 import LiveDialog from "./LiveDialog.jsx";
 import { LiveSession, newRoom, readRoomFromUrl, roomLink, setRoomInUrl } from "./collab.js";
-import { DiceIcon, PencilIcon, UploadIcon } from "./icons.jsx";
+import { DiceIcon, PencilIcon, PeopleIcon, UploadIcon } from "./icons.jsx";
 import { track } from "./track.js";
 
 const THEME_KEY = "wd-theme";
@@ -481,16 +480,22 @@ export default function App() {
         onPointerUpdate={onPointerUpdate}
         isCollaborating={Boolean(live)}
         UIOptions={{ canvasActions: { loadScene: false } }}
-        // Phones get no room up there; "My boards" is in the menu instead.
-        renderTopRightUI={(isMobile) => (
+        // Phones get no room up there; "Live session" and "My boards" are in the menu instead.
+        renderTopRightUI={(isMobile) => !isMobile && (
           <>
-            <LiveCollaborationTrigger isCollaborating={Boolean(live)} onSelect={() => setLiveDialog(true)} />
-            {!isMobile && (
-              <button className="wd-board-pill" onClick={toggleBoards} title="My boards">
-                <span className="wd-board-pill-title">{title}</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-            )}
+            <button
+              className={`wd-share-btn${live ? " is-live" : ""}`}
+              onClick={() => setLiveDialog(true)}
+              title={live ? "Live session" : "Draw together in a live session"}
+            >
+              <PeopleIcon />
+              <span>Share</span>
+              {live?.peerCount > 0 && <span className="wd-share-count">{live.peerCount + 1}</span>}
+            </button>
+            <button className="wd-board-pill" onClick={toggleBoards} title="My boards">
+              <span className="wd-board-pill-title">{title}</span>
+              <span aria-hidden="true">▾</span>
+            </button>
           </>
         )}
       >
@@ -498,6 +503,7 @@ export default function App() {
           <MainMenu.Item onSelect={newBoard}>New board</MainMenu.Item>
           <MainMenu.Item onSelect={toggleBoards}>My boards</MainMenu.Item>
           <MainMenu.Item onSelect={importBoard}>Import board…</MainMenu.Item>
+          <MainMenu.Item onSelect={() => setLiveDialog(true)}>{live ? "Live session" : "Start live session…"}</MainMenu.Item>
           <MainMenu.DefaultItems.Export />
           <MainMenu.DefaultItems.SaveAsImage />
           <MainMenu.Separator />

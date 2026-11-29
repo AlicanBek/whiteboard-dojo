@@ -39,3 +39,14 @@ export function UploadIcon() {
     </Icon>
   );
 }
+
+export function PeopleIcon() {
+  return (
+    <Icon>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+      <path d="M15.5 5.2a3 3 0 0 1 0 5.6" />
+      <path d="M17.5 14.3a5.5 5.5 0 0 1 3 4.7" />
+    </Icon>
+  );
+}
