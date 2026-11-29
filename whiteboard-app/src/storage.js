@@ -23,10 +23,10 @@ export async function listBoards() {
   return [...list].sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
-export async function createBoard({ title = "Untitled board", scene = {}, challenge = null } = {}) {
+export async function createBoard({ title = "Untitled board", scene = {}, challenge = null, diagram = null } = {}) {
   const id = crypto.randomUUID();
   const now = Date.now();
-  await set(`board:${id}`, { elements: [], appState: {}, files: {}, ...scene, challenge }, store);
+  await set(`board:${id}`, { elements: [], appState: {}, files: {}, ...scene, challenge, diagram }, store);
   await updateIndex((list) => [{ id, title, createdAt: now, updatedAt: now }, ...list]);
   return id;
 }

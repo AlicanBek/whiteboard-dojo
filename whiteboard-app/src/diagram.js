@@ -1,0 +1,58 @@
+// Diagram links: /whiteboard/#mermaid=<url-encoded Mermaid>&title=<optional title>
+//
+// AI assistants are good at writing Mermaid, so any of them can build one of these
+// links without an integration. The diagram travels in the #fragment, which browsers
+// never send to a server, and opens as a new board of real, editable shapes.
+
+import { NORMAL_FONT_FAMILY } from "./challenge.js";
+
+const MAX_SOURCE_CHARS = 20000;
+
+// URLSearchParams would turn "+" into a space, which can break Mermaid, so the
+// fragment is split and decoded by hand.
+function readHashParams() {
+  const params = {};
+  for (const part of location.hash.slice(1).split("&")) {
+    const eq = part.indexOf("=");
+    if (eq < 1) continue;
+    try {
+      params[part.slice(0, eq)] = decodeURIComponent(part.slice(eq + 1));
+    } catch {
+      params[part.slice(0, eq)] = part.slice(eq + 1);
+    }
+  }
+  return params;
+}
+
+export function readDiagramFromUrl() {
+  const params = readHashParams();
+  const source = params.mermaid?.trim();
+  if (!source || source.length > MAX_SOURCE_CHARS) return null;
+  const title = params.title?.trim().slice(0, 80) || null;
+  return { source, title };
+}
+
+export function clearDiagramFromUrl() {
+  history.replaceState(null, "", `${location.origin}${location.pathname}`);
+}
+
+// Same look as everything else on the board: the clean "Normal" font and straight lines.
+function restyle(el) {
+  const styled = { ...el, roughness: 0 };
+  if (el.type === "text") styled.fontFamily = NORMAL_FONT_FAMILY;
+  if (el.label) styled.label = { ...el.label, fontFamily: NORMAL_FONT_FAMILY };
+  return styled;
+}
+
+// The converter pulls in Mermaid, which is large, so it only loads when a link needs it.
+export async function diagramElements(source) {
+  const [{ parseMermaidToExcalidraw }, { convertToExcalidrawElements }] = await Promise.all([
+    import("@excalidraw/mermaid-to-excalidraw"),
+    import("@excalidraw/excalidraw"),
+  ]);
+  const { elements, files } = await parseMermaidToExcalidraw(source);
+  return {
+    elements: convertToExcalidrawElements(elements.map(restyle), { regenerateIds: true }),
+    files: files || {},
+  };
+}

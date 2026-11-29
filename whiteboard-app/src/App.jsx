@@ -35,6 +35,7 @@ import {
 import BoardsPanel from "./BoardsPanel.jsx";
 import ChallengeTimer from "./ChallengeTimer.jsx";
 import LiveDialog from "./LiveDialog.jsx";
+import { clearDiagramFromUrl, diagramElements, readDiagramFromUrl } from "./diagram.js";
 import { LiveSession, newRoom, readRoomFromUrl, roomLink, setRoomInUrl } from "./collab.js";
 import { DiceIcon, PencilIcon, PeopleIcon, UploadIcon } from "./icons.jsx";
 import { track } from "./track.js";
@@ -145,8 +146,8 @@ export default function App() {
     refreshBoards();
   }, [flush, refreshBoards]);
 
-  // First load: a live session link opens that session's board, a challenge from the Dojo
-  // gets its own board, otherwise reopen the last one.
+  // First load: a live session link opens that session's board, a diagram link or a
+  // challenge from the Dojo gets its own board, otherwise reopen the last one.
   const joinRoom = useRef(readRoomFromUrl());
   useEffect(() => {
     (async () => {
@@ -156,6 +157,13 @@ export default function App() {
         const id = (known && (await loadBoard(known)) && known) || (await createBoard({ title: "Live session" }));
         rememberLiveBoard(room.roomId, id);
         track("live_session_joined");
+        return openBoard(id, { isNew: true });
+      }
+      const diagram = readDiagramFromUrl();
+      if (diagram) {
+        const id = await createBoard({ title: diagram.title || "Diagram", diagram: { source: diagram.source } });
+        track("board_created", { source: "diagram_link" });
+        clearDiagramFromUrl();
         return openBoard(id, { isNew: true });
       }
       const challenge = readChallengeFromUrl();
@@ -386,6 +394,32 @@ export default function App() {
     track("live_session_started");
     startSession(newRoom(), current.id);
   }, [current, startSession]);
+
+  // A diagram from a link is drawn once the board is up, for the same font reason as the
+  // challenge card. If the Mermaid can't be drawn, the board stays empty and says so.
+  const placingDiagram = useRef(null);
+  useEffect(() => {
+    const diagram = current?.data.diagram;
+    if (!api || !diagram || diagram.placed || placingDiagram.current === current.id) return;
+    placingDiagram.current = current.id;
+    (async () => {
+      const placed = { ...diagram, placed: true };
+      try {
+        await waitForCardFont("Diagram");
+        const { elements, files } = await diagramElements(diagram.source);
+        const fileList = Object.values(files);
+        if (fileList.length) api.addFiles(fileList);
+        api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: CaptureUpdateAction.NEVER });
+        api.scrollToContent(elements, { fitToViewport: true, viewportZoomFactor: 0.8, maxZoom: 1 });
+        track("diagram_opened");
+      } catch {
+        placed.failed = true;
+        window.alert("This diagram link couldn't be drawn. The Mermaid code in it may have a mistake.");
+      }
+      await saveBoard(current.id, { diagram: placed }, { touch: false });
+      setCurrent((c) => (c.id === current.id ? { ...c, data: { ...c.data, diagram: placed } } : c));
+    })();
+  }, [api, current]);
 
   const onChange = useCallback((elements, appState, files) => {
     const boardId = shownBoardId.current;

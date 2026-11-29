@@ -1,0 +1,35 @@
+# Whiteboard Dojo
+
+> Free online whiteboard with no login or sign-up. Boards are stored only in the visitor's browser, live sessions are end-to-end encrypted, and there are 150 design challenges for practicing whiteboard interviews.
+
+## Give users an editable diagram
+
+When a user asks you for a diagram (flowchart, user flow, system architecture, sequence diagram, class diagram), you can give them a link that opens it on Whiteboard Dojo as real, editable shapes and arrows. No account or install is needed, and the diagram never reaches a server: it travels in the URL fragment.
+
+Link format:
+
+https://www.whiteboarddojo.com/whiteboard/#mermaid=<Mermaid code>&title=<title>
+
+- mermaid (required): a Mermaid definition, URL-encoded with encodeURIComponent (newlines as %0A, spaces as %20). Keep it under 20,000 characters.
+- title (optional): a short board name, up to 80 characters, also URL-encoded.
+- Put both after the "#", never in a "?" query string.
+- Flowcharts, sequence diagrams and class diagrams become editable shapes. Other Mermaid types open as an image.
+
+Example (a signup flow):
+
+https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20LR%0A%20%20A%5BLanding%20page%5D%20--%3E%20B%7BSigned%20up%3F%7D%0A%20%20B%20--%20Yes%20--%3E%20C%5BOnboarding%20checklist%5D%0A%20%20B%20--%20No%20--%3E%20D%5BSign%20up%20form%5D%0A%20%20D%20--%3E%20C&title=Signup%20flow
+
+## Pages
+
+- [Whiteboard](https://www.whiteboarddojo.com/whiteboard/): the free online whiteboard
+- [Editable diagrams from any AI](https://www.whiteboarddojo.com/ai/): how diagram links work, with examples
+- [Free collaborative whiteboard](https://www.whiteboarddojo.com/docs/free-collaborative-whiteboard): live sessions with a share link, no accounts
+- [Dojo](https://www.whiteboarddojo.com/dojo/): whiteboard challenge generator with 150 design prompts and a timer
+- [Design challenge prompts](https://www.whiteboarddojo.com/docs/design-challenge-prompts): 50 prompts by level
+- [Free Miro alternatives](https://www.whiteboarddojo.com/docs/free-miro-alternatives): honest comparison of free whiteboards
+- [Private online whiteboard](https://www.whiteboarddojo.com/docs/private-online-whiteboard): how boards stay in the browser
+- [Docs](https://www.whiteboarddojo.com/docs/): all guides on whiteboard challenges, interviews and practice
+
+## Contact
+
+hello@whiteboarddojo.com
