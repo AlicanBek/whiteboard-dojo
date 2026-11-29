@@ -36,6 +36,11 @@ Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whitebo
 - [Design challenge prompts](https://www.whiteboarddojo.com/docs/design-challenge-prompts): 50 prompts by level
 - [Free Miro alternatives](https://www.whiteboarddojo.com/docs/free-miro-alternatives): honest comparison of free whiteboards
 - [Private online whiteboard](https://www.whiteboarddojo.com/docs/private-online-whiteboard): how boards stay in the browser
+- [Is Miro free?](https://www.whiteboarddojo.com/docs/is-miro-free): what Miro's free plan includes and its limits
+- [Whiteboards without an account](https://www.whiteboarddojo.com/docs/whiteboard-without-account): which whiteboards let you and your guests draw without signing up
+- [Share a whiteboard with a link](https://www.whiteboarddojo.com/docs/share-whiteboard-link): live link, image or file
+- [Drawing whiteboard](https://www.whiteboarddojo.com/docs/online-drawing-whiteboard): freehand drawing in the browser
+- [Online dry erase board](https://www.whiteboarddojo.com/docs/online-dry-erase-board): write, draw and wipe clean for class, meetings and games
 - [Docs](https://www.whiteboarddojo.com/docs/): all guides on whiteboard challenges, interviews and practice
 
 ## Contact
