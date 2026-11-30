@@ -116,18 +116,410 @@
                 <figcaption>A flowchart an assistant wrote, opened from its link and ready to edit.</figcaption>
             </figure>
 
-            <h2>Try it</h2>
-            <p>These links were written the same way an assistant would write them. Open one and edit away:</p>
-            <ul>
-                <li><a href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20LR%0A%20%20A%5BLanding%20page%5D%20--%3E%20B%7BSigned%20up%3F%7D%0A%20%20B%20--%20Yes%20--%3E%20C%5BOnboarding%20checklist%5D%0A%20%20B%20--%20No%20--%3E%20D%5BSign%20up%20form%5D%0A%20%20D%20--%3E%20C%0A%20%20C%20--%3E%20E%5BFirst%20project%20created%5D&amp;title=Signup%20flow" data-track="ai_example_flow">A signup flow</a> (flowchart)</li>
-                <li><a href="https://www.whiteboarddojo.com/whiteboard/#mermaid=sequenceDiagram%0A%20%20participant%20U%20as%20User%0A%20%20participant%20A%20as%20App%0A%20%20participant%20S%20as%20Server%0A%20%20U-%3E%3EA%3A%20Tap%20Pay%0A%20%20A-%3E%3ES%3A%20Create%20payment%0A%20%20S--%3E%3EA%3A%20Payment%20confirmed%0A%20%20A--%3E%3EU%3A%20Show%20receipt&amp;title=Payment%20sequence" data-track="ai_example_sequence">A payment sequence</a> (sequence diagram)</li>
-                <li><a href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20TD%0A%20%20Web%5BWeb%20app%5D%20--%3E%20API%5BAPI%20gateway%5D%0A%20%20API%20--%3E%20Auth%5BAuth%20service%5D%0A%20%20API%20--%3E%20Orders%5BOrders%20service%5D%0A%20%20Orders%20--%3E%20DB%5B%28Postgres%29%5D%0A%20%20Orders%20--%3E%20Queue%5B%5BJob%20queue%5D%5D%0A%20%20Queue%20--%3E%20Worker%5BEmail%20worker%5D&amp;title=Service%20architecture" data-track="ai_example_architecture">A small service architecture</a> (flowchart)</li>
-            </ul>
+            <h2>Templates to start from</h2>
+            <p>Every template below is a diagram link, written the same way an assistant writes one. Click one and it opens as a new board of real shapes you can move, rename and extend. Want a different version? Copy its Mermaid, ask your AI to change it, and open the new link.</p>
+            <h3>Product and UX</h3>
+            <div class="tpl-grid">
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20LR%0A%20%20A%28%5BVisitor%20lands%5D%29%20--%3E%20B%7BHas%20an%20account%3F%7D%0A%20%20B%20--%20Yes%20--%3E%20L%5BLog%20in%5D%0A%20%20B%20--%20No%20--%3E%20S%5BSign%20up%5D%0A%20%20S%20--%3E%20V%5BVerify%20email%5D%0A%20%20V%20--%3E%20O%5BOnboarding%20checklist%5D%0A%20%20L%20--%3E%20H%5BHome%5D%0A%20%20O%20--%3E%20P%28%5BFirst%20project%20created%5D%29%0A%20%20class%20A%20brand%0A%20%20class%20B%20ask%0A%20%20class%20S%2CV%2CO%2CL%2CH%20step%0A%20%20class%20P%20done%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Signup%20and%20onboarding" data-track="ai_template_signup_flow">
+                        <img src="../images/templates/signup-flow.webp" width="1200" height="750" loading="lazy" alt="Signup and onboarding diagram template">
+                        <span class="tpl-name">Signup and onboarding</span>
+                        <span class="tpl-desc">Sign up or log in, verify the email, reach the first win.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart LR
+  A([Visitor lands]) --&gt; B{Has an account?}
+  B -- Yes --&gt; L[Log in]
+  B -- No --&gt; S[Sign up]
+  S --&gt; V[Verify email]
+  V --&gt; O[Onboarding checklist]
+  L --&gt; H[Home]
+  O --&gt; P([First project created])
+  class A brand
+  class B ask
+  class S,V,O,L,H step
+  class P done
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20TD%0A%20%20C%28%5BCart%5D%29%20--%3E%20D%5BDelivery%20details%5D%0A%20%20D%20--%3E%20P%5BPayment%5D%0A%20%20P%20--%3E%20Q%7BPayment%20OK%3F%7D%0A%20%20Q%20--%20Yes%20--%3E%20R%5BOrder%20confirmed%5D%0A%20%20Q%20--%20No%20--%3E%20E%5BShow%20error%20and%20keep%20the%20cart%5D%0A%20%20E%20--%3E%20P%0A%20%20R%20--%3E%20M%28%5BEmail%20receipt%5D%29%0A%20%20class%20C%20brand%0A%20%20class%20D%2CP%2CE%20step%0A%20%20class%20Q%20ask%0A%20%20class%20R%2CM%20done%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Checkout%20with%20payment%20retry" data-track="ai_template_checkout_flow">
+                        <img src="../images/templates/checkout-flow.webp" width="1200" height="750" loading="lazy" alt="Checkout with payment retry diagram template">
+                        <span class="tpl-name">Checkout with payment retry</span>
+                        <span class="tpl-desc">From cart to receipt, with a retry when a payment fails.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart TD
+  C([Cart]) --&gt; D[Delivery details]
+  D --&gt; P[Payment]
+  P --&gt; Q{Payment OK?}
+  Q -- Yes --&gt; R[Order confirmed]
+  Q -- No --&gt; E[Show error and keep the cart]
+  E --&gt; P
+  R --&gt; M([Email receipt])
+  class C brand
+  class D,P,E step
+  class Q ask
+  class R,M done
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20LR%0A%20%20A%5BSees%20a%20friend%27s%20post%5D%20--%3E%20B%5BVisits%20the%20website%5D%0A%20%20B%20--%3E%20C%5BStarts%20a%20free%20trial%5D%0A%20%20C%20--%3E%20D%7BFinds%20it%20useful%20in%20week%20one%3F%7D%0A%20%20D%20--%20Yes%20--%3E%20E%5BPays%20for%20a%20plan%5D%0A%20%20D%20--%20No%20--%3E%20F%5BGets%20a%20reminder%20email%5D%0A%20%20F%20--%3E%20C%0A%20%20E%20--%3E%20G%28%5BInvites%20a%20friend%5D%29%0A%20%20class%20A%2CB%20idea%0A%20%20class%20C%2CF%20step%0A%20%20class%20D%20ask%0A%20%20class%20E%20brand%0A%20%20class%20G%20done%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Customer%20journey%20map" data-track="ai_template_customer_journey">
+                        <img src="../images/templates/customer-journey.webp" width="1200" height="750" loading="lazy" alt="Customer journey map diagram template">
+                        <span class="tpl-name">Customer journey map</span>
+                        <span class="tpl-desc">From hearing about you to inviting a friend.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart LR
+  A[Sees a friend&#x27;s post] --&gt; B[Visits the website]
+  B --&gt; C[Starts a free trial]
+  C --&gt; D{Finds it useful in week one?}
+  D -- Yes --&gt; E[Pays for a plan]
+  D -- No --&gt; F[Gets a reminder email]
+  F --&gt; C
+  E --&gt; G([Invites a friend])
+  class A,B idea
+  class C,F step
+  class D ask
+  class E brand
+  class G done
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+            </div>
+            <h3>Planning and teamwork</h3>
+            <div class="tpl-grid">
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20LR%0A%20%20P%28%5BProduct%5D%29%20--%3E%20P1%5BFeature%20freeze%5D%20--%3E%20P2%5BFinal%20QA%5D%0A%20%20M%28%5BMarketing%5D%29%20--%3E%20M1%5BLaunch%20announcement%5D%20--%3E%20M2%5BLanding%20page%5D%0A%20%20S%28%5BSupport%5D%29%20--%3E%20S1%5BHelp%20articles%5D%20--%3E%20S2%5BTrain%20the%20team%5D%0A%20%20P2%20--%3E%20L%28%28Launch%20day%29%29%0A%20%20M2%20--%3E%20L%0A%20%20S2%20--%3E%20L%0A%20%20L%20--%3E%20R%5BCollect%20feedback%5D%0A%20%20class%20P%2CP1%2CP2%20step%0A%20%20class%20M%2CM1%2CM2%20idea%0A%20%20class%20S%2CS1%2CS2%20done%0A%20%20class%20L%20brand%0A%20%20class%20R%20ask%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Product%20launch%20plan" data-track="ai_template_launch_plan">
+                        <img src="../images/templates/launch-plan.webp" width="1200" height="750" loading="lazy" alt="Product launch plan diagram template">
+                        <span class="tpl-name">Product launch plan</span>
+                        <span class="tpl-desc">Product, marketing and support lanes that meet on launch day.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart LR
+  P([Product]) --&gt; P1[Feature freeze] --&gt; P2[Final QA]
+  M([Marketing]) --&gt; M1[Launch announcement] --&gt; M2[Landing page]
+  S([Support]) --&gt; S1[Help articles] --&gt; S2[Train the team]
+  P2 --&gt; L((Launch day))
+  M2 --&gt; L
+  S2 --&gt; L
+  L --&gt; R[Collect feedback]
+  class P,P1,P2 step
+  class M,M1,M2 idea
+  class S,S1,S2 done
+  class L brand
+  class R ask
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20TD%0A%20%20I%28%5BNew%20feature%20idea%5D%29%20--%3E%20U%7BDo%20users%20ask%20for%20it%3F%7D%0A%20%20U%20--%20No%20--%3E%20W%5BAdd%20to%20backlog%5D%0A%20%20U%20--%20Yes%20--%3E%20F%7BFits%20our%20strategy%3F%7D%0A%20%20F%20--%20No%20--%3E%20N%5BDecline%5D%0A%20%20F%20--%20Yes%20--%3E%20S%7BSmall%20enough%20to%20test%3F%7D%0A%20%20S%20--%20Yes%20--%3E%20T%28%5BRun%20a%20small%20experiment%5D%29%0A%20%20S%20--%20No%20--%3E%20B%5BSplit%20into%20smaller%20pieces%5D%0A%20%20B%20--%3E%20T%0A%20%20class%20I%20brand%0A%20%20class%20U%2CF%2CS%20ask%0A%20%20class%20W%2CN%20muted%0A%20%20class%20B%20step%0A%20%20class%20T%20done%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Should%20we%20build%20this%20feature%3F" data-track="ai_template_feature_decision">
+                        <img src="../images/templates/feature-decision.webp" width="1200" height="750" loading="lazy" alt="Should we build this feature? diagram template">
+                        <span class="tpl-name">Should we build this feature?</span>
+                        <span class="tpl-desc">A decision tree for the next feature request.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart TD
+  I([New feature idea]) --&gt; U{Do users ask for it?}
+  U -- No --&gt; W[Add to backlog]
+  U -- Yes --&gt; F{Fits our strategy?}
+  F -- No --&gt; N[Decline]
+  F -- Yes --&gt; S{Small enough to test?}
+  S -- Yes --&gt; T([Run a small experiment])
+  S -- No --&gt; B[Split into smaller pieces]
+  B --&gt; T
+  class I brand
+  class U,F,S ask
+  class W,N muted
+  class B step
+  class T done
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20LR%0A%20%20T%28%28Weekend%20trip%29%29%20--%3E%20W%5BWhere%5D%0A%20%20T%20--%3E%20A%5BActivities%5D%0A%20%20T%20--%3E%20B%5BBudget%5D%0A%20%20T%20--%3E%20P%5BPacking%5D%0A%20%20W%20--%3E%20W1%5BSeaside%20town%5D%0A%20%20W%20--%3E%20W2%5BMountain%20cabin%5D%0A%20%20A%20--%3E%20A1%5BHiking%5D%0A%20%20A%20--%3E%20A2%5BFood%20market%5D%0A%20%20B%20--%3E%20B1%5BTrain%20tickets%5D%0A%20%20B%20--%3E%20B2%5BTwo%20nights%20stay%5D%0A%20%20P%20--%3E%20P1%5BRain%20jacket%5D%0A%20%20P%20--%3E%20P2%5BSnacks%5D%0A%20%20class%20T%20brand%0A%20%20class%20W%2CA%2CB%2CP%20step%0A%20%20class%20W1%2CW2%2CA1%2CA2%2CB1%2CB2%2CP1%2CP2%20idea%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Brainstorm%3A%20weekend%20trip" data-track="ai_template_brainstorm">
+                        <img src="../images/templates/brainstorm.webp" width="1200" height="750" loading="lazy" alt="Brainstorm: weekend trip diagram template">
+                        <span class="tpl-name">Brainstorm: weekend trip</span>
+                        <span class="tpl-desc">A mind map to fill in. Swap the topic for your own.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart LR
+  T((Weekend trip)) --&gt; W[Where]
+  T --&gt; A[Activities]
+  T --&gt; B[Budget]
+  T --&gt; P[Packing]
+  W --&gt; W1[Seaside town]
+  W --&gt; W2[Mountain cabin]
+  A --&gt; A1[Hiking]
+  A --&gt; A2[Food market]
+  B --&gt; B1[Train tickets]
+  B --&gt; B2[Two nights stay]
+  P --&gt; P1[Rain jacket]
+  P --&gt; P2[Snacks]
+  class T brand
+  class W,A,B,P step
+  class W1,W2,A1,A2,B1,B2,P1,P2 idea
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20TD%0A%20%20T%28%5BTo%20do%5D%29%20~~~%20t1%5BWrite%20release%20notes%5D%20~~~%20t2%5BDesign%20pricing%20page%5D%20~~~%20t3%5BPlan%20team%20offsite%5D%0A%20%20D%28%5BIn%20progress%5D%29%20~~~%20d1%5BFix%20login%20bug%5D%20~~~%20d2%5BInterview%20candidates%5D%0A%20%20X%28%5BDone%5D%29%20~~~%20x1%5BShip%20dark%20mode%5D%20~~~%20x2%5BUpdate%20the%20roadmap%5D%0A%20%20class%20T%2Ct1%2Ct2%2Ct3%20ask%0A%20%20class%20D%2Cd1%2Cd2%20step%0A%20%20class%20X%2Cx1%2Cx2%20done%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Kanban%20board" data-track="ai_template_kanban">
+                        <img src="../images/templates/kanban.webp" width="1200" height="750" loading="lazy" alt="Kanban board diagram template">
+                        <span class="tpl-name">Kanban board</span>
+                        <span class="tpl-desc">To do, in progress and done.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart TD
+  T([To do]) ~~~ t1[Write release notes] ~~~ t2[Design pricing page] ~~~ t3[Plan team offsite]
+  D([In progress]) ~~~ d1[Fix login bug] ~~~ d2[Interview candidates]
+  X([Done]) ~~~ x1[Ship dark mode] ~~~ x2[Update the roadmap]
+  class T,t1,t2,t3 ask
+  class D,d1,d2 step
+  class X,x1,x2 done
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20TD%0A%20%20R%28%28Sprint%20retro%29%29%20--%3E%20G%5BWent%20well%5D%0A%20%20R%20--%3E%20B%5BTo%20improve%5D%0A%20%20R%20--%3E%20A%5BAction%20items%5D%0A%20%20G%20--%3E%20G1%5BShipped%20on%20time%5D%0A%20%20G%20--%3E%20G2%5BGood%20teamwork%5D%0A%20%20B%20--%3E%20B1%5BToo%20many%20meetings%5D%0A%20%20B%20--%3E%20B2%5BUnclear%20specs%5D%0A%20%20A%20--%3E%20A1%5BNo-meeting%20Wednesdays%5D%0A%20%20A%20--%3E%20A2%5BSpec%20review%20before%20kickoff%5D%0A%20%20class%20R%20brand%0A%20%20class%20G%2CG1%2CG2%20done%0A%20%20class%20B%2CB1%2CB2%20ask%0A%20%20class%20A%2CA1%2CA2%20idea%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Sprint%20retro" data-track="ai_template_retro">
+                        <img src="../images/templates/retro.webp" width="1200" height="750" loading="lazy" alt="Sprint retro diagram template">
+                        <span class="tpl-name">Sprint retro</span>
+                        <span class="tpl-desc">Went well, to improve and action items.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart TD
+  R((Sprint retro)) --&gt; G[Went well]
+  R --&gt; B[To improve]
+  R --&gt; A[Action items]
+  G --&gt; G1[Shipped on time]
+  G --&gt; G2[Good teamwork]
+  B --&gt; B1[Too many meetings]
+  B --&gt; B2[Unclear specs]
+  A --&gt; A1[No-meeting Wednesdays]
+  A --&gt; A2[Spec review before kickoff]
+  class R brand
+  class G,G1,G2 done
+  class B,B1,B2 ask
+  class A,A1,A2 idea
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20TD%0A%20%20CEO%28%5BFounder%5D%29%20--%3E%20PM%5BHead%20of%20Product%5D%0A%20%20CEO%20--%3E%20ENG%5BHead%20of%20Engineering%5D%0A%20%20CEO%20--%3E%20MKT%5BHead%20of%20Marketing%5D%0A%20%20PM%20--%3E%20D1%5BDesigner%5D%0A%20%20PM%20--%3E%20D2%5BResearcher%5D%0A%20%20ENG%20--%3E%20E1%5BFrontend%5D%0A%20%20ENG%20--%3E%20E2%5BBackend%5D%0A%20%20MKT%20--%3E%20K1%5BContent%5D%0A%20%20MKT%20--%3E%20K2%5BGrowth%5D%0A%20%20class%20CEO%20brand%0A%20%20class%20PM%2CENG%2CMKT%20step%0A%20%20class%20D1%2CD2%2CE1%2CE2%2CK1%2CK2%20muted%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Team%20org%20chart" data-track="ai_template_org_chart">
+                        <img src="../images/templates/org-chart.webp" width="1200" height="750" loading="lazy" alt="Team org chart diagram template">
+                        <span class="tpl-name">Team org chart</span>
+                        <span class="tpl-desc">A founder, three team leads and their teams.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart TD
+  CEO([Founder]) --&gt; PM[Head of Product]
+  CEO --&gt; ENG[Head of Engineering]
+  CEO --&gt; MKT[Head of Marketing]
+  PM --&gt; D1[Designer]
+  PM --&gt; D2[Researcher]
+  ENG --&gt; E1[Frontend]
+  ENG --&gt; E2[Backend]
+  MKT --&gt; K1[Content]
+  MKT --&gt; K2[Growth]
+  class CEO brand
+  class PM,ENG,MKT step
+  class D1,D2,E1,E2,K1,K2 muted
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+            </div>
+            <h3>Engineering and support</h3>
+            <div class="tpl-grid">
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=sequenceDiagram%0A%20%20actor%20U%20as%20User%0A%20%20participant%20A%20as%20App%0A%20%20participant%20S%20as%20Server%0A%20%20participant%20M%20as%20Email%0A%20%20U-%3E%3EA%3A%20Enter%20email%0A%20%20A-%3E%3ES%3A%20Request%20a%20code%0A%20%20S-%3E%3EM%3A%20Send%206-digit%20code%0A%20%20M--%3E%3EU%3A%20Code%20arrives%0A%20%20U-%3E%3EA%3A%20Type%20the%20code%0A%20%20A-%3E%3ES%3A%20Verify%20code%0A%20%20S--%3E%3EA%3A%20Session%20token%0A%20%20A--%3E%3EU%3A%20Logged%20in&amp;title=Login%20with%20a%20one-time%20code" data-track="ai_template_login_sequence">
+                        <img src="../images/templates/login-sequence.webp" width="1200" height="750" loading="lazy" alt="Login with a one-time code diagram template">
+                        <span class="tpl-name">Login with a one-time code</span>
+                        <span class="tpl-desc">A one-time code login between user, app, server and email.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>sequenceDiagram
+  actor U as User
+  participant A as App
+  participant S as Server
+  participant M as Email
+  U-&gt;&gt;A: Enter email
+  A-&gt;&gt;S: Request a code
+  S-&gt;&gt;M: Send 6-digit code
+  M--&gt;&gt;U: Code arrives
+  U-&gt;&gt;A: Type the code
+  A-&gt;&gt;S: Verify code
+  S--&gt;&gt;A: Session token
+  A--&gt;&gt;U: Logged in</code></pre>
+                    </details>
+                </div>
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20TD%0A%20%20U%28%5BUsers%5D%29%20--%3E%20CDN%5BCDN%5D%0A%20%20CDN%20--%3E%20Web%5BWeb%20app%5D%0A%20%20Web%20--%3E%20API%5BAPI%5D%0A%20%20API%20--%3E%20Auth%5BAuth%20service%5D%0A%20%20API%20--%3E%20Orders%5BOrders%20service%5D%0A%20%20Orders%20--%3E%20DB%5B%28Database%29%5D%0A%20%20Orders%20--%3E%20Q%5B%5BJob%20queue%5D%5D%0A%20%20Q%20--%3E%20W%5BEmail%20worker%5D%0A%20%20class%20U%20brand%0A%20%20class%20CDN%2CWeb%2CAPI%20step%0A%20%20class%20Auth%2COrders%20idea%0A%20%20class%20DB%2CQ%2CW%20muted%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Web%20app%20architecture" data-track="ai_template_architecture">
+                        <img src="../images/templates/architecture.webp" width="1200" height="750" loading="lazy" alt="Web app architecture diagram template">
+                        <span class="tpl-name">Web app architecture</span>
+                        <span class="tpl-desc">A typical web app, from CDN to database and job queue.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart TD
+  U([Users]) --&gt; CDN[CDN]
+  CDN --&gt; Web[Web app]
+  Web --&gt; API[API]
+  API --&gt; Auth[Auth service]
+  API --&gt; Orders[Orders service]
+  Orders --&gt; DB[(Database)]
+  Orders --&gt; Q[[Job queue]]
+  Q --&gt; W[Email worker]
+  class U brand
+  class CDN,Web,API step
+  class Auth,Orders idea
+  class DB,Q,W muted
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20TD%0A%20%20T%28%5BNew%20ticket%5D%29%20--%3E%20K%7BCovered%20in%20help%20docs%3F%7D%0A%20%20K%20--%20Yes%20--%3E%20L%5BSend%20the%20article%5D%0A%20%20K%20--%20No%20--%3E%20P%7BIs%20it%20urgent%3F%7D%0A%20%20P%20--%20Yes%20--%3E%20E%5BEscalate%20to%20on-call%5D%0A%20%20P%20--%20No%20--%3E%20Q%5BReply%20within%20one%20day%5D%0A%20%20L%20--%3E%20R%7BIs%20it%20solved%3F%7D%0A%20%20Q%20--%3E%20R%0A%20%20E%20--%3E%20R%0A%20%20R%20--%20Yes%20--%3E%20C%28%5BClose%20and%20ask%20for%20a%20rating%5D%29%0A%20%20R%20--%20No%20--%3E%20Q%0A%20%20class%20T%20brand%0A%20%20class%20K%2CP%2CR%20ask%0A%20%20class%20L%2CQ%20step%0A%20%20class%20E%20brand%0A%20%20class%20C%20done%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=Support%20ticket%20flow" data-track="ai_template_support_flow">
+                        <img src="../images/templates/support-flow.webp" width="1200" height="750" loading="lazy" alt="Support ticket flow diagram template">
+                        <span class="tpl-name">Support ticket flow</span>
+                        <span class="tpl-desc">Route a ticket from help docs to escalation to closed.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart TD
+  T([New ticket]) --&gt; K{Covered in help docs?}
+  K -- Yes --&gt; L[Send the article]
+  K -- No --&gt; P{Is it urgent?}
+  P -- Yes --&gt; E[Escalate to on-call]
+  P -- No --&gt; Q[Reply within one day]
+  L --&gt; R{Is it solved?}
+  Q --&gt; R
+  E --&gt; R
+  R -- Yes --&gt; C([Close and ask for a rating])
+  R -- No --&gt; Q
+  class T brand
+  class K,P,R ask
+  class L,Q step
+  class E brand
+  class C done
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+            </div>
+            <h3>Just for fun</h3>
+            <div class="tpl-grid">
+                <div class="tpl-card">
+                    <a class="tpl-open" href="https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20TD%0A%20%20S%28%5BHungry%3F%5D%29%20--%3E%20E%7BEnergy%20to%20cook%3F%7D%0A%20%20E%20--%20Lots%20--%3E%20C%5BCook%20something%20new%5D%0A%20%20E%20--%20A%20little%20--%3E%20F%7BAnything%20in%20the%20fridge%3F%7D%0A%20%20E%20--%20None%20--%3E%20O%5BOrder%20delivery%5D%0A%20%20F%20--%20Yes%20--%3E%20P%5BQuick%20pasta%5D%0A%20%20F%20--%20No%20--%3E%20T%5BToast%20and%20eggs%5D%0A%20%20O%20--%3E%20Z%7BPizza%20or%20sushi%3F%7D%0A%20%20Z%20--%3E%20Y%28%5BFlip%20a%20coin%5D%29%0A%20%20class%20S%20brand%0A%20%20class%20E%2CF%2CZ%20ask%0A%20%20class%20C%2CP%2CT%2CO%20step%0A%20%20class%20Y%20done%0A%20%20classDef%20brand%20fill%3A%23fde8e8%2Cstroke%3A%23e32727%0A%20%20classDef%20step%20fill%3A%23e8efff%2Cstroke%3A%233b6ee0%0A%20%20classDef%20ask%20fill%3A%23fff4d6%2Cstroke%3A%23c98a00%0A%20%20classDef%20done%20fill%3A%23e3f5ea%2Cstroke%3A%232f9e5a%0A%20%20classDef%20idea%20fill%3A%23f1e9ff%2Cstroke%3A%237c4dff%0A%20%20classDef%20muted%20fill%3A%23f4f4f5%2Cstroke%3A%2371717a&amp;title=What%20should%20we%20eat%20tonight%3F" data-track="ai_template_dinner">
+                        <img src="../images/templates/dinner.webp" width="1200" height="750" loading="lazy" alt="What should we eat tonight? diagram template">
+                        <span class="tpl-name">What should we eat tonight?</span>
+                        <span class="tpl-desc">A decision tree for the hardest question of the day.</span>
+                        <span class="tpl-cta">Open on the board →</span>
+                    </a>
+                    <details class="tpl-code">
+                        <summary>Show the Mermaid</summary>
+                        <pre><code>flowchart TD
+  S([Hungry?]) --&gt; E{Energy to cook?}
+  E -- Lots --&gt; C[Cook something new]
+  E -- A little --&gt; F{Anything in the fridge?}
+  E -- None --&gt; O[Order delivery]
+  F -- Yes --&gt; P[Quick pasta]
+  F -- No --&gt; T[Toast and eggs]
+  O --&gt; Z{Pizza or sushi?}
+  Z --&gt; Y([Flip a coin])
+  class S brand
+  class E,F,Z ask
+  class C,P,T,O step
+  class Y done
+  classDef brand fill:#fde8e8,stroke:#e32727
+  classDef step fill:#e8efff,stroke:#3b6ee0
+  classDef ask fill:#fff4d6,stroke:#c98a00
+  classDef done fill:#e3f5ea,stroke:#2f9e5a
+  classDef idea fill:#f1e9ff,stroke:#7c4dff
+  classDef muted fill:#f4f4f5,stroke:#71717a</code></pre>
+                    </details>
+                </div>
+            </div>
 
             <h2>How to ask your AI assistant</h2>
             <p>Paste this after your request in ChatGPT, Claude, Gemini or any other assistant:</p>
             <pre class="doc-code"><code>Draw this as a Mermaid diagram, then give me a Whiteboard Dojo link so I can edit it. Build the link as https://www.whiteboarddojo.com/whiteboard/#mermaid= followed by the Mermaid code encoded with encodeURIComponent, and add &amp;title= with a short title.</code></pre>
             <p>For example: "Map the checkout flow for a food delivery app." followed by the line above. The assistant writes the Mermaid code, wraps it in a link and gives it back to you.</p>
+            <p>Want it in color like the templates? Add: "Color the steps with classDef: blue for steps, yellow for decisions, green for the end."</p>
 
             <h2>The link format</h2>
             <p>For developers and for assistants that want the exact rules:</p>
