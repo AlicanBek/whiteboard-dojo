@@ -37,7 +37,8 @@ import ChallengeTimer from "./ChallengeTimer.jsx";
 import LiveDialog from "./LiveDialog.jsx";
 import { clearDiagramFromUrl, diagramElements, readDiagramFromUrl } from "./diagram.js";
 import { LiveSession, newRoom, readRoomFromUrl, roomLink, setRoomInUrl } from "./collab.js";
-import { DiceIcon, PencilIcon, PeopleIcon, UploadIcon } from "./icons.jsx";
+import { DiceIcon, PencilIcon, PeopleIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
+import TemplatesDialog from "./TemplatesDialog.jsx";
 import { track } from "./track.js";
 
 const THEME_KEY = "wd-theme";
@@ -97,6 +98,7 @@ export default function App() {
   const [theme, setTheme] = useState(readTheme);
   const [live, setLive] = useState(null); // { room, boardId, link, status, peerCount }
   const [liveDialog, setLiveDialog] = useState(false);
+  const [templatesOpen, setTemplatesOpen] = useState(false);
   const [name, setName] = useState(readName);
 
   const pending = useRef(null);
@@ -467,6 +469,15 @@ export default function App() {
 
   const importBoard = useCallback(() => fileInput.current?.click(), []);
 
+  // A template opens as a new board and is drawn the same way a diagram link is.
+  const openTemplate = useCallback(async (template) => {
+    setTemplatesOpen(false);
+    api?.toggleSidebar({ name: "boards", force: false });
+    const id = await createBoard({ title: template.title, diagram: { source: template.source } });
+    track("board_created", { source: "template", template: template.slug });
+    openBoard(id, { isNew: true });
+  }, [api, openBoard]);
+
   // Downloads the whole board, images included, as one file. "Open board from file"
   // reads it back as a new board, on this browser or any other.
   const saveBoardToFile = useCallback(() => {
@@ -554,6 +565,7 @@ export default function App() {
       >
         <MainMenu>
           <MainMenu.Item onSelect={newBoard}>New board</MainMenu.Item>
+          <MainMenu.Item onSelect={() => setTemplatesOpen(true)}>Templates…</MainMenu.Item>
           <MainMenu.Item onSelect={toggleBoards}>My boards</MainMenu.Item>
           <MainMenu.Item onSelect={() => setLiveDialog(true)}>{live ? "Live session" : "Start live session…"}</MainMenu.Item>
           <MainMenu.Separator />
@@ -596,6 +608,9 @@ export default function App() {
               >
                 Start drawing
               </WelcomeScreen.Center.MenuItem>
+              <WelcomeScreen.Center.MenuItem onSelect={() => setTemplatesOpen(true)} icon={<TemplateIcon />}>
+                Start from a template
+              </WelcomeScreen.Center.MenuItem>
               <WelcomeScreen.Center.MenuItemLink href="../dojo/" icon={<DiceIcon />}>
                 Get a challenge
               </WelcomeScreen.Center.MenuItemLink>
@@ -619,6 +634,7 @@ export default function App() {
             onOpen={(id) => id !== current.id && openBoard(id)}
             onNew={newBoard}
             onImport={importBoard}
+            onTemplates={() => setTemplatesOpen(true)}
             live={Boolean(live)}
             onSave={saveBoardToFile}
             onExportImage={() => api?.updateScene({ appState: { openDialog: { name: "imageExport" } } })}
@@ -637,6 +653,8 @@ export default function App() {
       {challenge && !challenge.hidden && (
         <ChallengeTimer key={current.id} challenge={challenge} onClose={() => setChallengeHidden(true)} />
       )}
+
+      {templatesOpen && <TemplatesDialog onPick={openTemplate} onClose={() => setTemplatesOpen(false)} />}
 
       {liveDialog && (
         <LiveDialog

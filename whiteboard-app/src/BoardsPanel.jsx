@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DownloadIcon, ImageIcon, PeopleIcon, RenameIcon, UploadIcon } from "./icons.jsx";
+import { DownloadIcon, ImageIcon, PeopleIcon, RenameIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
 
 const timeFormat = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
 
@@ -19,6 +19,7 @@ export default function BoardsPanel({
   onOpen,
   onNew,
   onImport,
+  onTemplates,
   onSave,
   onExportImage,
   onDrawTogether,
@@ -69,6 +70,10 @@ export default function BoardsPanel({
           <button className="wd-btn wd-btn-primary" onClick={onNew}>New board</button>
           <button className="wd-btn wd-btn-icon" onClick={onImport}><UploadIcon />Open from file…</button>
         </div>
+        <button className="wd-boards-item" onClick={onTemplates}>
+          <TemplateIcon />
+          Start from a template
+        </button>
       </div>
 
       <ul className="wd-boards-list">

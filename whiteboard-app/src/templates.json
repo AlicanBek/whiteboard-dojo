@@ -1,0 +1,100 @@
+[
+  {
+    "group": "Product and UX",
+    "items": [
+      {
+        "slug": "signup-flow",
+        "title": "Signup and onboarding",
+        "description": "Sign up or log in, verify the email, reach the first win.",
+        "source": "flowchart LR\n  A([Visitor lands]) --> B{Has an account?}\n  B -- Yes --> L[Log in]\n  B -- No --> S[Sign up]\n  S --> V[Verify email]\n  V --> O[Onboarding checklist]\n  L --> H[Home]\n  O --> P([First project created])\n  class A brand\n  class B ask\n  class S,V,O,L,H step\n  class P done\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      },
+      {
+        "slug": "checkout-flow",
+        "title": "Checkout with payment retry",
+        "description": "From cart to receipt, with a retry when a payment fails.",
+        "source": "flowchart TD\n  C([Cart]) --> D[Delivery details]\n  D --> P[Payment]\n  P --> Q{Payment OK?}\n  Q -- Yes --> R[Order confirmed]\n  Q -- No --> E[Show error and keep the cart]\n  E --> P\n  R --> M([Email receipt])\n  class C brand\n  class D,P,E step\n  class Q ask\n  class R,M done\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      },
+      {
+        "slug": "customer-journey",
+        "title": "Customer journey map",
+        "description": "From hearing about you to inviting a friend.",
+        "source": "flowchart LR\n  A[Sees a friend's post] --> B[Visits the website]\n  B --> C[Starts a free trial]\n  C --> D{Finds it useful in week one?}\n  D -- Yes --> E[Pays for a plan]\n  D -- No --> F[Gets a reminder email]\n  F --> C\n  E --> G([Invites a friend])\n  class A,B idea\n  class C,F step\n  class D ask\n  class E brand\n  class G done\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      }
+    ]
+  },
+  {
+    "group": "Planning and teamwork",
+    "items": [
+      {
+        "slug": "launch-plan",
+        "title": "Product launch plan",
+        "description": "Product, marketing and support lanes that meet on launch day.",
+        "source": "flowchart LR\n  P([Product]) --> P1[Feature freeze] --> P2[Final QA]\n  M([Marketing]) --> M1[Launch announcement] --> M2[Landing page]\n  S([Support]) --> S1[Help articles] --> S2[Train the team]\n  P2 --> L((Launch day))\n  M2 --> L\n  S2 --> L\n  L --> R[Collect feedback]\n  class P,P1,P2 step\n  class M,M1,M2 idea\n  class S,S1,S2 done\n  class L brand\n  class R ask\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      },
+      {
+        "slug": "feature-decision",
+        "title": "Should we build this feature?",
+        "description": "A decision tree for the next feature request.",
+        "source": "flowchart TD\n  I([New feature idea]) --> U{Do users ask for it?}\n  U -- No --> W[Add to backlog]\n  U -- Yes --> F{Fits our strategy?}\n  F -- No --> N[Decline]\n  F -- Yes --> S{Small enough to test?}\n  S -- Yes --> T([Run a small experiment])\n  S -- No --> B[Split into smaller pieces]\n  B --> T\n  class I brand\n  class U,F,S ask\n  class W,N muted\n  class B step\n  class T done\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      },
+      {
+        "slug": "brainstorm",
+        "title": "Brainstorm: weekend trip",
+        "description": "A mind map to fill in. Swap the topic for your own.",
+        "source": "flowchart LR\n  T((Weekend trip)) --> W[Where]\n  T --> A[Activities]\n  T --> B[Budget]\n  T --> P[Packing]\n  W --> W1[Seaside town]\n  W --> W2[Mountain cabin]\n  A --> A1[Hiking]\n  A --> A2[Food market]\n  B --> B1[Train tickets]\n  B --> B2[Two nights stay]\n  P --> P1[Rain jacket]\n  P --> P2[Snacks]\n  class T brand\n  class W,A,B,P step\n  class W1,W2,A1,A2,B1,B2,P1,P2 idea\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      },
+      {
+        "slug": "kanban",
+        "title": "Kanban board",
+        "description": "To do, in progress and done.",
+        "source": "flowchart TD\n  T([To do]) ~~~ t1[Write release notes] ~~~ t2[Design pricing page] ~~~ t3[Plan team offsite]\n  D([In progress]) ~~~ d1[Fix login bug] ~~~ d2[Interview candidates]\n  X([Done]) ~~~ x1[Ship dark mode] ~~~ x2[Update the roadmap]\n  class T,t1,t2,t3 ask\n  class D,d1,d2 step\n  class X,x1,x2 done\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      },
+      {
+        "slug": "retro",
+        "title": "Sprint retro",
+        "description": "Went well, to improve and action items.",
+        "source": "flowchart TD\n  R((Sprint retro)) --> G[Went well]\n  R --> B[To improve]\n  R --> A[Action items]\n  G --> G1[Shipped on time]\n  G --> G2[Good teamwork]\n  B --> B1[Too many meetings]\n  B --> B2[Unclear specs]\n  A --> A1[No-meeting Wednesdays]\n  A --> A2[Spec review before kickoff]\n  class R brand\n  class G,G1,G2 done\n  class B,B1,B2 ask\n  class A,A1,A2 idea\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      },
+      {
+        "slug": "org-chart",
+        "title": "Team org chart",
+        "description": "A founder, three team leads and their teams.",
+        "source": "flowchart TD\n  CEO([Founder]) --> PM[Head of Product]\n  CEO --> ENG[Head of Engineering]\n  CEO --> MKT[Head of Marketing]\n  PM --> D1[Designer]\n  PM --> D2[Researcher]\n  ENG --> E1[Frontend]\n  ENG --> E2[Backend]\n  MKT --> K1[Content]\n  MKT --> K2[Growth]\n  class CEO brand\n  class PM,ENG,MKT step\n  class D1,D2,E1,E2,K1,K2 muted\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      }
+    ]
+  },
+  {
+    "group": "Engineering and support",
+    "items": [
+      {
+        "slug": "login-sequence",
+        "title": "Login with a one-time code",
+        "description": "A one-time code login between user, app, server and email.",
+        "source": "sequenceDiagram\n  actor U as User\n  participant A as App\n  participant S as Server\n  participant M as Email\n  U->>A: Enter email\n  A->>S: Request a code\n  S->>M: Send 6-digit code\n  M-->>U: Code arrives\n  U->>A: Type the code\n  A->>S: Verify code\n  S-->>A: Session token\n  A-->>U: Logged in"
+      },
+      {
+        "slug": "architecture",
+        "title": "Web app architecture",
+        "description": "A typical web app, from CDN to database and job queue.",
+        "source": "flowchart TD\n  U([Users]) --> CDN[CDN]\n  CDN --> Web[Web app]\n  Web --> API[API]\n  API --> Auth[Auth service]\n  API --> Orders[Orders service]\n  Orders --> DB[(Database)]\n  Orders --> Q[[Job queue]]\n  Q --> W[Email worker]\n  class U brand\n  class CDN,Web,API step\n  class Auth,Orders idea\n  class DB,Q,W muted\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      },
+      {
+        "slug": "support-flow",
+        "title": "Support ticket flow",
+        "description": "Route a ticket from help docs to escalation to closed.",
+        "source": "flowchart TD\n  T([New ticket]) --> K{Covered in help docs?}\n  K -- Yes --> L[Send the article]\n  K -- No --> P{Is it urgent?}\n  P -- Yes --> E[Escalate to on-call]\n  P -- No --> Q[Reply within one day]\n  L --> R{Is it solved?}\n  Q --> R\n  E --> R\n  R -- Yes --> C([Close and ask for a rating])\n  R -- No --> Q\n  class T brand\n  class K,P,R ask\n  class L,Q step\n  class E brand\n  class C done\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      }
+    ]
+  },
+  {
+    "group": "Just for fun",
+    "items": [
+      {
+        "slug": "dinner",
+        "title": "What should we eat tonight?",
+        "description": "A decision tree for the hardest question of the day.",
+        "source": "flowchart TD\n  S([Hungry?]) --> E{Energy to cook?}\n  E -- Lots --> C[Cook something new]\n  E -- A little --> F{Anything in the fridge?}\n  E -- None --> O[Order delivery]\n  F -- Yes --> P[Quick pasta]\n  F -- No --> T[Toast and eggs]\n  O --> Z{Pizza or sushi?}\n  Z --> Y([Flip a coin])\n  class S brand\n  class E,F,Z ask\n  class C,P,T,O step\n  class Y done\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+      }
+    ]
+  }
+]
