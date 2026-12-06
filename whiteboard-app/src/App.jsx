@@ -164,14 +164,14 @@ export default function App() {
       const diagram = readDiagramFromUrl();
       if (diagram) {
         const id = await createBoard({ title: diagram.title || "Diagram", diagram: { source: diagram.source } });
-        track("board_created", { source: "diagram_link" });
+        track("board_created", { board_source: "diagram_link" });
         clearDiagramFromUrl();
         return openBoard(id, { isNew: true });
       }
       const challenge = readChallengeFromUrl();
       if (challenge) {
         const id = await createBoard({ title: challengeTitle(challenge), challenge });
-        track("board_created", { source: "challenge" });
+        track("board_created", { board_source: "challenge" });
         clearChallengeFromUrl();
         return openBoard(id, { isNew: true });
       }
@@ -180,7 +180,7 @@ export default function App() {
       let id = list.find((b) => b.id === last)?.id ?? list[0]?.id;
       if (!id) {
         id = await createBoard();
-        track("board_created", { source: "first_visit" });
+        track("board_created", { board_source: "first_visit" });
       }
       openBoard(id);
     })();
@@ -446,7 +446,7 @@ export default function App() {
 
   const newBoard = useCallback(async () => {
     const id = await createBoard();
-    track("board_created", { source: "new" });
+    track("board_created", { board_source: "new" });
     openBoard(id, { isNew: true });
   }, [openBoard]);
 
@@ -460,7 +460,7 @@ export default function App() {
         title: file.name.replace(/\.(excalidraw|json)$/i, "") || "Imported board",
         scene: toStoredScene(scene.elements, scene.appState, scene.files),
       });
-      track("board_created", { source: "import" });
+      track("board_created", { board_source: "import" });
       openBoard(id, { isNew: true });
     } catch {
       window.alert("That file couldn't be opened. Use a .excalidraw or .json board file.");
@@ -474,7 +474,7 @@ export default function App() {
     setTemplatesOpen(false);
     api?.toggleSidebar({ name: "boards", force: false });
     const id = await createBoard({ title: template.title, diagram: { source: template.source } });
-    track("board_created", { source: "template", template: template.slug });
+    track("board_created", { board_source: "template", template: template.slug });
     openBoard(id, { isNew: true });
   }, [api, openBoard]);
 
