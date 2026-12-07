@@ -37,6 +37,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.whiteboarddojo.com/mermaid/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.whiteboarddojo.com/docs/mind-map-maker</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.whiteboarddojo.com/docs/org-chart-maker</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.whiteboarddojo.com/docs/timeline-maker</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.whiteboarddojo.com/docs/venn-diagram-maker</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.whiteboarddojo.com/docs/free-collaborative-whiteboard</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -49,7 +79,7 @@
   </url>
   <url>
     <loc>https://www.whiteboarddojo.com/docs/free-wireframing-tool</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -35,7 +35,8 @@ import {
 import BoardsPanel from "./BoardsPanel.jsx";
 import ChallengeTimer from "./ChallengeTimer.jsx";
 import LiveDialog from "./LiveDialog.jsx";
-import { clearDiagramFromUrl, diagramElements, readDiagramFromUrl } from "./diagram.js";
+import { clearDiagramFromUrl, diagramElements, readDiagramFromUrl, readTemplateSlugFromUrl } from "./diagram.js";
+import TEMPLATE_GROUPS from "./templates.json";
 import { LiveSession, newRoom, readRoomFromUrl, roomLink, setRoomInUrl } from "./collab.js";
 import { DiceIcon, PencilIcon, PeopleIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
 import TemplatesDialog from "./TemplatesDialog.jsx";
@@ -59,6 +60,18 @@ const EMPTY_VIEW = {
   currentItemFontFamily: NORMAL_FONT_FAMILY,
   currentItemRoughness: 0,
 };
+
+function findTemplate(slug) {
+  for (const group of TEMPLATE_GROUPS) {
+    const found = group.items.find((t) => t.slug === slug);
+    if (found) return found;
+  }
+  return null;
+}
+
+function templateDiagram(template) {
+  return template.skeleton ? { skeleton: template.skeleton } : { source: template.source };
+}
 
 function readName() {
   try { return localStorage.getItem(NAME_KEY) || ""; } catch { return ""; }
@@ -159,6 +172,14 @@ export default function App() {
         const id = (known && (await loadBoard(known)) && known) || (await createBoard({ title: "Live session" }));
         rememberLiveBoard(room.roomId, id);
         track("live_session_joined");
+        return openBoard(id, { isNew: true });
+      }
+      const templateSlug = readTemplateSlugFromUrl();
+      const template = templateSlug && findTemplate(templateSlug);
+      if (template) {
+        const id = await createBoard({ title: template.title, diagram: templateDiagram(template) });
+        track("board_created", { board_source: "template_link", template: template.slug });
+        clearDiagramFromUrl();
         return openBoard(id, { isNew: true });
       }
       const diagram = readDiagramFromUrl();
@@ -408,7 +429,7 @@ export default function App() {
       const placed = { ...diagram, placed: true };
       try {
         await waitForCardFont("Diagram");
-        const { elements, files } = await diagramElements(diagram.source);
+        const { elements, files } = await diagramElements(diagram);
         const fileList = Object.values(files);
         if (fileList.length) api.addFiles(fileList);
         api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: CaptureUpdateAction.NEVER });
@@ -473,7 +494,7 @@ export default function App() {
   const openTemplate = useCallback(async (template) => {
     setTemplatesOpen(false);
     api?.toggleSidebar({ name: "boards", force: false });
-    const id = await createBoard({ title: template.title, diagram: { source: template.source } });
+    const id = await createBoard({ title: template.title, diagram: templateDiagram(template) });
     track("board_created", { board_source: "template", template: template.slug });
     openBoard(id, { isNew: true });
   }, [api, openBoard]);

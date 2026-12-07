@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Analytics: Cloudflare (cookieless) for everyone, Google Analytics only after Accept -->
+    <script src="../js/consent.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online Mermaid live editor. Write Mermaid code, see the diagram as you type, then open it on a whiteboard as editable shapes you can move, restyle and share. No sign-up.">
+    <meta name="keywords" content="mermaid live editor, mermaid editor, mermaid online, mermaid diagram, mermaid to editable diagram, mermaid flowchart, mermaid sequence diagram, no sign up">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.whiteboarddojo.com/mermaid/">
+    <meta property="og:title" content="Free Mermaid Live Editor, Turn Code Into Editable Diagrams | Whiteboard Dojo">
+    <meta property="og:description" content="Write Mermaid code, see the diagram as you type, then open it on a whiteboard as editable shapes. Free, no sign-up.">
+    <meta property="og:image" content="https://www.whiteboarddojo.com/images/templates/signup-flow.webp">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.whiteboarddojo.com/mermaid/">
+    <meta property="twitter:title" content="Free Mermaid Live Editor, Turn Code Into Editable Diagrams | Whiteboard Dojo">
+    <meta property="twitter:description" content="Write Mermaid code, see the diagram as you type, then open it on a whiteboard as editable shapes. Free, no sign-up.">
+    <meta property="twitter:image" content="https://www.whiteboarddojo.com/images/templates/signup-flow.webp">
+
+    <link rel="canonical" href="https://www.whiteboarddojo.com/mermaid/">
+
+    <title>Free Mermaid Live Editor, Turn Code Into Editable Diagrams | Whiteboard Dojo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Mermaid Live Editor by Whiteboard Dojo",
+      "url": "https://www.whiteboarddojo.com/mermaid/",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any browser",
+      "description": "Write Mermaid code, see the diagram as you type, then open it on a free whiteboard as editable shapes.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this Mermaid editor free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. There's no account, no paid plan and no limit. Your code stays in your browser." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Mermaid diagrams become editable shapes?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Flowcharts, sequence diagrams and class diagrams open as real shapes and arrows you can move and restyle. Other diagram types still preview here, and open on the board as an image." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I edit a Mermaid diagram by hand after it's drawn?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Click Open as editable shapes. The diagram opens on a whiteboard where you can drag boxes, change colors, add notes and draw on top, with no code." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share the diagram?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Copy the board link and send it. Whoever opens it gets their own editable copy. To edit together live, open the board and start a session with Draw together." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my code sent to a server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The preview is drawn in your browser, and the board link carries the code after the # sign, which browsers never send to a server." }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="../" class="logo">
+                <img src="../images/logo.svg" alt="Whiteboard Dojo Logo" class="logo-image">
+                <span class="logo-text">Whiteboard Dojo</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../whiteboard/" class="nav-link nav-cta" data-track="nav_whiteboard">Open whiteboard</a></li>
+                <li><a href="../dojo/" class="nav-link" data-track="nav_dojo">Dojo</a></li>
+                <li><a href="../docs/" class="nav-link" data-track="nav_docs">Docs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="doc-container mm-page">
+        <div class="doc-header">
+            <h1 class="doc-title">Free Mermaid Live Editor</h1>
+            <p class="doc-meta">Write Mermaid, see it as you type, then turn it into shapes you can drag around</p>
+        </div>
+
+        <section class="mm-editor" aria-label="Mermaid editor">
+            <div class="mm-presets" role="group" aria-label="Examples">
+                <span class="mm-presets-label">Examples:</span>
+                <button type="button" class="mm-chip" data-preset="flowchart">Flowchart</button>
+                <button type="button" class="mm-chip" data-preset="sequence">Sequence</button>
+                <button type="button" class="mm-chip" data-preset="class">Class</button>
+                <button type="button" class="mm-chip" data-preset="state">State</button>
+            </div>
+            <div class="mm-panes">
+                <div class="mm-pane">
+                    <label for="mm-code" class="mm-pane-title">Mermaid code</label>
+                    <textarea id="mm-code" class="mm-code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+                </div>
+                <div class="mm-pane">
+                    <span class="mm-pane-title">Preview</span>
+                    <div id="mm-preview" class="mm-preview" aria-live="polite"><p class="mm-hint">Loading the preview…</p></div>
+                </div>
+            </div>
+            <p id="mm-status" class="mm-status" role="status"></p>
+            <div class="mm-actions">
+                <a id="mm-open" href="../whiteboard/" class="doc-link-btn" data-track="mermaid_open_board">Open as editable shapes</a>
+                <button type="button" id="mm-copy" class="doc-link-btn secondary" data-track="mermaid_copy_link">Copy board link</button>
+                <button type="button" id="mm-svg" class="doc-link-btn secondary" data-track="mermaid_download_svg">Download SVG</button>
+            </div>
+        </section>
+
+        <div class="doc-content">
+            <h2>What makes this Mermaid editor different</h2>
+            <p>Most Mermaid editors stop at a picture. Here, one click puts your diagram on a free whiteboard as real boxes and arrows. Drag a node, recolor a step, add sticky notes or a hand-drawn circle around the part that matters, without touching the code again. Then share the board with a link, or invite up to 10 people to edit it with you live.</p>
+
+            <h2>How to use it</h2>
+            <ol>
+                <li>Type or paste Mermaid code on the left, or pick one of the examples. The preview updates as you type.</li>
+                <li>If something's wrong, the error appears under the editor so you can fix it.</li>
+                <li>Click <strong>Open as editable shapes</strong>. A new board opens with your diagram on it.</li>
+                <li>Use <strong>Copy board link</strong> to send someone a link that opens the same diagram, or <strong>Download SVG</strong> for a crisp image.</li>
+            </ol>
+
+            <h2>Supported diagrams</h2>
+            <ul>
+                <li><strong>Flowcharts</strong> (<code>flowchart TD</code> or <code>LR</code>) open as editable shapes, including colors from <code>classDef</code>.</li>
+                <li><strong>Sequence diagrams</strong> open as editable shapes.</li>
+                <li><strong>Class diagrams</strong> open as editable shapes.</li>
+                <li><strong>Everything else Mermaid draws</strong>, like state, Gantt, pie and mind map, previews here and opens on the board as an image you can annotate.</li>
+            </ul>
+
+            <h2>Got Mermaid from ChatGPT or Claude?</h2>
+            <p>Paste it here to check it renders, then open it on the board. Or skip this step: ask the assistant for a Whiteboard Dojo link directly. <a href="../ai/">Here's how AI diagram links work</a>.</p>
+
+            <h2>Mermaid cheat sheet</h2>
+            <pre class="doc-code"><code>flowchart LR
+  A[Box] --> B(Rounded box)
+  B --> C{Decision}
+  C -- Yes --> D([Pill])
+  C -- No --> E[(Database)]
+  classDef hot fill:#fde8e8,stroke:#e32727
+  class D hot</code></pre>
+            <p><code>TD</code> draws top to bottom, <code>LR</code> left to right. Text after <code>--</code> on an arrow becomes its label. <code>classDef</code> sets a fill and border color you can reuse.</p>
+
+            <h2>Common questions</h2>
+            <h3>Is this Mermaid editor free?</h3>
+            <p>Yes. There's no account, no paid plan and no limit. Your code stays in your browser.</p>
+            <h3>Which Mermaid diagrams become editable shapes?</h3>
+            <p>Flowcharts, sequence diagrams and class diagrams open as real shapes and arrows you can move and restyle. Other diagram types still preview here, and open on the board as an image.</p>
+            <h3>How do I edit a Mermaid diagram by hand after it's drawn?</h3>
+            <p>Click Open as editable shapes. The diagram opens on a whiteboard where you can drag boxes, change colors, add notes and draw on top, with no code.</p>
+            <h3>Can I share the diagram?</h3>
+            <p>Yes. Copy the board link and send it. Whoever opens it gets their own editable copy. To edit together live, open the board and start a session with Draw together.</p>
+            <h3>Is my code sent to a server?</h3>
+            <p>No. The preview is drawn in your browser, and the board link carries the code after the # sign, which browsers never send to a server.</p>
+
+            <h2>More free diagram tools</h2>
+            <ul>
+                <li><a href="../docs/free-flowchart-maker">Flowchart maker</a></li>
+                <li><a href="../docs/mind-map-maker">Mind map maker</a></li>
+                <li><a href="../docs/org-chart-maker">Org chart maker</a></li>
+                <li><a href="../docs/timeline-maker">Timeline maker</a></li>
+                <li><a href="../docs/venn-diagram-maker">Venn diagram maker</a></li>
+                <li><a href="../docs/free-wireframing-tool">Wireframing tool</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+    <script src="../js/footer.js"></script>
+    <script src="../js/vendor/mermaid.min.js" defer></script>
+    <script src="../js/mermaid-editor.js" defer></script>
+</body>
+</html>

@@ -54,6 +54,19 @@ function createFooter() {
             </div>
 
             <div class="footer-section">
+                <h3 class="footer-section-title">Free Tools</h3>
+                <ul class="footer-links">
+                    <li><a href="${basePath}docs/free-flowchart-maker" class="footer-link">Flowchart maker</a></li>
+                    <li><a href="${basePath}docs/mind-map-maker" class="footer-link">Mind map maker</a></li>
+                    <li><a href="${basePath}docs/org-chart-maker" class="footer-link">Org chart maker</a></li>
+                    <li><a href="${basePath}docs/timeline-maker" class="footer-link">Timeline maker</a></li>
+                    <li><a href="${basePath}docs/venn-diagram-maker" class="footer-link">Venn diagram maker</a></li>
+                    <li><a href="${basePath}docs/free-wireframing-tool" class="footer-link">Wireframing tool</a></li>
+                    <li><a href="${basePath}mermaid/" class="footer-link">Mermaid live editor</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
                 <h3 class="footer-section-title">Connect & Feedback</h3>
                 <ul class="footer-links">
                     <li><a href="mailto:hello@whiteboarddojo.com" class="footer-link" data-track="footer_email">hello@whiteboarddojo.com</a></li>

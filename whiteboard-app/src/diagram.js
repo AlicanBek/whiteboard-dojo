@@ -44,8 +44,21 @@ function restyle(el) {
   return styled;
 }
 
+// Templates can also be drawn straight from Excalidraw element skeletons, for layouts
+// Mermaid can't express (mind maps, Venn diagrams, wireframes, timelines).
+async function skeletonElements(skeleton) {
+  const { convertToExcalidrawElements } = await import("@excalidraw/excalidraw");
+  return { elements: convertToExcalidrawElements(skeleton.map(restyle), { regenerateIds: true }), files: {} };
+}
+
 // The converter pulls in Mermaid, which is large, so it only loads when a link needs it.
-export async function diagramElements(source) {
+// Accepts a Mermaid string, or a diagram object with either `source` or `skeleton`.
+export async function diagramElements(diagram) {
+  if (diagram && typeof diagram === "object") {
+    if (Array.isArray(diagram.skeleton)) return skeletonElements(diagram.skeleton);
+    diagram = diagram.source;
+  }
+  const source = diagram;
   const [{ parseMermaidToExcalidraw }, { convertToExcalidrawElements }] = await Promise.all([
     import("@excalidraw/mermaid-to-excalidraw"),
     import("@excalidraw/excalidraw"),
@@ -60,4 +73,10 @@ export async function diagramElements(source) {
     elements: convertToExcalidrawElements(elements.map(restyle), { regenerateIds: true }),
     files: files || {},
   };
+}
+
+// Template links: /whiteboard/#template=<slug> opens one of the built-in templates.
+export function readTemplateSlugFromUrl() {
+  const slug = readHashParams().template?.trim();
+  return slug && /^[a-z0-9-]{1,40}$/.test(slug) ? slug : null;
 }

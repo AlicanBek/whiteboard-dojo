@@ -31,6 +31,11 @@ Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whitebo
 - [Editable diagrams from any AI](https://www.whiteboarddojo.com/ai/): how diagram links work, with examples
 - [Free collaborative whiteboard](https://www.whiteboarddojo.com/docs/free-collaborative-whiteboard): live sessions with a share link, no accounts
 - [Free flowchart maker](https://www.whiteboarddojo.com/docs/free-flowchart-maker): draw flowcharts by hand or have AI draft them
+- [Mermaid live editor](https://www.whiteboarddojo.com/mermaid/): write Mermaid, preview it live, open it on the board as editable shapes
+- [Mind map maker](https://www.whiteboarddojo.com/docs/mind-map-maker): mind map templates and how to branch out on the board
+- [Org chart maker](https://www.whiteboarddojo.com/docs/org-chart-maker): org chart template, or have AI draw a large one
+- [Timeline maker](https://www.whiteboarddojo.com/docs/timeline-maker): project timeline and roadmap templates
+- [Venn diagram maker](https://www.whiteboarddojo.com/docs/venn-diagram-maker): two and three circle Venn diagram templates
 - [Remote whiteboard interview](https://www.whiteboarddojo.com/docs/remote-whiteboard-interview): run interviews on a shared board with no sign-up for candidates
 - [Dojo](https://www.whiteboarddojo.com/dojo/): whiteboard challenge generator with 150 design prompts and a timer
 - [Design challenge prompts](https://www.whiteboarddojo.com/docs/design-challenge-prompts): 50 prompts by level

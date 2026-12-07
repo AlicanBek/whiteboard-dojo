@@ -23,6 +23,2278 @@
     ]
   },
   {
+    "group": "Maps and diagrams",
+    "items": [
+      {
+        "slug": "mind-map",
+        "title": "Mind map",
+        "description": "A central idea with six branches and room to grow.",
+        "skeleton": [
+          {
+            "type": "ellipse",
+            "id": "e1",
+            "x": -140,
+            "y": -60,
+            "width": 280,
+            "height": 120,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "label": {
+              "text": "Launch a podcast",
+              "fontSize": 24,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r2",
+            "x": -85,
+            "y": -282,
+            "width": 170,
+            "height": 64,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Topic",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l3",
+            "x": 0,
+            "y": -64,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -150
+              ]
+            ],
+            "strokeColor": "#3b6ee0",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e1"
+            },
+            "end": {
+              "id": "r2"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r4",
+            "x": -261,
+            "y": -458,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Who is it for?",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l5",
+            "x": -35,
+            "y": -286,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -114,
+                -118
+              ]
+            ],
+            "strokeColor": "#3b6ee0",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r2"
+            },
+            "end": {
+              "id": "r4"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r6",
+            "x": 91,
+            "y": -458,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "One-line pitch",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l7",
+            "x": 35,
+            "y": -286,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                114,
+                -118
+              ]
+            ],
+            "strokeColor": "#3b6ee0",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r2"
+            },
+            "end": {
+              "id": "r6"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r8",
+            "x": 227,
+            "y": -157,
+            "width": 170,
+            "height": 64,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Guests",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l9",
+            "x": 107,
+            "y": -43,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                116,
+                -46
+              ]
+            ],
+            "strokeColor": "#7c4dff",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e1"
+            },
+            "end": {
+              "id": "r8"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r10",
+            "x": 360,
+            "y": -349,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Dream list",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l11",
+            "x": 336,
+            "y": -161,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                89,
+                -134
+              ]
+            ],
+            "strokeColor": "#7c4dff",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r8"
+            },
+            "end": {
+              "id": "r10"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r12",
+            "x": 536,
+            "y": -134,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Friends first",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l13",
+            "x": 401,
+            "y": -120,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                131,
+                7
+              ]
+            ],
+            "strokeColor": "#7c4dff",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r8"
+            },
+            "end": {
+              "id": "r12"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r14",
+            "x": 227,
+            "y": 93,
+            "width": 170,
+            "height": 64,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Gear",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l15",
+            "x": 107,
+            "y": 43,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                116,
+                46
+              ]
+            ],
+            "strokeColor": "#71717a",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e1"
+            },
+            "end": {
+              "id": "r14"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r16",
+            "x": 536,
+            "y": 84,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#71717a",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Microphone",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l17",
+            "x": 401,
+            "y": 120,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                131,
+                -7
+              ]
+            ],
+            "strokeColor": "#71717a",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r14"
+            },
+            "end": {
+              "id": "r16"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r18",
+            "x": 360,
+            "y": 299,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#71717a",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Quiet room",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l19",
+            "x": 336,
+            "y": 161,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                89,
+                134
+              ]
+            ],
+            "strokeColor": "#71717a",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r14"
+            },
+            "end": {
+              "id": "r18"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r20",
+            "x": -85,
+            "y": 218,
+            "width": 170,
+            "height": 64,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Schedule",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l21",
+            "x": 0,
+            "y": 64,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                150
+              ]
+            ],
+            "strokeColor": "#2f9e5a",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e1"
+            },
+            "end": {
+              "id": "r20"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r22",
+            "x": 91,
+            "y": 408,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Every Tuesday",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l23",
+            "x": 35,
+            "y": 286,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                114,
+                118
+              ]
+            ],
+            "strokeColor": "#2f9e5a",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r20"
+            },
+            "end": {
+              "id": "r22"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r24",
+            "x": -261,
+            "y": 408,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "30 minutes",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l25",
+            "x": -35,
+            "y": 286,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -114,
+                118
+              ]
+            ],
+            "strokeColor": "#2f9e5a",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r20"
+            },
+            "end": {
+              "id": "r24"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r26",
+            "x": -397,
+            "y": 93,
+            "width": 170,
+            "height": 64,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Promotion",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l27",
+            "x": -107,
+            "y": 43,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -116,
+                46
+              ]
+            ],
+            "strokeColor": "#c98a00",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e1"
+            },
+            "end": {
+              "id": "r26"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r28",
+            "x": -530,
+            "y": 299,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Short clips",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l29",
+            "x": -336,
+            "y": 161,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -89,
+                134
+              ]
+            ],
+            "strokeColor": "#c98a00",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r26"
+            },
+            "end": {
+              "id": "r28"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r30",
+            "x": -706,
+            "y": 84,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Newsletter",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l31",
+            "x": -401,
+            "y": 120,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -131,
+                -7
+              ]
+            ],
+            "strokeColor": "#c98a00",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r26"
+            },
+            "end": {
+              "id": "r30"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r32",
+            "x": -397,
+            "y": -157,
+            "width": 170,
+            "height": 64,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Budget",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l33",
+            "x": -107,
+            "y": -43,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -116,
+                -46
+              ]
+            ],
+            "strokeColor": "#e32727",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e1"
+            },
+            "end": {
+              "id": "r32"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r34",
+            "x": -706,
+            "y": -134,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#e32727",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Hosting",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l35",
+            "x": -401,
+            "y": -120,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -131,
+                7
+              ]
+            ],
+            "strokeColor": "#e32727",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r32"
+            },
+            "end": {
+              "id": "r34"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r36",
+            "x": -530,
+            "y": -349,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#e32727",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Editing",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l37",
+            "x": -336,
+            "y": -161,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -89,
+                -134
+              ]
+            ],
+            "strokeColor": "#e32727",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "r32"
+            },
+            "end": {
+              "id": "r36"
+            }
+          }
+        ]
+      },
+      {
+        "slug": "timeline",
+        "title": "Project timeline",
+        "description": "Six months from kickoff to launch, one card per milestone.",
+        "skeleton": [
+          {
+            "type": "arrow",
+            "id": "l1",
+            "x": -60,
+            "y": 0,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1370,
+                0
+              ]
+            ],
+            "strokeColor": "#1e1e1e",
+            "strokeWidth": 4,
+            "endArrowhead": "triangle"
+          },
+          {
+            "type": "ellipse",
+            "id": "e2",
+            "x": -13,
+            "y": -13,
+            "width": 26,
+            "height": 26,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r3",
+            "x": -95,
+            "y": -170,
+            "width": 190,
+            "height": 80,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Kickoff\nJanuary",
+              "fontSize": 20,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l4",
+            "x": 0,
+            "y": -17,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -69
+              ]
+            ],
+            "strokeColor": "#e32727",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e2"
+            },
+            "end": {
+              "id": "r3"
+            }
+          },
+          {
+            "type": "ellipse",
+            "id": "e5",
+            "x": 237,
+            "y": -13,
+            "width": 26,
+            "height": 26,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r6",
+            "x": 155,
+            "y": 90,
+            "width": 190,
+            "height": 80,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Research\nFebruary",
+              "fontSize": 20,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l7",
+            "x": 250,
+            "y": 17,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                69
+              ]
+            ],
+            "strokeColor": "#7c4dff",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e5"
+            },
+            "end": {
+              "id": "r6"
+            }
+          },
+          {
+            "type": "ellipse",
+            "id": "e8",
+            "x": 487,
+            "y": -13,
+            "width": 26,
+            "height": 26,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r9",
+            "x": 405,
+            "y": -170,
+            "width": 190,
+            "height": 80,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Design\nMarch",
+              "fontSize": 20,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l10",
+            "x": 500,
+            "y": -17,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -69
+              ]
+            ],
+            "strokeColor": "#3b6ee0",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e8"
+            },
+            "end": {
+              "id": "r9"
+            }
+          },
+          {
+            "type": "ellipse",
+            "id": "e11",
+            "x": 737,
+            "y": -13,
+            "width": 26,
+            "height": 26,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r12",
+            "x": 655,
+            "y": 90,
+            "width": 190,
+            "height": 80,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Build\nApril",
+              "fontSize": 20,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l13",
+            "x": 750,
+            "y": 17,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                69
+              ]
+            ],
+            "strokeColor": "#3b6ee0",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e11"
+            },
+            "end": {
+              "id": "r12"
+            }
+          },
+          {
+            "type": "ellipse",
+            "id": "e14",
+            "x": 987,
+            "y": -13,
+            "width": 26,
+            "height": 26,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r15",
+            "x": 905,
+            "y": -170,
+            "width": 190,
+            "height": 80,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Beta\nMay",
+              "fontSize": 20,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l16",
+            "x": 1000,
+            "y": -17,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -69
+              ]
+            ],
+            "strokeColor": "#c98a00",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e14"
+            },
+            "end": {
+              "id": "r15"
+            }
+          },
+          {
+            "type": "ellipse",
+            "id": "e17",
+            "x": 1237,
+            "y": -13,
+            "width": 26,
+            "height": 26,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r18",
+            "x": 1155,
+            "y": 90,
+            "width": 190,
+            "height": 80,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Launch\nJune",
+              "fontSize": 20,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "arrow",
+            "id": "l19",
+            "x": 1250,
+            "y": 17,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                69
+              ]
+            ],
+            "strokeColor": "#2f9e5a",
+            "strokeWidth": 2,
+            "endArrowhead": null,
+            "start": {
+              "id": "e17"
+            },
+            "end": {
+              "id": "r18"
+            }
+          },
+          {
+            "type": "text",
+            "id": "t20",
+            "x": -60,
+            "y": -260,
+            "text": "Project timeline",
+            "fontSize": 32,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          }
+        ]
+      },
+      {
+        "slug": "venn-two",
+        "title": "Venn diagram: two circles",
+        "description": "Compare two things and what they share.",
+        "skeleton": [
+          {
+            "type": "ellipse",
+            "id": "e1",
+            "x": -380,
+            "y": -200,
+            "width": 460,
+            "height": 400,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 55
+          },
+          {
+            "type": "ellipse",
+            "id": "e2",
+            "x": -80,
+            "y": -200,
+            "width": 460,
+            "height": 400,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 55
+          },
+          {
+            "type": "text",
+            "id": "t3",
+            "x": -330,
+            "y": -250,
+            "text": "Coffee",
+            "fontSize": 32,
+            "strokeColor": "#3b6ee0",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t4",
+            "x": 240,
+            "y": -250,
+            "text": "Tea",
+            "fontSize": 32,
+            "strokeColor": "#e32727",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t5",
+            "x": -300,
+            "y": -40,
+            "text": "Strong kick\nLatte art\nCafé culture",
+            "fontSize": 20,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t6",
+            "x": 200,
+            "y": -40,
+            "text": "Many flavors\nCalm energy\nTea time",
+            "fontSize": 20,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t7",
+            "x": -48,
+            "y": -40,
+            "text": "Warm\nMorning\nritual",
+            "fontSize": 20,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "center"
+          },
+          {
+            "type": "text",
+            "id": "t8",
+            "x": -220,
+            "y": 230,
+            "text": "Swap in your own two things and sort the differences.",
+            "fontSize": 18,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          }
+        ]
+      },
+      {
+        "slug": "venn-three",
+        "title": "Venn diagram: three circles",
+        "description": "Find the sweet spot where three things overlap.",
+        "skeleton": [
+          {
+            "type": "ellipse",
+            "id": "e1",
+            "x": -210,
+            "y": -340,
+            "width": 420,
+            "height": 420,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 50
+          },
+          {
+            "type": "ellipse",
+            "id": "e2",
+            "x": -350,
+            "y": -100,
+            "width": 420,
+            "height": 420,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 50
+          },
+          {
+            "type": "ellipse",
+            "id": "e3",
+            "x": -70,
+            "y": -100,
+            "width": 420,
+            "height": 420,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 50
+          },
+          {
+            "type": "text",
+            "id": "t4",
+            "x": -80,
+            "y": -380,
+            "text": "What I'm good at",
+            "fontSize": 24,
+            "strokeColor": "#2f9e5a",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t5",
+            "x": -470,
+            "y": 330,
+            "text": "What I love doing",
+            "fontSize": 24,
+            "strokeColor": "#3b6ee0",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t6",
+            "x": 220,
+            "y": 330,
+            "text": "What people pay for",
+            "fontSize": 24,
+            "strokeColor": "#e32727",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t7",
+            "x": -60,
+            "y": -230,
+            "text": "Writing\nTeaching",
+            "fontSize": 18,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "center"
+          },
+          {
+            "type": "text",
+            "id": "t8",
+            "x": -300,
+            "y": 130,
+            "text": "Cooking\nTravel",
+            "fontSize": 18,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t9",
+            "x": 230,
+            "y": 130,
+            "text": "Data work\nSales",
+            "fontSize": 18,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t10",
+            "x": -55,
+            "y": 20,
+            "text": "Your sweet\nspot",
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "center"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Wireframes",
+    "items": [
+      {
+        "slug": "wireframe-landing",
+        "title": "Landing page wireframe",
+        "description": "Nav, hero, image and three feature cards.",
+        "skeleton": [
+          {
+            "type": "rectangle",
+            "id": "r1",
+            "x": -480,
+            "y": -320,
+            "width": 960,
+            "height": 640,
+            "strokeColor": "#71717a",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "line",
+            "id": "l2",
+            "x": -480,
+            "y": -280,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                960,
+                0
+              ]
+            ],
+            "strokeColor": "#868e96",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "e3",
+            "x": -462,
+            "y": -306,
+            "width": 12,
+            "height": 12,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "ellipse",
+            "id": "e4",
+            "x": -440,
+            "y": -306,
+            "width": 12,
+            "height": 12,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "ellipse",
+            "id": "e5",
+            "x": -418,
+            "y": -306,
+            "width": 12,
+            "height": 12,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r6",
+            "x": -450,
+            "y": -258,
+            "width": 100,
+            "height": 36,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Logo",
+              "fontSize": 16,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "text",
+            "id": "t7",
+            "x": 40,
+            "y": -252,
+            "text": "Product",
+            "fontSize": 18,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t8",
+            "x": 140,
+            "y": -252,
+            "text": "Pricing",
+            "fontSize": 18,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t9",
+            "x": 240,
+            "y": -252,
+            "text": "About",
+            "fontSize": 18,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r10",
+            "x": 345,
+            "y": -260,
+            "width": 110,
+            "height": 40,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Sign up",
+              "fontSize": 16,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "text",
+            "id": "t11",
+            "x": -430,
+            "y": -170,
+            "text": "A headline that says\nwhat you do",
+            "fontSize": 36,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t12",
+            "x": -430,
+            "y": -60,
+            "text": "One sentence on who it's for and why it helps.",
+            "fontSize": 18,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r13",
+            "x": -430,
+            "y": -15,
+            "width": 170,
+            "height": 50,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Get started",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r14",
+            "x": 60,
+            "y": -190,
+            "width": 360,
+            "height": 220,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "line",
+            "id": "l15",
+            "x": 60,
+            "y": -190,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                360,
+                220
+              ]
+            ],
+            "strokeColor": "#868e96",
+            "strokeWidth": 1
+          },
+          {
+            "type": "line",
+            "id": "l16",
+            "x": 420,
+            "y": -190,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -360,
+                220
+              ]
+            ],
+            "strokeColor": "#868e96",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "r17",
+            "x": -440,
+            "y": 145,
+            "width": 270,
+            "height": 130,
+            "strokeColor": "#71717a",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            }
+          },
+          {
+            "type": "ellipse",
+            "id": "e18",
+            "x": -420,
+            "y": 160,
+            "width": 40,
+            "height": 40,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "text",
+            "id": "t19",
+            "x": -365,
+            "y": 168,
+            "text": "Feature 1",
+            "fontSize": 18,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t20",
+            "x": -420,
+            "y": 220,
+            "text": "A short line about it",
+            "fontSize": 15,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r21",
+            "x": -135,
+            "y": 145,
+            "width": 270,
+            "height": 130,
+            "strokeColor": "#71717a",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            }
+          },
+          {
+            "type": "ellipse",
+            "id": "e22",
+            "x": -115,
+            "y": 160,
+            "width": 40,
+            "height": 40,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "text",
+            "id": "t23",
+            "x": -60,
+            "y": 168,
+            "text": "Feature 2",
+            "fontSize": 18,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t24",
+            "x": -115,
+            "y": 220,
+            "text": "A short line about it",
+            "fontSize": 15,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r25",
+            "x": 170,
+            "y": 145,
+            "width": 270,
+            "height": 130,
+            "strokeColor": "#71717a",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            }
+          },
+          {
+            "type": "ellipse",
+            "id": "e26",
+            "x": 190,
+            "y": 160,
+            "width": 40,
+            "height": 40,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "text",
+            "id": "t27",
+            "x": 245,
+            "y": 168,
+            "text": "Feature 3",
+            "fontSize": 18,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t28",
+            "x": 190,
+            "y": 220,
+            "text": "A short line about it",
+            "fontSize": 15,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          }
+        ]
+      },
+      {
+        "slug": "wireframe-mobile",
+        "title": "Mobile app wireframe",
+        "description": "A list screen with search and a bottom tab bar.",
+        "skeleton": [
+          {
+            "type": "rectangle",
+            "id": "r1",
+            "x": -160,
+            "y": -320,
+            "width": 320,
+            "height": 640,
+            "strokeColor": "#71717a",
+            "backgroundColor": "transparent",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            }
+          },
+          {
+            "type": "text",
+            "id": "t2",
+            "x": -140,
+            "y": -306,
+            "text": "9:41",
+            "fontSize": 14,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t3",
+            "x": -140,
+            "y": -270,
+            "text": "Discover",
+            "fontSize": 28,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r4",
+            "x": -140,
+            "y": -220,
+            "width": 280,
+            "height": 40,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Search",
+              "fontSize": 16,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "ellipse",
+            "id": "e5",
+            "x": -135,
+            "y": -125,
+            "width": 50,
+            "height": 50,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r6",
+            "x": -65,
+            "y": -119,
+            "width": 170,
+            "height": 14,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r7",
+            "x": -65,
+            "y": -93,
+            "width": 130,
+            "height": 10,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "line",
+            "id": "l8",
+            "x": -140,
+            "y": -54,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                280,
+                0
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "e9",
+            "x": -135,
+            "y": -35,
+            "width": 50,
+            "height": 50,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r10",
+            "x": -65,
+            "y": -29,
+            "width": 170,
+            "height": 14,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r11",
+            "x": -65,
+            "y": -3,
+            "width": 130,
+            "height": 10,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "line",
+            "id": "l12",
+            "x": -140,
+            "y": 36,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                280,
+                0
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "e13",
+            "x": -135,
+            "y": 55,
+            "width": 50,
+            "height": 50,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r14",
+            "x": -65,
+            "y": 61,
+            "width": 170,
+            "height": 14,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r15",
+            "x": -65,
+            "y": 87,
+            "width": 130,
+            "height": 10,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "line",
+            "id": "l16",
+            "x": -140,
+            "y": 126,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                280,
+                0
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "e17",
+            "x": -135,
+            "y": 145,
+            "width": 50,
+            "height": 50,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r18",
+            "x": -65,
+            "y": 151,
+            "width": 170,
+            "height": 14,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r19",
+            "x": -65,
+            "y": 177,
+            "width": 130,
+            "height": 10,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100
+          },
+          {
+            "type": "line",
+            "id": "l20",
+            "x": -140,
+            "y": 216,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                280,
+                0
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "line",
+            "id": "l21",
+            "x": -160,
+            "y": 250,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                320,
+                0
+              ]
+            ],
+            "strokeColor": "#868e96",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "r22",
+            "x": -133,
+            "y": 261,
+            "width": 26,
+            "height": 26,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            }
+          },
+          {
+            "type": "text",
+            "id": "t23",
+            "x": -142,
+            "y": 292,
+            "text": "Home",
+            "fontSize": 12,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r24",
+            "x": -53,
+            "y": 261,
+            "width": 26,
+            "height": 26,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            }
+          },
+          {
+            "type": "text",
+            "id": "t25",
+            "x": -62,
+            "y": 292,
+            "text": "Search",
+            "fontSize": 12,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r26",
+            "x": 27,
+            "y": 261,
+            "width": 26,
+            "height": 26,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            }
+          },
+          {
+            "type": "text",
+            "id": "t27",
+            "x": 18,
+            "y": 292,
+            "text": "Saved",
+            "fontSize": 12,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r28",
+            "x": 107,
+            "y": 261,
+            "width": 26,
+            "height": 26,
+            "strokeColor": "#71717a",
+            "backgroundColor": "#f4f4f5",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            }
+          },
+          {
+            "type": "text",
+            "id": "t29",
+            "x": 98,
+            "y": 292,
+            "text": "Profile",
+            "fontSize": 12,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t30",
+            "x": 200,
+            "y": -140,
+            "text": "Tap a row to open\nthe detail screen",
+            "fontSize": 16,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "group": "Planning and teamwork",
     "items": [
       {
