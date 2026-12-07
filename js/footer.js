@@ -48,6 +48,8 @@ function createFooter() {
                     <li><a href="${basePath}ai/" class="footer-link">AI diagrams</a></li>
                     <li><a href="${basePath}" class="footer-link">Home</a></li>
                     <li><a href="${basePath}pt/" class="footer-link" hreflang="pt" lang="pt">Português</a></li>
+                    <li><a href="${basePath}de/" class="footer-link" hreflang="de" lang="de">Deutsch</a></li>
+                    <li><a href="${basePath}ja/" class="footer-link" hreflang="ja" lang="ja">日本語</a></li>
                 </ul>
             </div>
 
