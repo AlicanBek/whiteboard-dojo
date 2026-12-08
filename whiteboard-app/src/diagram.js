@@ -44,11 +44,25 @@ function restyle(el) {
   return styled;
 }
 
+// Excalidraw expects a line's first point at [0, 0], with x/y holding its position.
+// The converter can leave it slightly off when it snaps bound arrows to shapes, and
+// then dragging an endpoint makes the line vanish or jump. Shift it back into place.
+export function normalizeLinear(el) {
+  if ((el.type !== "arrow" && el.type !== "line") || !el.points?.length) return el;
+  const [ox, oy] = el.points[0];
+  if (ox === 0 && oy === 0) return el;
+  return { ...el, x: el.x + ox, y: el.y + oy, points: el.points.map(([px, py]) => [px - ox, py - oy]) };
+}
+
+function convert(convertToExcalidrawElements, elements) {
+  return convertToExcalidrawElements(elements.map(restyle), { regenerateIds: true }).map(normalizeLinear);
+}
+
 // Templates can also be drawn straight from Excalidraw element skeletons, for layouts
 // Mermaid can't express (mind maps, Venn diagrams, wireframes, timelines).
 async function skeletonElements(skeleton) {
   const { convertToExcalidrawElements } = await import("@excalidraw/excalidraw");
-  return { elements: convertToExcalidrawElements(skeleton.map(restyle), { regenerateIds: true }), files: {} };
+  return { elements: convert(convertToExcalidrawElements, skeleton), files: {} };
 }
 
 // The converter pulls in Mermaid, which is large, so it only loads when a link needs it.
@@ -70,7 +84,7 @@ export async function diagramElements(diagram) {
     themeVariables: { fontFamily: "Nunito" },
   });
   return {
-    elements: convertToExcalidrawElements(elements.map(restyle), { regenerateIds: true }),
+    elements: convert(convertToExcalidrawElements, elements),
     files: files || {},
   };
 }

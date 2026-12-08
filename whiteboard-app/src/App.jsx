@@ -35,8 +35,9 @@ import {
 import BoardsPanel from "./BoardsPanel.jsx";
 import ChallengeTimer from "./ChallengeTimer.jsx";
 import LiveDialog from "./LiveDialog.jsx";
-import { clearDiagramFromUrl, diagramElements, readDiagramFromUrl, readTemplateSlugFromUrl } from "./diagram.js";
+import { clearDiagramFromUrl, diagramElements, normalizeLinear, readDiagramFromUrl, readTemplateSlugFromUrl } from "./diagram.js";
 import TEMPLATE_GROUPS from "./templates.json";
+import { staleBindingFixes } from "./bindings.js";
 import { LiveSession, newRoom, readRoomFromUrl, roomLink, setRoomInUrl } from "./collab.js";
 import { DiceIcon, PencilIcon, PeopleIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
 import TemplatesDialog from "./TemplatesDialog.jsx";
@@ -227,7 +228,7 @@ export default function App() {
     shownBoardId.current = current.id;
     baselineVersion.current = null;
     api.updateScene({
-      elements: restoreElements(elements, null),
+      elements: restoreElements(elements.map(normalizeLinear), null),
       appState: { ...EMPTY_VIEW, ...appState },
       captureUpdate: CaptureUpdateAction.NEVER,
     });
@@ -444,6 +445,20 @@ export default function App() {
     })();
   }, [api, current]);
 
+  // Excalidraw finishes binding an arrow on pointer up, so check right after it.
+  const onPointerUp = useCallback(() => {
+    if (!api) return;
+    setTimeout(() => {
+      const fixes = staleBindingFixes(api.getSceneElementsIncludingDeleted());
+      if (!fixes) return;
+      const byId = new Map(fixes.map((el) => [el.id, el]));
+      api.updateScene({
+        elements: api.getSceneElementsIncludingDeleted().map((el) => byId.get(el.id) || el),
+        captureUpdate: CaptureUpdateAction.EVENTUALLY,
+      });
+    }, 0);
+  }, [api]);
+
   const onChange = useCallback((elements, appState, files) => {
     const boardId = shownBoardId.current;
     if (!boardId) return;
@@ -545,7 +560,7 @@ export default function App() {
   if (!initialData.current) {
     const { elements = [], appState = {}, files = {} } = current.data;
     initialData.current = {
-      elements,
+      elements: elements.map(normalizeLinear),
       appState: { ...EMPTY_VIEW, ...appState, theme },
       files,
       scrollToContent: current.isNew,
@@ -563,6 +578,7 @@ export default function App() {
         initialData={initialData.current}
         onChange={onChange}
         onPointerUpdate={onPointerUpdate}
+        onPointerUp={onPointerUp}
         isCollaborating={Boolean(live)}
         UIOptions={{ canvasActions: { loadScene: false } }}
         // Phones get no room up there; "Live session" and "My boards" are in the menu instead.
