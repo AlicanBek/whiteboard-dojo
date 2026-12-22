@@ -94,3 +94,86 @@ if (document.readyState === 'loading') {
 } else {
     createFooter();
 }
+
+// Board shortcuts for content pages: a quick start box under the title of
+// English docs, and a floating "open the whiteboard" button on every content page.
+(function boardShortcuts() {
+    const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '/index');
+    const slug = path.split('/').pop();
+    const inDocs = /\/docs\//.test(path);
+    const isContent = !!document.querySelector('main.doc-container') || (inDocs && slug === 'index');
+    if (!isContent || /\/(mermaid|privacy)\//.test(path)) return;
+
+    const src = (document.querySelector('script[src*="footer.js"]') || {}).getAttribute?.('src') || '';
+    const base = src.startsWith('../../') ? '../../' : src.startsWith('../') ? '../' : '';
+    const board = base + 'whiteboard/';
+    const lang = (document.documentElement.lang || 'en').slice(0, 2);
+    const openLabel = { pt: 'Abrir o quadro branco', de: 'Whiteboard öffnen', ja: 'ホワイトボードを開く' }[lang] || 'Open the whiteboard';
+    const challenge = { href: base + 'dojo/', label: 'Get a practice challenge', track: 'challenge' };
+    const extras = {
+        'free-flowchart-maker': { tpl: 'signup-flow', label: 'Start from a flowchart' },
+        'mind-map-maker': { tpl: 'mind-map', label: 'Start from a mind map' },
+        'org-chart-maker': { tpl: 'org-chart', label: 'Start from an org chart' },
+        'timeline-maker': { tpl: 'timeline', label: 'Start from a timeline' },
+        'venn-diagram-maker': { tpl: 'venn-two', label: 'Start from a Venn diagram' },
+        'free-wireframing-tool': { tpl: 'wireframe-landing', label: 'Start from a wireframe' },
+        'free-collaborative-whiteboard': { tpl: 'brainstorm', label: 'Start from a brainstorm board' },
+        'free-miro-alternatives': { tpl: 'kanban', label: 'Start from a kanban board' },
+        'is-miro-free': { tpl: 'kanban', label: 'Start from a kanban board' },
+        'online-drawing-whiteboard': { tpl: 'brainstorm', label: 'Start from a brainstorm board' },
+        'online-dry-erase-board': { tpl: 'brainstorm', label: 'Start from a brainstorm board' },
+        'running-team-practice-sessions': { tpl: 'retro', label: 'Start from a retro board' },
+        'team-assessment-after-challenge': { tpl: 'retro', label: 'Start from a retro board' },
+    };
+
+    function link(href, text, cls, track) {
+        const a = document.createElement('a');
+        a.href = href;
+        a.className = cls;
+        a.textContent = text;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.setAttribute('data-track', track);
+        return a;
+    }
+
+    // Quick start box under the title (English docs only; the localized pages have their own).
+    const header = document.querySelector('.doc-header');
+    if (header && inDocs && lang === 'en') {
+        const box = document.createElement('div');
+        box.className = 'doc-quickstart';
+        const note = document.createElement('p');
+        note.textContent = 'Free, no sign-up. The board opens in a new tab, so you can keep this page open while you draw.';
+        const row = document.createElement('div');
+        row.className = 'doc-quickstart-actions';
+        row.appendChild(link(board, 'Open a blank board', 'doc-link-btn', 'quickstart_board_' + slug));
+        const extra = extras[slug];
+        if (extra) {
+            row.appendChild(link(board + '#template=' + extra.tpl, extra.label, 'doc-link-btn secondary', 'quickstart_template_' + slug));
+        } else {
+            row.appendChild(link(challenge.href, challenge.label, 'doc-link-btn secondary', 'quickstart_challenge_' + slug));
+        }
+        box.append(row, note);
+        header.insertAdjacentElement('afterend', box);
+    }
+
+    // Floating button, shown once the top call to action has scrolled away.
+    const fab = link(board, openLabel, 'board-fab', 'fab_board_' + (lang === 'en' ? slug : lang + '_' + slug));
+    fab.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>');
+    document.body.appendChild(fab);
+    const ctas = () => document.querySelectorAll('.doc-quickstart, .doc-cta, .footer');
+    let ticking = false;
+    function update() {
+        ticking = false;
+        const h = window.innerHeight;
+        let covered = false;
+        ctas().forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < h) covered = true;
+        });
+        fab.classList.toggle('is-visible', window.scrollY > 320 && !covered);
+    }
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+})();
