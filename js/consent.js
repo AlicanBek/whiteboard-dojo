@@ -1,7 +1,9 @@
 // Analytics and the cookie banner, shared by every page.
 //
 // Cloudflare Web Analytics is cookieless, so it runs for everyone on the live site.
-// Google Analytics sets cookies, so it only loads after someone clicks Accept.
+// Google Analytics sets cookies. Visitors in Europe (EU, EEA, UK, Switzerland and the rest of
+// the Europe/* time zones) see the banner and GA only loads after Accept. Everyone else gets GA
+// by default and can turn it off with "Cookie settings" in the footer.
 // Neither runs on localhost, so local testing is never counted.
 (function () {
     var LIVE = /(^|\.)whiteboarddojo\.com$/.test(location.hostname);
@@ -42,7 +44,20 @@
         document.head.appendChild(beacon);
     }
 
-    if (readConsent() === 'granted') loadGoogleAnalytics();
+    // Rough region check from the browser's time zone. No lookup, nothing leaves the browser.
+    // Unknown time zone counts as Europe, so the banner errs on the side of asking.
+    function needsBanner() {
+        var tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* old browser */ }
+        if (!tz) return true;
+        return /^Europe\//.test(tz) ||
+            /^Atlantic\/(Azores|Madeira|Canary|Reykjavik|Faroe|Faeroe)$/.test(tz) ||
+            tz === 'Arctic/Longyearbyen';
+    }
+    var ASK = needsBanner();
+
+    var stored = readConsent();
+    if (stored === 'granted' || (!stored && !ASK)) loadGoogleAnalytics();
 
     // Any element with data-track="name" reports a cta_click event when clicked.
     document.addEventListener('click', function (e) {
@@ -121,7 +136,7 @@
     window.wdCookieSettings = showBanner;
 
     function init() {
-        if (!readConsent()) showBanner();
+        if (!readConsent() && ASK) showBanner();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();

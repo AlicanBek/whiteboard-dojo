@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Analytics: Cloudflare (cookieless) for everyone, Google Analytics only after Accept -->
+    <!-- Analytics: Cloudflare (cookieless) for everyone, Google Analytics after Accept in Europe, by default elsewhere -->
     <script src="../js/consent.js"></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="How Whiteboard Dojo handles data: no accounts, boards stored only in your browser, end-to-end encrypted live sessions, and analytics with your consent.">
+    <meta name="description" content="How Whiteboard Dojo handles data: no accounts, boards stored only in your browser, end-to-end encrypted live sessions, and privacy-friendly analytics.">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.whiteboarddojo.com/privacy/">
     <meta property="og:title" content="Privacy Policy - Whiteboard Dojo">
-    <meta property="og:description" content="How Whiteboard Dojo handles data: no accounts, boards stored only in your browser, end-to-end encrypted live sessions, and analytics with your consent.">
+    <meta property="og:description" content="How Whiteboard Dojo handles data: no accounts, boards stored only in your browser, end-to-end encrypted live sessions, and privacy-friendly analytics.">
     <meta property="og:image" content="https://www.whiteboarddojo.com/images/docs/my-boards-sidebar.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://www.whiteboarddojo.com/privacy/">
     <meta property="twitter:title" content="Privacy Policy - Whiteboard Dojo">
-    <meta property="twitter:description" content="How Whiteboard Dojo handles data: no accounts, boards stored only in your browser, end-to-end encrypted live sessions, and analytics with your consent.">
+    <meta property="twitter:description" content="How Whiteboard Dojo handles data: no accounts, boards stored only in your browser, end-to-end encrypted live sessions, and privacy-friendly analytics.">
     <meta property="twitter:image" content="https://www.whiteboarddojo.com/images/docs/my-boards-sidebar.png">
 
     <!-- Canonical URL -->
@@ -48,7 +48,7 @@
     <main class="doc-container">
         <div class="doc-header">
             <h1 class="doc-title">Privacy Policy</h1>
-            <p class="doc-meta">Last updated: 29 November 2026</p>
+            <p class="doc-meta">Last updated: 22 December 2026</p>
         </div>
 
         <div class="doc-content">
@@ -59,7 +59,7 @@
                 <li>There are no accounts. We never ask for your name, email or password to use the whiteboard.</li>
                 <li>Your boards are stored only in your own browser. We never receive them.</li>
                 <li>Live sessions are end-to-end encrypted. Our relay passes along data it can't read and stores nothing.</li>
-                <li>We count visits with Cloudflare Web Analytics, which uses no cookies. Google Analytics only runs if you click Accept.</li>
+                <li>We count visits with Cloudflare Web Analytics, which uses no cookies. Visitors in Europe get Google Analytics only if they click Accept. Elsewhere it runs by default and you can turn it off with Cookie settings.</li>
             </ul>
 
             <h2>Who is responsible</h2>
@@ -76,9 +76,10 @@
             <h2>Analytics</h2>
             <h3>Cloudflare Web Analytics (always on)</h3>
             <p>We use Cloudflare Web Analytics to count page views and see which pages are popular. It doesn't use cookies, doesn't build profiles of visitors and doesn't track you across sites. We only see aggregated numbers.</p>
-            <h3>Google Analytics (only with your consent)</h3>
-            <p>If you click <strong>Accept</strong> in the cookie banner, we also load Google Analytics. It sets cookies (<code>_ga</code> and <code>_ga_ZWR4FHPSWG</code>) and tells us things like which pages you visited, roughly where you are (country and city), your device and browser type, and a few actions such as clicking a button, creating a board, starting a challenge timer or starting a live session. It never includes anything you draw or write. Google Analytics 4 does not store IP addresses.</p>
-            <p>If you click <strong>Decline</strong>, Google Analytics is not loaded and no Google Analytics cookies are set. You can change your mind at any time with <a href="#" onclick="window.wdCookieSettings && window.wdCookieSettings(); return false;">Cookie settings</a>, also linked at the bottom of every page.</p>
+            <h3>Google Analytics</h3>
+            <p>If your browser is set to a European time zone (the EU, the EEA, the UK, Switzerland and the rest of Europe), we ask first with a cookie banner and Google Analytics only loads if you click <strong>Accept</strong>. Everywhere else, Google Analytics loads by default and you can turn it off at any time with Cookie settings. We check the time zone in your browser only; it isn't sent anywhere.</p>
+            <p>When it runs, Google Analytics sets cookies (<code>_ga</code> and <code>_ga_ZWR4FHPSWG</code>) and tells us things like which pages you visited, roughly where you are (country and city), your device and browser type, and a few actions such as clicking a button, creating a board, starting a challenge timer or starting a live session. It never includes anything you draw or write. Google Analytics 4 does not store IP addresses.</p>
+            <p>If you click <strong>Decline</strong> (in the banner or in Cookie settings), Google Analytics is not loaded and no Google Analytics cookies are set. You can change your mind at any time with <a href="#" onclick="window.wdCookieSettings && window.wdCookieSettings(); return false;">Cookie settings</a>, also linked at the bottom of every page.</p>
 
             <h2>Email</h2>
             <p>If you write to hello@whiteboarddojo.com, we receive your email address and whatever you include in the message. Mail is forwarded through Cloudflare Email Routing to a Gmail inbox. We use it only to reply to you, and we delete it when it's no longer needed for that conversation.</p>
@@ -97,7 +98,7 @@
                         <tr><td>wd-last-board, wd-theme</td><td>Local storage</td><td>Reopen your last board in the theme you chose</td></tr>
                         <tr><td>wd-name, wd-live-boards</td><td>Local storage</td><td>Your name in live sessions, and which board belongs to which session</td></tr>
                         <tr><td>wd-consent</td><td>Local storage</td><td>Remember whether you accepted or declined analytics cookies</td></tr>
-                        <tr><td>_ga, _ga_ZWR4FHPSWG</td><td>Cookies</td><td>Google Analytics, only after you click Accept</td></tr>
+                        <tr><td>_ga, _ga_ZWR4FHPSWG</td><td>Cookies</td><td>Google Analytics (in Europe only after you click Accept)</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -105,7 +106,7 @@
 
             <h2>Legal basis</h2>
             <ul>
-                <li><strong>Consent</strong> for Google Analytics. You can withdraw it at any time.</li>
+                <li><strong>Consent</strong> for Google Analytics in Europe. You can withdraw it at any time. Outside Europe it runs by default and you can opt out at any time.</li>
                 <li><strong>Legitimate interest</strong> for cookieless visit counts, running the live session relay, keeping the site secure and answering emails you send us.</li>
             </ul>
 
