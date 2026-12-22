@@ -2,7 +2,7 @@
 //
 // Cloudflare Web Analytics is cookieless, so it runs for everyone on the live site.
 // Google Analytics sets cookies. Visitors in Europe (EU, EEA, UK, Switzerland and the rest of
-// the Europe/* time zones) see the banner and GA only loads after Accept. Everyone else gets GA
+// the Europe/* time zones) and Brazil see the banner and GA only loads after Accept. Everyone else gets GA
 // by default and can turn it off with "Cookie settings" in the footer.
 // Neither runs on localhost, so local testing is never counted.
 (function () {
@@ -52,7 +52,10 @@
         if (!tz) return true;
         return /^Europe\//.test(tz) ||
             /^Atlantic\/(Azores|Madeira|Canary|Reykjavik|Faroe|Faeroe)$/.test(tz) ||
-            tz === 'Arctic/Longyearbyen';
+            tz === 'Arctic/Longyearbyen' ||
+            // Brazil (LGPD)
+            /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Santarem|Manaus|Boa_Vista|Porto_Velho|Rio_Branco|Eirunepe|Cuiaba|Campo_Grande|Noronha)$/.test(tz) ||
+            /^Brazil\//.test(tz);
     }
     var ASK = needsBanner();
 
