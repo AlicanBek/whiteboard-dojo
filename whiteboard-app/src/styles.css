@@ -175,7 +175,9 @@ html, body, #root, .wd-app {
   padding: 0 12px 12px;
   color: var(--wd-text);
 }
-.wd-boards-actions { display: flex; gap: 8px; }
+.wd-boards-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wd-boards-actions .wd-boards-new { grid-column: 1 / -1; }
+.wd-boards-actions .wd-btn { white-space: nowrap; padding: 0 10px; }
 .wd-boards-section { display: flex; flex-direction: column; gap: 2px; }
 .wd-boards-heading {
   margin: 0 0 4px;
@@ -204,7 +206,6 @@ html, body, #root, .wd-app {
 .wd-boards-item svg { flex: none; width: 18px; height: 18px; }
 .wd-btn-icon { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .wd-btn-icon svg { width: 16px; height: 16px; }
-.wd-boards-actions .wd-btn-primary { flex: 1; }
 .wd-boards-list {
   flex: 1;
   min-height: 0;

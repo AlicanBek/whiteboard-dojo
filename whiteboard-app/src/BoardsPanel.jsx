@@ -67,13 +67,10 @@ export default function BoardsPanel({
       <div className="wd-boards-section">
         <h3 className="wd-boards-heading">All boards</h3>
         <div className="wd-boards-actions">
-          <button className="wd-btn wd-btn-primary" onClick={onNew}>New board</button>
+          <button className="wd-btn wd-btn-primary wd-boards-new" onClick={onNew}>New board</button>
+          <button className="wd-btn wd-btn-icon" onClick={onTemplates}><TemplateIcon />From a template</button>
           <button className="wd-btn wd-btn-icon" onClick={onImport}><UploadIcon />Open from file…</button>
         </div>
-        <button className="wd-boards-item" onClick={onTemplates}>
-          <TemplateIcon />
-          Start from a template
-        </button>
       </div>
 
       <ul className="wd-boards-list">
