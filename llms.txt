@@ -19,6 +19,33 @@ Example (a signup flow):
 
 https://www.whiteboarddojo.com/whiteboard/#mermaid=flowchart%20LR%0A%20%20A%5BLanding%20page%5D%20--%3E%20B%7BSigned%20up%3F%7D%0A%20%20B%20--%20Yes%20--%3E%20C%5BOnboarding%20checklist%5D%0A%20%20B%20--%20No%20--%3E%20D%5BSign%20up%20form%5D%0A%20%20D%20--%3E%20C&title=Signup%20flow
 
+## Ready-made templates
+
+When a user wants a starting point rather than a custom diagram, link a template. It opens as an editable board:
+
+https://www.whiteboarddojo.com/whiteboard/#template=<slug>
+
+- signup-flow: Signup and onboarding. Sign up or log in, verify the email, reach the first win.
+- checkout-flow: Checkout with payment retry. From cart to receipt, with a retry when a payment fails.
+- customer-journey: Customer journey map. From hearing about you to inviting a friend.
+- mind-map: Mind map. A central idea with six branches and room to grow.
+- timeline: Project timeline. Six months from kickoff to launch, one card per milestone.
+- roadmap: Horizontal roadmap. Four quarters across, one lane per team, bars for each piece of work.
+- venn-two: Venn diagram: two circles. Compare two things and what they share.
+- venn-three: Venn diagram: three circles. Find the sweet spot where three things overlap.
+- wireframe-landing: Landing page wireframe. Nav, hero, image and three feature cards.
+- wireframe-mobile: Mobile app wireframe. A list screen with search and a bottom tab bar.
+- launch-plan: Product launch plan. Product, marketing and support lanes that meet on launch day.
+- feature-decision: Should we build this feature? A decision tree for the next feature request.
+- brainstorm: Brainstorm: weekend trip. A mind map to fill in. Swap the topic for your own.
+- kanban: Kanban board. To do, in progress and done.
+- retro: Sprint retro. Went well, to improve and action items.
+- org-chart: Team org chart. A founder, three team leads and their teams.
+- login-sequence: Login with a one-time code. A one-time code login between user, app, server and email.
+- architecture: Web app architecture. A typical web app, from CDN to database and job queue.
+- support-flow: Support ticket flow. Route a ticket from help docs to escalation to closed.
+- dinner: What should we eat tonight? A decision tree for the hardest question of the day.
+
 ## MCP server
 
 Remote MCP server (Streamable HTTP, no auth, free): https://mcp.whiteboarddojo.com/mcp
@@ -34,7 +61,7 @@ Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whitebo
 - [Mermaid live editor](https://www.whiteboarddojo.com/mermaid/): write Mermaid, preview it live, open it on the board as editable shapes
 - [Mind map maker](https://www.whiteboarddojo.com/docs/mind-map-maker): mind map templates and how to branch out on the board
 - [Org chart maker](https://www.whiteboarddojo.com/docs/org-chart-maker): org chart template, or have AI draw a large one
-- [Timeline maker](https://www.whiteboarddojo.com/docs/timeline-maker): project timeline and roadmap templates
+- [Timeline maker](https://www.whiteboarddojo.com/docs/timeline-maker): horizontal project timeline and quarterly roadmap templates
 - [Venn diagram maker](https://www.whiteboarddojo.com/docs/venn-diagram-maker): two and three circle Venn diagram templates
 - [Remote whiteboard interview](https://www.whiteboarddojo.com/docs/remote-whiteboard-interview): run interviews on a shared board with no sign-up for candidates
 - [Dojo](https://www.whiteboarddojo.com/dojo/): whiteboard challenge generator with 150 design prompts and a timer
@@ -46,7 +73,7 @@ Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whitebo
 - [Share a whiteboard with a link](https://www.whiteboarddojo.com/docs/share-whiteboard-link): live link, image or file
 - [Drawing whiteboard](https://www.whiteboarddojo.com/docs/online-drawing-whiteboard): freehand drawing in the browser
 - [Online dry erase board](https://www.whiteboarddojo.com/docs/online-dry-erase-board): write, draw and wipe clean for class, meetings and games
-- In other languages: [Português](https://www.whiteboarddojo.com/pt/), [Deutsch](https://www.whiteboarddojo.com/de/), [日本語](https://www.whiteboarddojo.com/ja/), [Miro 無料版の制限 (日本語)](https://www.whiteboarddojo.com/ja/miro-free)
+- In other languages: [Português](https://www.whiteboarddojo.com/pt/), [Español](https://www.whiteboarddojo.com/es/), [Deutsch](https://www.whiteboarddojo.com/de/), [日本語](https://www.whiteboarddojo.com/ja/), [Русский](https://www.whiteboarddojo.com/ru/), [Miro 無料版の制限 (日本語)](https://www.whiteboarddojo.com/ja/miro-free)
 - [Docs](https://www.whiteboarddojo.com/docs/): all guides on whiteboard challenges, interviews and practice
 
 ## Contact

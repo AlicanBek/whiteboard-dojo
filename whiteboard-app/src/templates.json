@@ -1269,6 +1269,384 @@
         ]
       },
       {
+        "slug": "roadmap",
+        "title": "Horizontal roadmap",
+        "description": "Four quarters across, one lane per team, bars for each piece of work.",
+        "skeleton": [
+          {
+            "type": "text",
+            "id": "t1",
+            "x": -200,
+            "y": -150,
+            "text": "Product roadmap",
+            "fontSize": 32,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t2",
+            "x": 136,
+            "y": -80,
+            "text": "Q1",
+            "fontSize": 22,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "line",
+            "id": "l3",
+            "x": 0,
+            "y": -40,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                400
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "text",
+            "id": "t4",
+            "x": 436,
+            "y": -80,
+            "text": "Q2",
+            "fontSize": 22,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "line",
+            "id": "l5",
+            "x": 300,
+            "y": -40,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                400
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "text",
+            "id": "t6",
+            "x": 736,
+            "y": -80,
+            "text": "Q3",
+            "fontSize": 22,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "line",
+            "id": "l7",
+            "x": 600,
+            "y": -40,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                400
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "text",
+            "id": "t8",
+            "x": 1036,
+            "y": -80,
+            "text": "Q4",
+            "fontSize": 22,
+            "strokeColor": "#868e96",
+            "textAlign": "left"
+          },
+          {
+            "type": "line",
+            "id": "l9",
+            "x": 900,
+            "y": -40,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                400
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "line",
+            "id": "l10",
+            "x": 1200,
+            "y": -40,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                400
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "line",
+            "id": "l11",
+            "x": -200,
+            "y": -40,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1400,
+                0
+              ]
+            ],
+            "strokeColor": "#1e1e1e",
+            "strokeWidth": 2
+          },
+          {
+            "type": "text",
+            "id": "t12",
+            "x": -200,
+            "y": 46,
+            "text": "Product",
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r13",
+            "x": 6,
+            "y": 28,
+            "width": 408.0,
+            "height": 64,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Discovery",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r14",
+            "x": 456,
+            "y": 28,
+            "width": 498.00000000000006,
+            "height": 64,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Build v2",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r15",
+            "x": 996,
+            "y": 28,
+            "width": 198.00000000000006,
+            "height": 64,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Launch",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "text",
+            "id": "t16",
+            "x": -200,
+            "y": 166,
+            "text": "Design",
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "line",
+            "id": "l17",
+            "x": -200,
+            "y": 120,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1400,
+                0
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "r18",
+            "x": 66,
+            "y": 148,
+            "width": 468.0,
+            "height": 64,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Research and flows",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r19",
+            "x": 576,
+            "y": 148,
+            "width": 318.0,
+            "height": 64,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "UI polish",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "text",
+            "id": "t20",
+            "x": -200,
+            "y": 286,
+            "text": "Marketing",
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "line",
+            "id": "l21",
+            "x": -200,
+            "y": 240,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1400,
+                0
+              ]
+            ],
+            "strokeColor": "#dee2e6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "r22",
+            "x": 306,
+            "y": 268,
+            "width": 408.0,
+            "height": 64,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Waitlist",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r23",
+            "x": 786,
+            "y": 268,
+            "width": 408.0,
+            "height": 64,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Launch campaign",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          }
+        ]
+      },
+      {
         "slug": "venn-two",
         "title": "Venn diagram: two circles",
         "description": "Compare two things and what they share.",

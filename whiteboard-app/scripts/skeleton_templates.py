@@ -153,6 +153,35 @@ def timeline():
     return b.out()
 
 
+def roadmap():
+    b = Builder()
+    qw, lane_h = 300, 120
+    quarters = ["Q1", "Q2", "Q3", "Q4"]
+    lanes = [
+        ("Product", [(0.0, 1.4, "Discovery", "idea"), (1.5, 3.2, "Build v2", "step"), (3.3, 4.0, "Launch", "done")]),
+        ("Design", [(0.2, 1.8, "Research and flows", "idea"), (1.9, 3.0, "UI polish", "step")]),
+        ("Marketing", [(1.0, 2.4, "Waitlist", "ask"), (2.6, 4.0, "Launch campaign", "brand")]),
+    ]
+    left = 0
+    width = qw * len(quarters)
+    b.text(-200, -150, "Product roadmap", size=32)
+    for i, q in enumerate(quarters):
+        x = left + i * qw
+        b.text(x + qw / 2 - 14, -80, q, size=22, color=GREY)
+        b.line(x, -40, x, len(lanes) * lane_h, color="#dee2e6", width=1)
+    b.line(left + width, -40, left + width, len(lanes) * lane_h, color="#dee2e6", width=1)
+    b.line(-200, -40, left + width, -40, color=INK, width=2)
+    for r, (name, bars) in enumerate(lanes):
+        cy = r * lane_h + lane_h / 2
+        b.text(-200, cy - 14, name, size=22)
+        if r:
+            b.line(-200, r * lane_h, left + width, r * lane_h, color="#dee2e6", width=1)
+        for start, end, label, color in bars:
+            w = (end - start) * qw - 12
+            b.shape("rectangle", left + start * qw + 6 + w / 2, cy, w, 64, label, color, size=18)
+    return b.out()
+
+
 def venn_two():
     b = Builder()
     b.shape("ellipse", -150, 0, 460, 400, "", "step", opacity=55)
@@ -242,6 +271,7 @@ NEW_GROUPS = [
         "items": [
             {"slug": "mind-map", "title": "Mind map", "description": "A central idea with six branches and room to grow.", "skeleton": mind_map()},
             {"slug": "timeline", "title": "Project timeline", "description": "Six months from kickoff to launch, one card per milestone.", "skeleton": timeline()},
+            {"slug": "roadmap", "title": "Horizontal roadmap", "description": "Four quarters across, one lane per team, bars for each piece of work.", "skeleton": roadmap()},
             {"slug": "venn-two", "title": "Venn diagram: two circles", "description": "Compare two things and what they share.", "skeleton": venn_two()},
             {"slug": "venn-three", "title": "Venn diagram: three circles", "description": "Find the sweet spot where three things overlap.", "skeleton": venn_three()},
         ],

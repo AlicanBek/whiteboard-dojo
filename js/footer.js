@@ -48,8 +48,10 @@ function createFooter() {
                     <li><a href="${basePath}ai/" class="footer-link">AI diagrams</a></li>
                     <li><a href="${basePath}" class="footer-link">Home</a></li>
                     <li><a href="${basePath}pt/" class="footer-link" hreflang="pt" lang="pt">Português</a></li>
+                    <li><a href="${basePath}es/" class="footer-link" hreflang="es" lang="es">Español</a></li>
                     <li><a href="${basePath}de/" class="footer-link" hreflang="de" lang="de">Deutsch</a></li>
                     <li><a href="${basePath}ja/" class="footer-link" hreflang="ja" lang="ja">日本語</a></li>
+                    <li><a href="${basePath}ru/" class="footer-link" hreflang="ru" lang="ru">Русский</a></li>
                 </ul>
             </div>
 
@@ -108,7 +110,7 @@ if (document.readyState === 'loading') {
     const base = src.startsWith('../../') ? '../../' : src.startsWith('../') ? '../' : '';
     const board = base + 'whiteboard/';
     const lang = (document.documentElement.lang || 'en').slice(0, 2);
-    const openLabel = { pt: 'Abrir o quadro branco', de: 'Whiteboard öffnen', ja: 'ホワイトボードを開く' }[lang] || 'Open the whiteboard';
+    const openLabel = { pt: 'Abrir o quadro branco', es: 'Abrir la pizarra', de: 'Whiteboard öffnen', ja: 'ホワイトボードを開く', ru: 'Открыть доску' }[lang] || 'Open the whiteboard';
     const challenge = { href: base + 'dojo/', label: 'Get a practice challenge', track: 'challenge' };
     const extras = {
         'free-flowchart-maker': { tpl: 'signup-flow', label: 'Start from a flowchart' },
