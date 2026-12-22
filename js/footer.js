@@ -137,29 +137,30 @@ if (document.readyState === 'loading') {
         return a;
     }
 
-    // Quick start box under the title (English docs only; the localized pages have their own).
+    // Quick start row inside the title block (English docs only; the localized pages have their own).
+    const pen = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
     const header = document.querySelector('.doc-header');
     if (header && inDocs && lang === 'en') {
-        const box = document.createElement('div');
-        box.className = 'doc-quickstart';
-        const note = document.createElement('p');
-        note.textContent = 'Free, no sign-up. The board opens in a new tab, so you can keep this page open while you draw.';
         const row = document.createElement('div');
-        row.className = 'doc-quickstart-actions';
-        row.appendChild(link(board, 'Open a blank board', 'doc-link-btn', 'quickstart_board_' + slug));
+        row.className = 'doc-quickstart';
+        const main = link(board, 'Open a blank board', 'doc-quickstart-main', 'quickstart_board_' + slug);
+        main.insertAdjacentHTML('afterbegin', pen);
+        row.appendChild(main);
         const extra = extras[slug];
-        if (extra) {
-            row.appendChild(link(board + '#template=' + extra.tpl, extra.label, 'doc-link-btn secondary', 'quickstart_template_' + slug));
-        } else {
-            row.appendChild(link(challenge.href, challenge.label, 'doc-link-btn secondary', 'quickstart_challenge_' + slug));
-        }
-        box.append(row, note);
-        header.insertAdjacentElement('afterend', box);
+        const alt = extra
+            ? link(board + '#template=' + extra.tpl, extra.label + ' \u2192', 'doc-quickstart-alt', 'quickstart_template_' + slug)
+            : link(challenge.href, challenge.label + ' \u2192', 'doc-quickstart-alt', 'quickstart_challenge_' + slug);
+        row.appendChild(alt);
+        const note = document.createElement('span');
+        note.className = 'doc-quickstart-note';
+        note.textContent = 'Free, no sign-up';
+        row.appendChild(note);
+        header.appendChild(row);
     }
 
     // Floating button, shown once the top call to action has scrolled away.
     const fab = link(board, openLabel, 'board-fab', 'fab_board_' + (lang === 'en' ? slug : lang + '_' + slug));
-    fab.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>');
+    fab.insertAdjacentHTML('afterbegin', pen);
     document.body.appendChild(fab);
     const ctas = () => document.querySelectorAll('.doc-quickstart, .doc-cta, .footer');
     let ticking = false;
