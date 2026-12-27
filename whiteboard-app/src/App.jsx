@@ -47,9 +47,18 @@ const THEME_KEY = "wd-theme";
 const SAVE_DELAY_MS = 600;
 const NAME_KEY = "wd-name";
 const LIVE_BOARDS_KEY = "wd-live-boards"; // room id -> board id, so rejoining reopens the same board
-const SEND_DELAY_MS = 50;
-const POINTER_DELAY_MS = 40;
+// One person drawing nonstop has to stay under the relay's 30 messages a second.
+const SEND_DELAY_MS = 100;
+const POINTER_DELAY_MS = 66;
+// With a whole class in one room, each person sends less often, so the room as a whole
+// stays light for everyone's browser and inside the relay's free daily quota.
+const SEND_DELAY_PER_ACTIVE_MS = 25;
+const POINTER_DELAY_PER_ACTIVE_MS = 20; // at most about 50 cursor messages a second per room
+const ACTIVE_WINDOW_MS = 2000;
 const FULL_SYNC_MS = 20000;
+const FULL_SYNC_PER_PERSON_MS = 4000;
+const NEWCOMER_REPLY_MS = 200;
+const NEWCOMER_BACKUP_MS = 1500; // how long the next person in line waits before stepping in
 const MAX_LIVE_MESSAGE_CHARS = 1_500_000; // the relay drops anything over 2 MB
 // New boards start clean: the "Normal" font and straight "Architect" lines
 // instead of Excalidraw's handwritten, sketchy defaults.
@@ -266,12 +275,25 @@ export default function App() {
   const collaborators = useRef(new Map());
   const sendTimer = useRef(null);
   const pointerTimer = useRef(null);
+  const newcomerTimer = useRef(null);
+  const collaboratorFrame = useRef(null);
+  const activeAt = useRef(new Map()); // peer id -> when they last drew or moved
   const lastPointer = useRef(null);
   const warnedLarge = useRef(false);
   const nameRef = useRef(name);
   nameRef.current = name;
 
-  const sendScene = useCallback((full = false) => {
+  // How many people are drawing or moving right now, this browser included.
+  const activeCount = useCallback(() => {
+    const since = Date.now() - ACTIVE_WINDOW_MS;
+    let count = 1;
+    for (const at of activeAt.current.values()) if (at > since) count += 1;
+    return count;
+  }, []);
+
+  // A full send carries the whole board. Images the room already has are only repeated
+  // when withFiles is set, because they're the heavy part.
+  const sendScene = useCallback((full = false, withFiles = full) => {
     const s = session.current;
     if (!api || !s?.isOpen) return;
     const files = api.getFiles();
@@ -282,11 +304,11 @@ export default function App() {
     const newFiles = {};
     for (const el of elements) {
       if (el.isDeleted || !el.fileId || !files[el.fileId]) continue;
-      if (full || !roomFiles.current.has(el.fileId)) newFiles[el.fileId] = files[el.fileId];
+      if (withFiles || !roomFiles.current.has(el.fileId)) newFiles[el.fileId] = files[el.fileId];
     }
-    let payload = { type: "scene", elements, files: newFiles };
+    let payload = { type: "scene", full, elements, files: newFiles };
     if (JSON.stringify(payload).length > MAX_LIVE_MESSAGE_CHARS) {
-      payload = { type: "scene", elements, files: {} };
+      payload = { type: "scene", full, elements, files: {} };
       if (!warnedLarge.current) {
         warnedLarge.current = true;
         window.alert("Some images are too large to share in a live session. Everything else is still shared.");
@@ -302,12 +324,41 @@ export default function App() {
     sendTimer.current = setTimeout(() => {
       sendTimer.current = null;
       sendScene();
-    }, SEND_DELAY_MS);
+    }, Math.max(SEND_DELAY_MS, activeCount() * SEND_DELAY_PER_ACTIVE_MS));
+  }, [sendScene, activeCount]);
+
+  // Someone new needs the whole board, and one copy is enough. Whoever has been here the
+  // longest sends it. If that browser is asleep, the next in line does it a bit later;
+  // seeing a full copy go by cancels the rest.
+  const answerNewcomer = useCallback(() => {
+    if (newcomerTimer.current) return;
+    const ahead = session.current?.seniors.size ?? 0;
+    const wait = NEWCOMER_REPLY_MS + Math.min(ahead, 3) * NEWCOMER_BACKUP_MS + Math.max(ahead - 3, 0) * 200;
+    newcomerTimer.current = setTimeout(() => {
+      newcomerTimer.current = null;
+      sendScene(true);
+    }, wait);
   }, [sendScene]);
+
+  const cancelAnswer = useCallback(() => {
+    clearTimeout(newcomerTimer.current);
+    newcomerTimer.current = null;
+  }, []);
+
+  // Cursors from many people arrive in bursts, so draw them once per frame.
+  const showCollaborators = useCallback(() => {
+    if (collaboratorFrame.current) return;
+    collaboratorFrame.current = requestAnimationFrame(() => {
+      collaboratorFrame.current = null;
+      api?.updateScene({ collaborators: new Map(collaborators.current) });
+    });
+  }, [api]);
 
   const applyRemote = useCallback((payload, from) => {
     if (!api) return;
+    if (!payload.full) activeAt.current.set(from, Date.now());
     if (payload.type === "scene") {
+      if (payload.full) cancelAnswer();
       const remote = restoreElements(payload.elements, null);
       for (const el of remote) roomVersions.current.set(el.id, Math.max(el.version, roomVersions.current.get(el.id) ?? -1));
       const fileList = Object.values(payload.files || {});
@@ -324,17 +375,19 @@ export default function App() {
         button: payload.button,
         selectedElementIds: payload.selected || {},
       });
-      api.updateScene({ collaborators: new Map(collaborators.current) });
+      showCollaborators();
     }
-  }, [api]);
+  }, [api, cancelAnswer, showCollaborators]);
 
   const removeCollaborator = useCallback((id) => {
-    if (!collaborators.current.delete(id)) return;
-    api?.updateScene({ collaborators: new Map(collaborators.current) });
-  }, [api]);
+    activeAt.current.delete(id);
+    if (collaborators.current.delete(id)) showCollaborators();
+  }, [showCollaborators]);
 
   const startSession = useCallback((room, boardId) => {
     session.current?.close();
+    cancelAnswer();
+    activeAt.current = new Map();
     roomVersions.current = new Map();
     roomFiles.current = new Set();
     collaborators.current = new Map();
@@ -344,11 +397,14 @@ export default function App() {
     const update = (patch) => setLive((l) => (l && l.room.roomId === room.roomId ? { ...l, ...patch } : l));
     session.current = new LiveSession(room, {
       onStatus: (status) => update({ status }),
-      onWelcome: (peers) => update({ peerCount: peers.length }),
-      // Whoever is already here sends the whole board to the newcomer.
+      onWelcome: (peers) => {
+        update({ peerCount: peers.length });
+        // After a dropped connection, share whatever was drawn while offline.
+        if (peers.length) scheduleSend();
+      },
       onPeerJoined: () => {
         update({ peerCount: session.current.peers.size });
-        setTimeout(() => sendScene(true), 100);
+        answerNewcomer();
       },
       onPeerLeft: (id) => {
         update({ peerCount: session.current?.peers.size ?? 0 });
@@ -356,18 +412,19 @@ export default function App() {
       },
       onMessage: applyRemote,
     });
-  }, [sendScene, applyRemote, removeCollaborator]);
+  }, [scheduleSend, answerNewcomer, cancelAnswer, applyRemote, removeCollaborator]);
 
   const stopSession = useCallback(() => {
     session.current?.close();
     session.current = null;
     clearTimeout(sendTimer.current);
     sendTimer.current = null;
+    cancelAnswer();
     collaborators.current = new Map();
     api?.updateScene({ collaborators: new Map() });
     setRoomInUrl(null);
     setLive(null);
-  }, [api]);
+  }, [api, cancelAnswer]);
 
   // Join the room from the link once its board is on screen.
   useEffect(() => {
@@ -382,11 +439,21 @@ export default function App() {
     if (live && current && live.boardId !== current.id) stopSession();
   }, [live, current, stopSession]);
 
-  // A periodic full sync repairs anything a dropped message missed.
+  // A periodic full sync repairs anything a dropped message missed. The more people, the
+  // longer each waits. Only the person who has been here the longest repeats the images.
   useEffect(() => {
     if (live?.status !== "connected") return;
-    const timer = setInterval(() => sendScene(true), FULL_SYNC_MS);
-    return () => clearInterval(timer);
+    let timer;
+    const next = () => {
+      const people = (session.current?.peers.size ?? 0) + 1;
+      const wait = Math.max(FULL_SYNC_MS, people * FULL_SYNC_PER_PERSON_MS) * (0.8 + Math.random() * 0.4);
+      timer = setTimeout(() => {
+        sendScene(true, session.current?.seniors.size === 0);
+        next();
+      }, wait);
+    };
+    next();
+    return () => clearTimeout(timer);
   }, [live?.status, sendScene]);
 
   useEffect(() => () => session.current?.close(), []);
@@ -405,8 +472,8 @@ export default function App() {
         name: nameRef.current.trim() || "Guest",
         selected: api?.getAppState().selectedElementIds,
       });
-    }, POINTER_DELAY_MS);
-  }, [api]);
+    }, Math.max(POINTER_DELAY_MS, activeCount() * POINTER_DELAY_PER_ACTIVE_MS));
+  }, [api, activeCount]);
 
   const onNameChange = useCallback((value) => {
     setName(value);

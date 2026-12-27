@@ -265,7 +265,61 @@ def wireframe_mobile():
     return b.out()
 
 
+def tutoring_lesson():
+    b = Builder()
+    b.text(0, 0, "Tutoring session", 36)
+    b.text(0, 52, "Swap in your own topic. Paste a photo of the exercise anywhere on the board.", 18, GREY)
+    top, h = 110, 520
+    # Left: the plan
+    b.shape("rectangle", 160, top + 65, 320, 130, "Today's goal\nSolve equations with\none unknown", "brand", size=20)
+    b.shape("rectangle", 160, top + 230, 320, 160, "Warm-up\nx + 4 = 9\n3x = 12", "ask", size=20)
+    b.shape("rectangle", 160, top + 425, 320, 190, "Remember\nWhatever you do to one side,\ndo to the other side too", "idea", size=20)
+    # Middle: worked example
+    b.shape("rectangle", 580, top + h / 2, 440, h, color="muted", fill=False)
+    b.text(385, top + 20, "Worked example", 24)
+    for i, (eq, why) in enumerate([("2x + 3 = 11", "Start here"), ("2x = 8", "Take away 3"), ("x = 4", "Divide by 2")]):
+        y = top + 120 + i * 130
+        step = b.shape("rectangle", 500, y, 220, 76, eq, "step", size=26)
+        b.text(630, y - 12, why, 20, GREY)
+        if i:
+            b.connect(prev, step)
+        prev = step
+    b.text(385, top + 465, "Check: 2 x 4 + 3 = 11", 20, PALETTE["done"][1])
+    # Right: the student's space
+    b.shape("rectangle", 1060, top + h / 2, 480, h, color="done", fill=False)
+    b.text(845, top + 20, "Your turn", 24)
+    for i, eq in enumerate(["3x + 2 = 14", "5x - 4 = 21", "2(x + 1) = 10"]):
+        y = top + 70 + i * 150
+        b.text(845, y, f"{i + 1})  {eq}", 22)
+        b.line(845, y + 132, 1275, y + 132, color="#ced4da", width=1)
+    b.shape("rectangle", 650, top + h + 75, 1300, 90, "Homework and questions for next time", "muted", size=20)
+    return b.out()
+
+
+def class_answers():
+    b = Builder()
+    cols, rows, w, h, gap = 6, 5, 280, 200, 24
+    total = cols * w + (cols - 1) * gap
+    b.text(0, 0, "Class answer board", 36)
+    b.text(0, 52, "Find your number, write your name and answer inside your box.", 20, GREY)
+    b.shape("rectangle", total / 2, 150, total, 90, "Question: what is 3/4 of 20? Show how you got there.", "brand", size=28)
+    colors = ["step", "ask", "done", "idea", "muted"]
+    for r in range(rows):
+        for c in range(cols):
+            x, y = c * (w + gap), 225 + r * (h + gap)
+            b.shape("rectangle", x + w / 2, y + h / 2, w, h, color=colors[r], fill=False)
+            b.text(x + 14, y + 10, str(r * cols + c + 1), 20, PALETTE[colors[r]][1])
+    return b.out()
+
+
 NEW_GROUPS = [
+    {
+        "group": "Teaching",
+        "items": [
+            {"slug": "tutoring-lesson", "title": "Tutoring session", "description": "A goal, a worked example and space for the student to try.", "skeleton": tutoring_lesson()},
+            {"slug": "class-answers", "title": "Class answer board", "description": "One question and 30 numbered boxes, one per student.", "skeleton": class_answers()},
+        ],
+    },
     {
         "group": "Maps and diagrams",
         "items": [

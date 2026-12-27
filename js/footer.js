@@ -65,6 +65,8 @@ function createFooter() {
                     <li><a href="${basePath}docs/venn-diagram-maker" class="footer-link">Venn diagram maker</a></li>
                     <li><a href="${basePath}docs/free-wireframing-tool" class="footer-link">Wireframing tool</a></li>
                     <li><a href="${basePath}mermaid/" class="footer-link">Mermaid live editor</a></li>
+                    <li><a href="${basePath}docs/online-whiteboard-for-teachers" class="footer-link">Whiteboard for teachers</a></li>
+                    <li><a href="${basePath}docs/online-whiteboard-for-tutoring" class="footer-link">Whiteboard for tutoring</a></li>
                 </ul>
             </div>
 
@@ -124,6 +126,8 @@ if (document.readyState === 'loading') {
         'is-miro-free': { tpl: 'kanban', label: 'Start from a kanban board' },
         'online-drawing-whiteboard': { tpl: 'brainstorm', label: 'Start from a brainstorm board' },
         'online-dry-erase-board': { tpl: 'brainstorm', label: 'Start from a brainstorm board' },
+        'online-whiteboard-for-tutoring': { tpl: 'tutoring-lesson', label: 'Start from the tutoring board' },
+        'online-whiteboard-for-teachers': { tpl: 'class-answers', label: 'Start from the class board' },
         'running-team-practice-sessions': { tpl: 'retro', label: 'Start from a retro board' },
         'team-assessment-after-challenge': { tpl: 'retro', label: 'Start from a retro board' },
     };

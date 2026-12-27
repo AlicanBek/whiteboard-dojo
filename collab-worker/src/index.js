@@ -14,7 +14,7 @@ const ALLOWED_ORIGINS = [
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,
 ];
 const ROOM_ID = /^[A-Za-z0-9_-]{20,64}$/;
-const MAX_PEERS = 10;
+const MAX_PEERS = 32; // we promise 30; two spare for connections that dropped but haven't timed out
 const MAX_MESSAGE_BYTES = 2 * 1024 * 1024; // room for a pasted image
 const RATE_WINDOW_MS = 10_000;
 const MAX_MESSAGES_PER_WINDOW = 300; // about 30 a second: cursors plus drawing

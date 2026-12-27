@@ -6,7 +6,8 @@
 
 const RELAY_URL = import.meta.env.VITE_COLLAB_URL || "ws://localhost:8787";
 const HASH_PREFIX = "#room=";
-const RECONNECT_DELAYS_MS = [1000, 2000, 5000, 10000];
+const RECONNECT_DELAYS_MS = [1000, 2000, 5000, 10000, 30000];
+const UNREACHABLE_AFTER = 3; // failed tries before the dialog says so
 
 function toBase64Url(bytes) {
   let binary = "";
@@ -42,13 +43,14 @@ export function setRoomInUrl(room) {
 }
 
 // Opens the room and keeps it open. Callbacks: onMessage(payload, from),
-// onPeerJoined(id), onPeerLeft(id), onStatus("connecting" | "connected" | "full" | "closed").
+// onPeerJoined(id), onPeerLeft(id), onStatus("connecting" | "connected" | "full" | "unreachable" | "closed").
 export class LiveSession {
   constructor(room, handlers) {
     this.room = room;
     this.handlers = handlers;
     this.selfId = null;
     this.peers = new Set();
+    this.seniors = new Set(); // peers who were already here when this browser joined
     this.closed = false;
     this.attempt = 0;
     this.keyPromise = crypto.subtle.importKey("raw", fromBase64Url(room.key), "AES-GCM", false, [
@@ -60,7 +62,7 @@ export class LiveSession {
 
   connect() {
     if (this.closed) return;
-    this.handlers.onStatus?.("connecting");
+    this.handlers.onStatus?.(this.attempt >= UNREACHABLE_AFTER ? "unreachable" : "connecting");
     const ws = new WebSocket(`${RELAY_URL}/room/${this.room.roomId}`);
     ws.binaryType = "arraybuffer";
     this.ws = ws;
@@ -85,12 +87,14 @@ export class LiveSession {
       if (this.ws !== ws) return;
       for (const id of this.peers) this.handlers.onPeerLeft?.(id);
       this.peers.clear();
+      this.seniors.clear();
       if (this.closed) return this.handlers.onStatus?.("closed");
       if (event.code === 4001) {
         this.closed = true;
         return this.handlers.onStatus?.("full");
       }
-      const delay = RECONNECT_DELAYS_MS[Math.min(this.attempt, RECONNECT_DELAYS_MS.length - 1)];
+      // Spread out, so a whole class doesn't come back in the same instant.
+      const delay = RECONNECT_DELAYS_MS[Math.min(this.attempt, RECONNECT_DELAYS_MS.length - 1)] * (1 + Math.random() * 0.5);
       this.attempt += 1;
       this.selfId = null;
       setTimeout(() => this.connect(), delay);
@@ -102,6 +106,7 @@ export class LiveSession {
       this.selfId = event.id;
       this.attempt = 0;
       this.peers = new Set(event.peers);
+      this.seniors = new Set(event.peers);
       this.handlers.onStatus?.("connected");
       this.handlers.onWelcome?.(event.peers);
     } else if (event.type === "peer-joined") {
@@ -109,6 +114,7 @@ export class LiveSession {
       this.handlers.onPeerJoined?.(event.id);
     } else if (event.type === "peer-left") {
       this.peers.delete(event.id);
+      this.seniors.delete(event.id);
       this.handlers.onPeerLeft?.(event.id);
     }
   }

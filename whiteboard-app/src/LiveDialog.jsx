@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from "react";
 
 const STATUS_TEXT = {
   connecting: "Connecting…",
+  unreachable: "Can't reach the live service right now. Your board is safe in this browser, and we'll keep trying.",
   closed: "Disconnected",
-  full: "This session is full. Up to 10 people can join one session.",
+  full: "This session is full. Up to 30 people can join one session.",
 };
 
 function peopleText(count) {
