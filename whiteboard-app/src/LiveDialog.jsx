@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
+import { t } from "./i18n.js";
 
-const STATUS_TEXT = {
-  connecting: "Connecting…",
-  unreachable: "Can't reach the live service right now. Your board is safe in this browser, and we'll keep trying.",
-  closed: "Disconnected",
-  full: "This session is full. Up to 30 people can join one session.",
+const STATUS_KEYS = {
+  connecting: "statusConnecting",
+  unreachable: "statusUnreachable",
+  closed: "statusClosed",
+  full: "statusFull",
 };
 
-function peopleText(count) {
-  if (count <= 1) return "Connected. Waiting for others to join.";
-  return `Connected. ${count} people are here.`;
+function statusText(status, people) {
+  if (status !== "connected") return t(STATUS_KEYS[status]);
+  return people <= 1 ? t("statusWaiting") : t("statusPeople", { count: people });
 }
 
 export default function LiveDialog({ live, name, onNameChange, onStart, onStop, onClose }) {
@@ -36,36 +37,30 @@ export default function LiveDialog({ live, name, onNameChange, onStart, onStop, 
   return (
     <div className="wd-dialog-backdrop" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="wd-dialog" role="dialog" aria-modal="true" aria-labelledby="wd-live-title">
-        <button className="wd-dialog-close" onClick={onClose} aria-label="Close">×</button>
-        <h2 id="wd-live-title">{live ? "You are live" : "Draw together, live"}</h2>
+        <button className="wd-dialog-close" onClick={onClose} aria-label={t("close")}>×</button>
+        <h2 id="wd-live-title">{t(live ? "youAreLive" : "liveTitle")}</h2>
 
         {!live ? (
           <>
-            <p>
-              Send a link and draw on this board together in real time. Everyone sees each other's cursors and
-              changes instantly. No accounts needed, and the session is end-to-end encrypted, so not even
-              Whiteboard Dojo can see the board.
-            </p>
+            <p>{t("liveIntro")}</p>
             <NameField name={name} onNameChange={onNameChange} />
-            <button className="wd-btn wd-btn-primary" onClick={onStart}>Start and get the link</button>
+            <button className="wd-btn wd-btn-primary" onClick={onStart}>{t("startAndGetLink")}</button>
           </>
         ) : (
           <>
             <label className="wd-field">
-              <span>Share this link</span>
+              <span>{t("shareThisLink")}</span>
               <div className="wd-link-row">
                 <input ref={linkInput} value={live.link} readOnly onFocus={(e) => e.target.select()} />
-                <button className="wd-btn wd-btn-primary" onClick={copy}>{copied ? "Copied" : "Copy link"}</button>
+                <button className="wd-btn wd-btn-primary" onClick={copy}>{t(copied ? "copied" : "copyLink")}</button>
               </div>
             </label>
             <p className={`wd-live-status is-${live.status}`}>
-              {live.status === "connected" ? peopleText(live.peerCount + 1) : STATUS_TEXT[live.status]}
+              {statusText(live.status, live.peerCount + 1)}
             </p>
             <NameField name={name} onNameChange={onNameChange} />
-            <p className="wd-dialog-note">
-              Anyone with the link can join and edit. When you stop, the board stays saved in this browser.
-            </p>
-            <button className="wd-btn wd-btn-danger" onClick={onStop}>Stop session</button>
+            <p className="wd-dialog-note">{t("liveNote")}</p>
+            <button className="wd-btn wd-btn-danger" onClick={onStop}>{t("stopSession")}</button>
           </>
         )}
       </div>
@@ -76,8 +71,8 @@ export default function LiveDialog({ live, name, onNameChange, onStart, onStop, 
 function NameField({ name, onNameChange }) {
   return (
     <label className="wd-field">
-      <span>Your name</span>
-      <input value={name} maxLength={30} onChange={(e) => onNameChange(e.target.value)} placeholder="Guest" />
+      <span>{t("yourName")}</span>
+      <input value={name} maxLength={30} onChange={(e) => onNameChange(e.target.value)} placeholder={t("guest")} />
     </label>
   );
 }

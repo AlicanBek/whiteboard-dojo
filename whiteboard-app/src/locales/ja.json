@@ -1,0 +1,188 @@
+{
+  "newBoard": "新しいボード",
+  "templates": "テンプレート…",
+  "myBoards": "マイボード",
+  "liveSession": "ライブセッション",
+  "startLive": "ライブセッションを開始…",
+  "saveToFile": "ボードをファイルに保存",
+  "openFromFile": "ファイルからボードを開く…",
+  "showTimer": "お題のタイマーを表示",
+  "getChallenge": "デザインのお題（英語）",
+  "home": "Whiteboard Dojo ホーム",
+  "language": "言語",
+  "welcome": "どこまでも広がるキャンバスに、アイデアや図を自由に描けます。",
+  "startDrawing": "描き始める",
+  "startFromTemplate": "テンプレートから始める",
+  "openSaved": "保存したボードを開く",
+  "tips": "上のツールを選ぶか、1〜9 のキーで切り替え · 画像はキャンバスにそのままドロップ · ボードはこのブラウザに自動保存。メニューからファイルにも保存できます",
+  "untitled": "無題のボード",
+  "importedBoard": "読み込んだボード",
+  "diagram": "図",
+  "guest": "ゲスト",
+  "live": "ライブ中",
+  "drawTogether": "一緒に描く",
+  "liveSettings": "ライブセッションの設定",
+  "inviteTitle": "ほかの人を招待して、このボードにリアルタイムで一緒に描く",
+  "alertImages": "一部の画像は大きすぎるため、ライブセッションで共有できません。それ以外は共有されています。",
+  "alertDiagram": "このリンクの図を描けませんでした。Mermaid のコードに誤りがあるかもしれません。",
+  "alertFile": "ファイルを開けませんでした。.excalidraw または .json のボードファイルを選んでください。",
+  "thisBoard": "このボード",
+  "exportImage": "画像として書き出す",
+  "rename": "名前を変更",
+  "delete": "削除",
+  "deleteConfirm": "「{title}」を削除しますか？この操作は取り消せません。",
+  "allBoards": "すべてのボード",
+  "fromTemplate": "テンプレートから",
+  "fromFile": "ファイルから開く…",
+  "edited": "{when}に編集",
+  "justNow": "たった今",
+  "boardsNote": "ボードはこのブラウザにだけ保存されます。バックアップや別の端末で開くには、ファイルに保存してください。",
+  "close": "閉じる",
+  "youAreLive": "ライブ中です",
+  "liveTitle": "リアルタイムで一緒に描く",
+  "liveIntro": "リンクを送るだけで、このボードに一緒に描けます。お互いのカーソルが見え、変更はすぐに反映されます。アカウントは不要です。通信はエンドツーエンドで暗号化されるので、Whiteboard Dojo もボードの内容を見ることはできません。",
+  "startAndGetLink": "開始してリンクを取得",
+  "shareThisLink": "このリンクを共有",
+  "copyLink": "リンクをコピー",
+  "copied": "コピーしました",
+  "yourName": "あなたの名前",
+  "liveNote": "リンクを知っている人は誰でも参加して編集できます。終了しても、ボードはこのブラウザに残ります。",
+  "stopSession": "セッションを終了",
+  "statusConnecting": "接続中…",
+  "statusUnreachable": "ライブサービスに接続できません。ボードはこのブラウザに保存されています。自動で再接続を続けます。",
+  "statusClosed": "切断されました",
+  "statusFull": "このセッションは満員です。参加できるのは最大30人です。",
+  "statusWaiting": "接続しました。ほかの人の参加を待っています。",
+  "statusPeople": "接続しました。{count}人が参加中です。",
+  "templatesIntro": "選ぶと新しいボードとして開きます。図形も矢印も、自由に動かしたり書き換えたりできます。",
+  "challenge": "お題",
+  "minuteLess": "1分減らす",
+  "minuteMore": "1分増やす",
+  "timeUp": "時間です",
+  "restart": "もう一度",
+  "start": "開始",
+  "pause": "一時停止",
+  "resume": "再開",
+  "reset": "リセット",
+  "hideTimer": "タイマーを隠す（メニューから再表示できます）",
+  "templateGroups": {
+    "Product and UX": "プロダクトと UX",
+    "Teaching": "授業と学習",
+    "Maps and diagrams": "マップと図",
+    "Wireframes": "ワイヤーフレーム",
+    "Planning and teamwork": "計画とチームワーク",
+    "Engineering and support": "開発とサポート",
+    "Just for fun": "お楽しみ"
+  },
+  "templateTitles": {
+    "signup-flow": [
+      "登録とオンボーディング",
+      "登録またはログインし、メールを確認して、最初の成果まで。"
+    ],
+    "checkout-flow": [
+      "決済の再試行つきチェックアウト",
+      "カートから領収書まで。決済に失敗したら再試行します。"
+    ],
+    "customer-journey": [
+      "カスタマージャーニーマップ",
+      "サービスを知ってから、友だちを招待するまで。"
+    ],
+    "tutoring-lesson": [
+      "個別指導ボード",
+      "今日の目標、例題、生徒が解くスペース。"
+    ],
+    "class-answers": [
+      "クラス解答ボード",
+      "1つの問題と、生徒1人に1つずつの番号付きの枠30個。"
+    ],
+    "mind-map": [
+      "マインドマップ",
+      "中心のアイデアから伸びる6本の枝。自由に広げられます。"
+    ],
+    "timeline": [
+      "プロジェクトのタイムライン",
+      "キックオフから公開までの6か月。節目ごとに1枚のカード。"
+    ],
+    "roadmap": [
+      "横型ロードマップ",
+      "四半期を横に並べ、チームごとの行に作業を配置します。"
+    ],
+    "venn-two": [
+      "ベン図（円2つ）",
+      "2つのものを比べ、共通点を見つけます。"
+    ],
+    "venn-three": [
+      "ベン図（円3つ）",
+      "3つが重なるちょうどいい場所を探します。"
+    ],
+    "wireframe-landing": [
+      "ランディングページのワイヤーフレーム",
+      "ナビ、メインビジュアル、画像、機能カード3枚。"
+    ],
+    "wireframe-mobile": [
+      "モバイルアプリのワイヤーフレーム",
+      "検索と下部タブバーのあるリスト画面。"
+    ],
+    "launch-plan": [
+      "製品ローンチ計画",
+      "製品、マーケティング、サポートがローンチ日に合流します。"
+    ],
+    "feature-decision": [
+      "この機能は作るべき？",
+      "次の機能リクエストを判断するための決定木。"
+    ],
+    "brainstorm": [
+      "ブレスト：週末旅行",
+      "埋めていくマインドマップ。テーマは自由に変えられます。"
+    ],
+    "kanban": [
+      "カンバンボード",
+      "未着手、進行中、完了。"
+    ],
+    "retro": [
+      "スプリントの振り返り",
+      "よかったこと、改善したいこと、アクション。"
+    ],
+    "org-chart": [
+      "チームの組織図",
+      "創業者、3人のチームリーダー、それぞれのチーム。"
+    ],
+    "login-sequence": [
+      "ワンタイムコードでログイン",
+      "ユーザー、アプリ、サーバー、メールの間のログインの流れ。"
+    ],
+    "architecture": [
+      "Web アプリの構成図",
+      "CDN からデータベース、ジョブキューまでの一般的な構成。"
+    ],
+    "support-flow": [
+      "サポート対応フロー",
+      "ヘルプ記事からエスカレーション、解決まで。"
+    ],
+    "dinner": [
+      "今夜なに食べる？",
+      "1日でいちばん難しい質問のための決定木。"
+    ]
+  },
+  "templateContent": {
+    "tutoring-lesson": {
+      "Tutoring session": "個別指導",
+      "Swap in your own topic. Paste a photo of the exercise anywhere on the board.": "テーマは自由に変えられます。問題の写真をボードに貼り付けて使えます。",
+      "Today's goal\nSolve equations with\none unknown": "今日の目標\n1次方程式を\n解けるようになる",
+      "Warm-up\nx + 4 = 9\n3x = 12": "ウォームアップ\nx + 4 = 9\n3x = 12",
+      "Remember\nWhatever you do to one side,\ndo to the other side too": "ポイント\n左辺にしたことは\n右辺にも同じようにする",
+      "Worked example": "例題",
+      "Start here": "ここから",
+      "Take away 3": "3 を引く",
+      "Divide by 2": "2 で割る",
+      "Check: 2 x 4 + 3 = 11": "確かめ: 2 x 4 + 3 = 11",
+      "Your turn": "やってみよう",
+      "Homework and questions for next time": "宿題と、次回までの質問"
+    },
+    "class-answers": {
+      "Class answer board": "クラス解答ボード",
+      "Find your number, write your name and answer inside your box.": "自分の番号の枠に、名前と答えを書きましょう。",
+      "Question: what is 3/4 of 20? Show how you got there.": "問題：20 の 3/4 はいくつですか？考え方も書きましょう。"
+    }
+  }
+}

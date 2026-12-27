@@ -5,24 +5,9 @@
 // never send to a server, and opens as a new board of real, editable shapes.
 
 import { NORMAL_FONT_FAMILY } from "./challenge.js";
+import { readHashParams } from "./hash.js";
 
 const MAX_SOURCE_CHARS = 20000;
-
-// URLSearchParams would turn "+" into a space, which can break Mermaid, so the
-// fragment is split and decoded by hand.
-function readHashParams() {
-  const params = {};
-  for (const part of location.hash.slice(1).split("&")) {
-    const eq = part.indexOf("=");
-    if (eq < 1) continue;
-    try {
-      params[part.slice(0, eq)] = decodeURIComponent(part.slice(eq + 1));
-    } catch {
-      params[part.slice(0, eq)] = part.slice(eq + 1);
-    }
-  }
-  return params;
-}
 
 export function readDiagramFromUrl() {
   const params = readHashParams();
@@ -63,6 +48,12 @@ function convert(convertToExcalidrawElements, elements) {
 async function skeletonElements(skeleton) {
   const { convertToExcalidrawElements } = await import("@excalidraw/excalidraw");
   return { elements: convert(convertToExcalidrawElements, skeleton), files: {} };
+}
+
+// Every letter a diagram will draw.
+export function diagramText({ skeleton, source }) {
+  if (!skeleton) return source || "";
+  return skeleton.map((el) => `${el.text || ""} ${el.label?.text || ""}`).join(" ");
 }
 
 // The converter pulls in Mermaid, which is large, so it only loads when a link needs it.

@@ -35,10 +35,21 @@ import {
 import BoardsPanel from "./BoardsPanel.jsx";
 import ChallengeTimer from "./ChallengeTimer.jsx";
 import LiveDialog from "./LiveDialog.jsx";
-import { clearDiagramFromUrl, diagramElements, normalizeLinear, readDiagramFromUrl, readTemplateSlugFromUrl } from "./diagram.js";
+import { clearDiagramFromUrl, diagramElements, diagramText, normalizeLinear, readDiagramFromUrl, readTemplateSlugFromUrl } from "./diagram.js";
 import TEMPLATE_GROUPS from "./templates.json";
 import { staleBindingFixes } from "./bindings.js";
 import { LiveSession, newRoom, readRoomFromUrl, roomLink, setRoomInUrl } from "./collab.js";
+import {
+  DEFAULT_TITLE,
+  LANGUAGES,
+  boardTitle,
+  currentLanguage,
+  loadLanguage,
+  rememberLanguage,
+  t,
+  templateText,
+  translateSkeleton,
+} from "./i18n.js";
 import { DiceIcon, PencilIcon, PeopleIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
 import TemplatesDialog from "./TemplatesDialog.jsx";
 import { track } from "./track.js";
@@ -73,14 +84,14 @@ const EMPTY_VIEW = {
 
 function findTemplate(slug) {
   for (const group of TEMPLATE_GROUPS) {
-    const found = group.items.find((t) => t.slug === slug);
+    const found = group.items.find((item) => item.slug === slug);
     if (found) return found;
   }
   return null;
 }
 
 function templateDiagram(template) {
-  return template.skeleton ? { skeleton: template.skeleton } : { source: template.source };
+  return template.skeleton ? { skeleton: translateSkeleton(template.slug, template.skeleton) } : { source: template.source };
 }
 
 function readName() {
@@ -123,6 +134,7 @@ export default function App() {
   const [liveDialog, setLiveDialog] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [name, setName] = useState(readName);
+  const [language, setLanguage] = useState(currentLanguage);
 
   const pending = useRef(null);
   const saveTimer = useRef(null);
@@ -179,7 +191,7 @@ export default function App() {
       const room = joinRoom.current;
       if (room) {
         const known = readLiveBoards()[room.roomId];
-        const id = (known && (await loadBoard(known)) && known) || (await createBoard({ title: "Live session" }));
+        const id = (known && (await loadBoard(known)) && known) || (await createBoard({ title: t("liveSession") }));
         rememberLiveBoard(room.roomId, id);
         track("live_session_joined");
         return openBoard(id, { isNew: true });
@@ -187,14 +199,14 @@ export default function App() {
       const templateSlug = readTemplateSlugFromUrl();
       const template = templateSlug && findTemplate(templateSlug);
       if (template) {
-        const id = await createBoard({ title: template.title, diagram: templateDiagram(template) });
+        const id = await createBoard({ title: templateText(template).title, diagram: templateDiagram(template) });
         track("board_created", { board_source: "template_link", template: template.slug });
         clearDiagramFromUrl();
         return openBoard(id, { isNew: true });
       }
       const diagram = readDiagramFromUrl();
       if (diagram) {
-        const id = await createBoard({ title: diagram.title || "Diagram", diagram: { source: diagram.source } });
+        const id = await createBoard({ title: diagram.title || t("diagram"), diagram: { source: diagram.source } });
         track("board_created", { board_source: "diagram_link" });
         clearDiagramFromUrl();
         return openBoard(id, { isNew: true });
@@ -311,7 +323,7 @@ export default function App() {
       payload = { type: "scene", full, elements, files: {} };
       if (!warnedLarge.current) {
         warnedLarge.current = true;
-        window.alert("Some images are too large to share in a live session. Everything else is still shared.");
+        window.alert(t("alertImages"));
       }
     }
     for (const el of elements) roomVersions.current.set(el.id, Math.max(el.version, roomVersions.current.get(el.id) ?? -1));
@@ -370,7 +382,7 @@ export default function App() {
       collaborators.current.set(from, {
         id: from,
         socketId: from,
-        username: payload.name || "Guest",
+        username: payload.name || t("guest"),
         pointer: payload.pointer,
         button: payload.button,
         selectedElementIds: payload.selected || {},
@@ -469,7 +481,7 @@ export default function App() {
         type: "pointer",
         pointer: p.pointer,
         button: p.button,
-        name: nameRef.current.trim() || "Guest",
+        name: nameRef.current.trim(),
         selected: api?.getAppState().selectedElementIds,
       });
     }, Math.max(POINTER_DELAY_MS, activeCount() * POINTER_DELAY_PER_ACTIVE_MS));
@@ -496,7 +508,8 @@ export default function App() {
     (async () => {
       const placed = { ...diagram, placed: true };
       try {
-        await waitForCardFont("Diagram");
+        // The font comes in one file per alphabet, so ask for the letters this diagram uses.
+        await waitForCardFont(`Diagram ${diagramText(diagram)}`);
         const { elements, files } = await diagramElements(diagram);
         const fileList = Object.values(files);
         if (fileList.length) api.addFiles(fileList);
@@ -505,7 +518,7 @@ export default function App() {
         track("diagram_opened");
       } catch {
         placed.failed = true;
-        window.alert("This diagram link couldn't be drawn. The Mermaid code in it may have a mistake.");
+        window.alert(t("alertDiagram"));
       }
       await saveBoard(current.id, { diagram: placed }, { touch: false });
       setCurrent((c) => (c.id === current.id ? { ...c, data: { ...c.data, diagram: placed } } : c));
@@ -560,13 +573,13 @@ export default function App() {
     try {
       const scene = await loadFromBlob(file, null, null);
       const id = await createBoard({
-        title: file.name.replace(/\.(excalidraw|json)$/i, "") || "Imported board",
+        title: file.name.replace(/\.(excalidraw|json)$/i, "") || t("importedBoard"),
         scene: toStoredScene(scene.elements, scene.appState, scene.files),
       });
       track("board_created", { board_source: "import" });
       openBoard(id, { isNew: true });
     } catch {
-      window.alert("That file couldn't be opened. Use a .excalidraw or .json board file.");
+      window.alert(t("alertFile"));
     }
   }, [openBoard]);
 
@@ -576,7 +589,7 @@ export default function App() {
   const openTemplate = useCallback(async (template) => {
     setTemplatesOpen(false);
     api?.toggleSidebar({ name: "boards", force: false });
-    const id = await createBoard({ title: template.title, diagram: templateDiagram(template) });
+    const id = await createBoard({ title: templateText(template).title, diagram: templateDiagram(template) });
     track("board_created", { board_source: "template", template: template.slug });
     openBoard(id, { isNew: true });
   }, [api, openBoard]);
@@ -586,7 +599,7 @@ export default function App() {
   const saveBoardToFile = useCallback(() => {
     if (!api) return;
     const json = serializeAsJSON(api.getSceneElements(), api.getAppState(), api.getFiles(), "local");
-    const name = (boards.find((b) => b.id === current?.id)?.title || "Untitled board")
+    const name = boardTitle(boards.find((b) => b.id === current?.id)?.title)
       .replace(/[\\/:*?"<>|]+/g, " ")
       .trim();
     const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
@@ -601,7 +614,7 @@ export default function App() {
   }, [api, boards, current]);
 
   const onRename = useCallback(async (id, title) => {
-    await renameBoard(id, title.trim() || "Untitled board");
+    await renameBoard(id, title.trim() || DEFAULT_TITLE);
     refreshBoards();
   }, [refreshBoards]);
 
@@ -620,6 +633,13 @@ export default function App() {
     setCurrent((c) => ({ ...c, data: { ...c.data, challenge } }));
   }, [current]);
 
+  const onLanguageChange = useCallback(async (code) => {
+    const loaded = await loadLanguage(code);
+    rememberLanguage(loaded);
+    setLanguage(currentLanguage());
+    track("language_changed", { board_language: loaded });
+  }, []);
+
   const toggleBoards = useCallback(() => api?.toggleSidebar({ name: "boards" }), [api]);
 
   if (!current) return null;
@@ -635,13 +655,14 @@ export default function App() {
     shownBoardId.current = current.id;
   }
 
-  const title = boards.find((b) => b.id === current.id)?.title ?? "Untitled board";
+  const title = boardTitle(boards.find((b) => b.id === current.id)?.title);
   const challenge = current.data.challenge;
 
   return (
-    <div className="wd-app" data-theme={theme}>
+    <div className="wd-app" data-theme={theme} data-lang={language.code}>
       <Excalidraw
         excalidrawAPI={setApi}
+        langCode={language.excalidraw}
         initialData={initialData.current}
         onChange={onChange}
         onPointerUpdate={onPointerUpdate}
@@ -654,13 +675,13 @@ export default function App() {
             <button
               className={`wd-share-btn${live ? " is-live" : ""}`}
               onClick={() => setLiveDialog(true)}
-              title={live ? "Live session settings" : "Invite people to draw on this board with you, live"}
+              title={t(live ? "liveSettings" : "inviteTitle")}
             >
               {live ? <span className="wd-live-dot" aria-hidden="true" /> : <PeopleIcon />}
-              <span>{live ? "Live" : "Draw together"}</span>
+              <span>{t(live ? "live" : "drawTogether")}</span>
               {live?.peerCount > 0 && <span className="wd-share-count">{live.peerCount + 1}</span>}
             </button>
-            <button className="wd-board-pill" onClick={toggleBoards} title="My boards">
+            <button className="wd-board-pill" onClick={toggleBoards} title={t("myBoards")}>
               <span className="wd-board-pill-title">{title}</span>
               <span aria-hidden="true">▾</span>
             </button>
@@ -668,24 +689,32 @@ export default function App() {
         )}
       >
         <MainMenu>
-          <MainMenu.Item onSelect={newBoard}>New board</MainMenu.Item>
-          <MainMenu.Item onSelect={() => setTemplatesOpen(true)}>Templates…</MainMenu.Item>
-          <MainMenu.Item onSelect={toggleBoards}>My boards</MainMenu.Item>
-          <MainMenu.Item onSelect={() => setLiveDialog(true)}>{live ? "Live session" : "Start live session…"}</MainMenu.Item>
+          <MainMenu.Item onSelect={newBoard}>{t("newBoard")}</MainMenu.Item>
+          <MainMenu.Item onSelect={() => setTemplatesOpen(true)}>{t("templates")}</MainMenu.Item>
+          <MainMenu.Item onSelect={toggleBoards}>{t("myBoards")}</MainMenu.Item>
+          <MainMenu.Item onSelect={() => setLiveDialog(true)}>{t(live ? "liveSession" : "startLive")}</MainMenu.Item>
           <MainMenu.Separator />
-          <MainMenu.Item onSelect={saveBoardToFile}>Save board to file</MainMenu.Item>
-          <MainMenu.Item onSelect={importBoard}>Open board from file…</MainMenu.Item>
+          <MainMenu.Item onSelect={saveBoardToFile}>{t("saveToFile")}</MainMenu.Item>
+          <MainMenu.Item onSelect={importBoard}>{t("openFromFile")}</MainMenu.Item>
           <MainMenu.DefaultItems.SaveAsImage />
           <MainMenu.Separator />
           {challenge?.hidden && (
-            <MainMenu.Item onSelect={() => setChallengeHidden(false)}>Show challenge timer</MainMenu.Item>
+            <MainMenu.Item onSelect={() => setChallengeHidden(false)}>{t("showTimer")}</MainMenu.Item>
           )}
-          <MainMenu.ItemLink href="../dojo/">Get a challenge</MainMenu.ItemLink>
-          <MainMenu.ItemLink href="../">Whiteboard Dojo home</MainMenu.ItemLink>
+          <MainMenu.ItemLink href="../dojo/">{t("getChallenge")}</MainMenu.ItemLink>
+          <MainMenu.ItemLink href="../">{t("home")}</MainMenu.ItemLink>
           <MainMenu.Separator />
           <MainMenu.DefaultItems.ClearCanvas />
           <MainMenu.DefaultItems.ToggleTheme />
           <MainMenu.DefaultItems.ChangeCanvasBackground />
+          <MainMenu.ItemCustom className="wd-menu-language">
+            <label>
+              <span>{t("language")}</span>
+              <select value={language.code} onChange={(e) => onLanguageChange(e.target.value)}>
+                {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
+              </select>
+            </label>
+          </MainMenu.ItemCustom>
           <MainMenu.DefaultItems.Help />
         </MainMenu>
 
@@ -698,7 +727,7 @@ export default function App() {
               </span>
             </WelcomeScreen.Center.Logo>
             <WelcomeScreen.Center.Heading>
-              Sketch, wireframe and practice design challenges on an infinite canvas.
+              {t("welcome")}
             </WelcomeScreen.Center.Heading>
             <WelcomeScreen.Center.Menu>
               <WelcomeScreen.Center.MenuItem
@@ -710,28 +739,27 @@ export default function App() {
                 icon={<PencilIcon />}
                 shortcut="P"
               >
-                Start drawing
+                {t("startDrawing")}
               </WelcomeScreen.Center.MenuItem>
               <WelcomeScreen.Center.MenuItem onSelect={() => setTemplatesOpen(true)} icon={<TemplateIcon />}>
-                Start from a template
+                {t("startFromTemplate")}
               </WelcomeScreen.Center.MenuItem>
               <WelcomeScreen.Center.MenuItemLink href="../dojo/" icon={<DiceIcon />}>
-                Get a challenge
+                {t("getChallenge")}
               </WelcomeScreen.Center.MenuItemLink>
               <WelcomeScreen.Center.MenuItem onSelect={importBoard} icon={<UploadIcon />}>
-                Open a saved board
+                {t("openSaved")}
               </WelcomeScreen.Center.MenuItem>
               <WelcomeScreen.Center.MenuItemHelp />
             </WelcomeScreen.Center.Menu>
             <p className="wd-welcome-tips">
-              Pick a tool above or press 1 to 9 · Drop images straight onto the canvas · Boards save in this browser,
-              or save one to a file from the menu
+              {t("tips")}
             </p>
           </WelcomeScreen.Center>
         </WelcomeScreen>
 
         <Sidebar name="boards">
-          <Sidebar.Header>My boards</Sidebar.Header>
+          <Sidebar.Header>{t("myBoards")}</Sidebar.Header>
           <BoardsPanel
             boards={boards}
             currentId={current.id}
@@ -749,7 +777,7 @@ export default function App() {
         </Sidebar>
       </Excalidraw>
 
-      <a className="wd-brand" href="../" title="Whiteboard Dojo home">
+      <a className="wd-brand" href="../" title={t("home")}>
         <img src="../images/logo.svg" alt="" />
         <span>Whiteboard Dojo</span>
       </a>

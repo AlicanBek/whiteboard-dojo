@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { t } from "./i18n.js";
 import { track } from "./track.js";
 
 const STEP_SECONDS = 60;
@@ -17,12 +18,12 @@ export default function ChallengeTimer({ challenge, onClose }) {
   useEffect(() => {
     if (!running) return;
     const tick = setInterval(() => {
-      setLeft((t) => {
-        if (t <= 1) {
+      setLeft((seconds) => {
+        if (seconds <= 1) {
           setRunning(false);
           return 0;
         }
-        return t - 1;
+        return seconds - 1;
       });
     }, 1000);
     return () => clearInterval(tick);
@@ -35,7 +36,7 @@ export default function ChallengeTimer({ challenge, onClose }) {
   const adjust = (delta) => {
     const next = Math.max(STEP_SECONDS, total + delta);
     setTotal(next);
-    setLeft((t) => Math.max(0, t + (next - total)));
+    setLeft((seconds) => Math.max(0, seconds + (next - total)));
   };
 
   const reset = () => {
@@ -48,17 +49,17 @@ export default function ChallengeTimer({ challenge, onClose }) {
   return (
     <div className={timeUp ? "wd-timer is-up" : "wd-timer"} role="timer" aria-live="polite">
       <div className="wd-timer-brief" title={`Design ${challenge.design} for ${challenge.for} to help ${challenge.toHelp}`}>
-        <span className="wd-timer-label">Challenge</span>
+        <span className="wd-timer-label">{t("challenge")}</span>
         <span className="wd-timer-design">Design {challenge.design}</span>
       </div>
       <div className="wd-timer-clock">
-        <button className="wd-icon-btn" onClick={() => adjust(-STEP_SECONDS)} disabled={running} title="1 minute less">−</button>
-        <span className="wd-timer-time">{timeUp ? "Time's up" : formatTime(left)}</span>
-        <button className="wd-icon-btn" onClick={() => adjust(STEP_SECONDS)} disabled={running} title="1 minute more">+</button>
+        <button className="wd-icon-btn" onClick={() => adjust(-STEP_SECONDS)} disabled={running} title={t("minuteLess")}>−</button>
+        <span className="wd-timer-time">{timeUp ? t("timeUp") : formatTime(left)}</span>
+        <button className="wd-icon-btn" onClick={() => adjust(STEP_SECONDS)} disabled={running} title={t("minuteMore")}>+</button>
       </div>
       <div className="wd-timer-actions">
         {timeUp ? (
-          <button className="wd-btn" onClick={reset}>Restart</button>
+          <button className="wd-btn" onClick={reset}>{t("restart")}</button>
         ) : (
           <button
             className="wd-btn wd-btn-primary"
@@ -67,11 +68,11 @@ export default function ChallengeTimer({ challenge, onClose }) {
               setRunning((r) => !r);
             }}
           >
-            {running ? "Pause" : left === total ? "Start" : "Resume"}
+            {t(running ? "pause" : left === total ? "start" : "resume")}
           </button>
         )}
-        {!timeUp && left !== total && <button className="wd-btn" onClick={reset}>Reset</button>}
-        <button className="wd-icon-btn" onClick={onClose} title="Hide timer (bring it back from the menu)">✕</button>
+        {!timeUp && left !== total && <button className="wd-btn" onClick={reset}>{t("reset")}</button>}
+        <button className="wd-icon-btn" onClick={onClose} title={t("hideTimer")}>✕</button>
       </div>
     </div>
   );

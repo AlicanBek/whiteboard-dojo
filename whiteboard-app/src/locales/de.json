@@ -1,0 +1,188 @@
+{
+  "newBoard": "Neues Board",
+  "templates": "Vorlagen…",
+  "myBoards": "Meine Boards",
+  "liveSession": "Live-Sitzung",
+  "startLive": "Live-Sitzung starten…",
+  "saveToFile": "Board als Datei speichern",
+  "openFromFile": "Board aus Datei öffnen…",
+  "showTimer": "Challenge-Timer anzeigen",
+  "getChallenge": "Design-Challenge (Englisch)",
+  "home": "Whiteboard Dojo Startseite",
+  "language": "Sprache",
+  "welcome": "Zeichne Ideen, Skizzen und Wireframes auf einer unendlichen Leinwand.",
+  "startDrawing": "Loszeichnen",
+  "startFromTemplate": "Mit einer Vorlage starten",
+  "openSaved": "Gespeichertes Board öffnen",
+  "tips": "Wähle oben ein Werkzeug oder drücke 1 bis 9 · Zieh Bilder direkt auf die Leinwand · Boards werden in diesem Browser gespeichert, über das Menü auch als Datei",
+  "untitled": "Unbenanntes Board",
+  "importedBoard": "Importiertes Board",
+  "diagram": "Diagramm",
+  "guest": "Gast",
+  "live": "Live",
+  "drawTogether": "Gemeinsam zeichnen",
+  "liveSettings": "Einstellungen der Live-Sitzung",
+  "inviteTitle": "Lade andere ein, live mit dir auf diesem Board zu zeichnen",
+  "alertImages": "Einige Bilder sind zu groß für die Live-Sitzung. Alles andere wird weiterhin geteilt.",
+  "alertDiagram": "Das Diagramm aus diesem Link konnte nicht gezeichnet werden. Vielleicht enthält der Mermaid-Code einen Fehler.",
+  "alertFile": "Die Datei konnte nicht geöffnet werden. Nutze eine Board-Datei mit der Endung .excalidraw oder .json.",
+  "thisBoard": "Dieses Board",
+  "exportImage": "Als Bild exportieren",
+  "rename": "Umbenennen",
+  "delete": "Löschen",
+  "deleteConfirm": "„{title}“ löschen? Das lässt sich nicht rückgängig machen.",
+  "allBoards": "Alle Boards",
+  "fromTemplate": "Aus Vorlage",
+  "fromFile": "Aus Datei öffnen…",
+  "edited": "Bearbeitet {when}",
+  "justNow": "gerade eben",
+  "boardsNote": "Boards werden nur in diesem Browser gespeichert. Speichere ein Board als Datei, um ein Backup zu haben oder es auf einem anderen Gerät zu öffnen.",
+  "close": "Schließen",
+  "youAreLive": "Du bist live",
+  "liveTitle": "Live gemeinsam zeichnen",
+  "liveIntro": "Verschicke einen Link und zeichnet in Echtzeit zusammen auf diesem Board. Alle sehen die Cursor der anderen und jede Änderung sofort. Niemand braucht ein Konto, und die Sitzung ist Ende-zu-Ende-verschlüsselt. Nicht einmal Whiteboard Dojo kann das Board sehen.",
+  "startAndGetLink": "Starten und Link erhalten",
+  "shareThisLink": "Diesen Link teilen",
+  "copyLink": "Link kopieren",
+  "copied": "Kopiert",
+  "yourName": "Dein Name",
+  "liveNote": "Wer den Link hat, kann mitmachen und bearbeiten. Wenn du die Sitzung beendest, bleibt das Board in diesem Browser gespeichert.",
+  "stopSession": "Sitzung beenden",
+  "statusConnecting": "Verbindung wird hergestellt…",
+  "statusUnreachable": "Der Live-Dienst ist gerade nicht erreichbar. Dein Board ist in diesem Browser gespeichert, und wir versuchen es weiter.",
+  "statusClosed": "Verbindung getrennt",
+  "statusFull": "Diese Sitzung ist voll. Bis zu 30 Personen können teilnehmen.",
+  "statusWaiting": "Verbunden. Warte auf andere.",
+  "statusPeople": "Verbunden. {count} Personen sind hier.",
+  "templatesIntro": "Jede Vorlage öffnet sich als neues Board. Alle Formen und Pfeile lassen sich verschieben, umbenennen oder löschen.",
+  "challenge": "Challenge",
+  "minuteLess": "1 Minute weniger",
+  "minuteMore": "1 Minute mehr",
+  "timeUp": "Zeit ist um",
+  "restart": "Neu starten",
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Weiter",
+  "reset": "Zurücksetzen",
+  "hideTimer": "Timer ausblenden (über das Menü wieder einblenden)",
+  "templateGroups": {
+    "Product and UX": "Produkt und UX",
+    "Teaching": "Unterricht",
+    "Maps and diagrams": "Karten und Diagramme",
+    "Wireframes": "Wireframes",
+    "Planning and teamwork": "Planung und Teamarbeit",
+    "Engineering and support": "Entwicklung und Support",
+    "Just for fun": "Nur zum Spaß"
+  },
+  "templateTitles": {
+    "signup-flow": [
+      "Registrierung und Einstieg",
+      "Registrieren oder anmelden, E-Mail bestätigen, erstes Erfolgserlebnis."
+    ],
+    "checkout-flow": [
+      "Checkout mit neuem Zahlungsversuch",
+      "Vom Warenkorb bis zur Quittung, mit neuem Versuch bei Fehlern."
+    ],
+    "customer-journey": [
+      "Customer Journey Map",
+      "Vom ersten Kontakt bis zur Empfehlung an Freunde."
+    ],
+    "tutoring-lesson": [
+      "Nachhilfestunde",
+      "Ein Ziel, ein gelöstes Beispiel und Platz zum Selbermachen."
+    ],
+    "class-answers": [
+      "Antworttafel für die Klasse",
+      "Eine Frage und 30 nummerierte Felder, eins pro Schüler."
+    ],
+    "mind-map": [
+      "Mindmap",
+      "Eine zentrale Idee mit sechs Ästen und Platz zum Wachsen."
+    ],
+    "timeline": [
+      "Projekt-Zeitstrahl",
+      "Sechs Monate vom Kickoff bis zum Start, eine Karte pro Meilenstein."
+    ],
+    "roadmap": [
+      "Horizontale Roadmap",
+      "Vier Quartale, eine Zeile pro Team, Balken für jede Aufgabe."
+    ],
+    "venn-two": [
+      "Venn-Diagramm: zwei Kreise",
+      "Vergleiche zwei Dinge und ihre Gemeinsamkeiten."
+    ],
+    "venn-three": [
+      "Venn-Diagramm: drei Kreise",
+      "Finde den Punkt, an dem sich drei Dinge überschneiden."
+    ],
+    "wireframe-landing": [
+      "Landingpage-Wireframe",
+      "Navigation, Hero, Bild und drei Feature-Karten."
+    ],
+    "wireframe-mobile": [
+      "App-Wireframe",
+      "Eine Liste mit Suche und Tab-Leiste unten."
+    ],
+    "launch-plan": [
+      "Plan für den Produktstart",
+      "Produkt, Marketing und Support treffen sich am Starttag."
+    ],
+    "feature-decision": [
+      "Sollen wir dieses Feature bauen?",
+      "Ein Entscheidungsbaum für die nächste Anfrage."
+    ],
+    "brainstorm": [
+      "Brainstorming: Wochenendtrip",
+      "Eine Mindmap zum Ausfüllen. Nimm einfach dein eigenes Thema."
+    ],
+    "kanban": [
+      "Kanban-Board",
+      "Zu erledigen, in Arbeit und fertig."
+    ],
+    "retro": [
+      "Sprint-Retro",
+      "Was gut lief, was besser geht und nächste Schritte."
+    ],
+    "org-chart": [
+      "Team-Organigramm",
+      "Eine Gründerin, drei Teamleitungen und ihre Teams."
+    ],
+    "login-sequence": [
+      "Login mit Einmalcode",
+      "Der Login zwischen Nutzer, App, Server und E-Mail."
+    ],
+    "architecture": [
+      "Architektur einer Web-App",
+      "Eine typische Web-App, vom CDN bis zu Datenbank und Job-Queue."
+    ],
+    "support-flow": [
+      "Ablauf im Support",
+      "Ein Ticket vom Hilfeartikel über die Eskalation bis zum Abschluss."
+    ],
+    "dinner": [
+      "Was essen wir heute Abend?",
+      "Ein Entscheidungsbaum für die schwerste Frage des Tages."
+    ]
+  },
+  "templateContent": {
+    "tutoring-lesson": {
+      "Tutoring session": "Nachhilfestunde",
+      "Swap in your own topic. Paste a photo of the exercise anywhere on the board.": "Nimm dein eigenes Thema. Füge ein Foto der Aufgabe irgendwo auf dem Board ein.",
+      "Today's goal\nSolve equations with\none unknown": "Ziel für heute\nGleichungen mit einer\nUnbekannten lösen",
+      "Warm-up\nx + 4 = 9\n3x = 12": "Aufwärmen\nx + 4 = 9\n3x = 12",
+      "Remember\nWhatever you do to one side,\ndo to the other side too": "Merke dir\nWas du links rechnest,\nrechnest du auch rechts",
+      "Worked example": "Beispiel",
+      "Start here": "Hier starten",
+      "Take away 3": "3 abziehen",
+      "Divide by 2": "Durch 2 teilen",
+      "Check: 2 x 4 + 3 = 11": "Probe: 2 x 4 + 3 = 11",
+      "Your turn": "Jetzt du",
+      "Homework and questions for next time": "Hausaufgaben und Fragen fürs nächste Mal"
+    },
+    "class-answers": {
+      "Class answer board": "Antworttafel für die Klasse",
+      "Find your number, write your name and answer inside your box.": "Such deine Nummer und schreib Namen und Antwort in dein Feld.",
+      "Question: what is 3/4 of 20? Show how you got there.": "Frage: Wie viel sind 3/4 von 20? Zeig deinen Rechenweg."
+    }
+  }
+}

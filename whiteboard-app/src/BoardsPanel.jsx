@@ -1,11 +1,11 @@
 import { useState } from "react";
+import { boardTitle, currentLanguage, t } from "./i18n.js";
 import { DownloadIcon, ImageIcon, PeopleIcon, RenameIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
 
-const timeFormat = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
-
 function relativeTime(ms) {
+  const timeFormat = new Intl.RelativeTimeFormat(currentLanguage().code, { numeric: "auto" });
   const minutes = Math.round((ms - Date.now()) / 60000);
-  if (Math.abs(minutes) < 1) return "just now";
+  if (Math.abs(minutes) < 1) return t("justNow");
   if (Math.abs(minutes) < 60) return timeFormat.format(minutes, "minute");
   const hours = Math.round(minutes / 60);
   if (Math.abs(hours) < 24) return timeFormat.format(hours, "hour");
@@ -31,7 +31,7 @@ export default function BoardsPanel({
 
   const startRename = (board) => {
     setEditingId(board.id);
-    setDraft(board.title);
+    setDraft(boardTitle(board.title));
   };
 
   const commitRename = () => {
@@ -42,34 +42,34 @@ export default function BoardsPanel({
   return (
     <div className="wd-boards">
       <div className="wd-boards-section">
-        <h3 className="wd-boards-heading">This board</h3>
+        <h3 className="wd-boards-heading">{t("thisBoard")}</h3>
         <button className="wd-boards-item" onClick={onDrawTogether}>
           <PeopleIcon />
-          {live ? "Live session" : "Draw together"}
+          {t(live ? "liveSession" : "drawTogether")}
         </button>
         <button className="wd-boards-item" onClick={onSave}>
           <DownloadIcon />
-          Save board to file
+          {t("saveToFile")}
         </button>
         <button className="wd-boards-item" onClick={onExportImage}>
           <ImageIcon />
-          Export as image
+          {t("exportImage")}
         </button>
         <button className="wd-boards-item" onClick={() => {
           const board = boards.find((b) => b.id === currentId);
           if (board) startRename(board);
         }}>
           <RenameIcon />
-          Rename
+          {t("rename")}
         </button>
       </div>
 
       <div className="wd-boards-section">
-        <h3 className="wd-boards-heading">All boards</h3>
+        <h3 className="wd-boards-heading">{t("allBoards")}</h3>
         <div className="wd-boards-actions">
-          <button className="wd-btn wd-btn-primary wd-boards-new" onClick={onNew}>New board</button>
-          <button className="wd-btn wd-btn-icon" onClick={onTemplates}><TemplateIcon />From a template</button>
-          <button className="wd-btn wd-btn-icon" onClick={onImport}><UploadIcon />Open from file…</button>
+          <button className="wd-btn wd-btn-primary wd-boards-new" onClick={onNew}>{t("newBoard")}</button>
+          <button className="wd-btn wd-btn-icon" onClick={onTemplates}><TemplateIcon />{t("fromTemplate")}</button>
+          <button className="wd-btn wd-btn-icon" onClick={onImport}><UploadIcon />{t("fromFile")}</button>
         </div>
       </div>
 
@@ -92,16 +92,16 @@ export default function BoardsPanel({
               />
             ) : (
               <button className="wd-board-open" onClick={() => onOpen(board.id)} onDoubleClick={() => startRename(board)}>
-                <span className="wd-board-title">{board.title}</span>
-                <span className="wd-board-meta">Edited {relativeTime(board.updatedAt)}</span>
+                <span className="wd-board-title">{boardTitle(board.title)}</span>
+                <span className="wd-board-meta">{t("edited", { when: relativeTime(board.updatedAt) })}</span>
               </button>
             )}
             <div className="wd-board-tools">
-              <button className="wd-icon-btn" title="Rename" onClick={() => startRename(board)}>✎</button>
+              <button className="wd-icon-btn" title={t("rename")} onClick={() => startRename(board)}>✎</button>
               <button
                 className="wd-icon-btn"
-                title="Delete"
-                onClick={() => window.confirm(`Delete “${board.title}”? This can't be undone.`) && onDelete(board.id)}
+                title={t("delete")}
+                onClick={() => window.confirm(t("deleteConfirm", { title: boardTitle(board.title) })) && onDelete(board.id)}
               >
                 🗑
               </button>
@@ -111,7 +111,7 @@ export default function BoardsPanel({
       </ul>
 
       <p className="wd-boards-note">
-        Boards are stored only in this browser. Save a board to a file to keep a backup or open it on another device.
+        {t("boardsNote")}
       </p>
     </div>
   );

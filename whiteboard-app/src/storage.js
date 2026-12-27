@@ -1,5 +1,6 @@
 // All boards live in this browser's IndexedDB. No server, no accounts.
 import { get, set, del, createStore } from "idb-keyval";
+import { DEFAULT_TITLE } from "./i18n.js";
 
 const store = createStore("whiteboard-dojo", "boards");
 const INDEX_KEY = "index";
@@ -23,7 +24,7 @@ export async function listBoards() {
   return [...list].sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
-export async function createBoard({ title = "Untitled board", scene = {}, challenge = null, diagram = null } = {}) {
+export async function createBoard({ title = DEFAULT_TITLE, scene = {}, challenge = null, diagram = null } = {}) {
   const id = crypto.randomUUID();
   const now = Date.now();
   await set(`board:${id}`, { elements: [], appState: {}, files: {}, ...scene, challenge, diagram }, store);

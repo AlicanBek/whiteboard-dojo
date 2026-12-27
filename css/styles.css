@@ -1084,6 +1084,19 @@ a.door .door-buttons {
     border-bottom: none;
 }
 
+/* Two-column tables, and Japanese text in general, fit a phone without scrolling sideways */
+@media (max-width: 600px) {
+    .doc-table-wrap table:not(:has(th:nth-child(3))),
+    :lang(ja) .doc-table-wrap table {
+        min-width: 0;
+        font-size: 0.82rem;
+    }
+    :lang(ja) .doc-table-wrap th,
+    :lang(ja) .doc-table-wrap td {
+        padding: 0.6rem 0.5rem;
+    }
+}
+
 .doc-content kbd {
     display: inline-block;
     min-width: 1.6em;

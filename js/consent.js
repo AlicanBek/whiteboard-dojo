@@ -91,6 +91,33 @@
         '.wd-consent .wd-consent-accept:hover{background:#e4e4e7}' +
         '.wd-consent.on-board{bottom:72px}';
 
+    // The banner speaks the page's language. The whiteboard has no language of its own in the
+    // HTML, so there it follows #lang, the board's setting (wd-lang) and then the browser.
+    var TEXT = {
+        en: ['We use Google Analytics cookies to see which parts of the site people use. Your boards are never tracked.', 'Privacy', 'Decline', 'Accept', 'Cookie choice'],
+        de: ['Wir nutzen Cookies von Google Analytics, um zu sehen, welche Teile der Website genutzt werden. Deine Boards werden nie erfasst.', 'Datenschutz', 'Ablehnen', 'Akzeptieren', 'Cookie-Auswahl'],
+        es: ['Usamos cookies de Google Analytics para saber qué partes del sitio se usan. Tus pizarras nunca se rastrean.', 'Privacidad', 'Rechazar', 'Aceptar', 'Elección de cookies'],
+        ja: ['サイトのどの部分が使われているかを知るために、Google アナリティクスの Cookie を使用します。ボードの内容は一切追跡しません。', 'プライバシー', '拒否', '同意する', 'Cookie の設定'],
+        pt: ['Usamos cookies do Google Analytics para saber quais partes do site são usadas. Seus quadros nunca são rastreados.', 'Privacidade', 'Recusar', 'Aceitar', 'Escolha de cookies'],
+        ru: ['Мы используем cookie Google Analytics, чтобы понимать, какими частями сайта пользуются. Ваши доски никогда не отслеживаются.', 'Конфиденциальность', 'Отклонить', 'Принять', 'Выбор cookie'],
+        uk: ['Ми використовуємо cookie Google Analytics, щоб розуміти, якими частинами сайту користуються. Ваші дошки ніколи не відстежуються.', 'Конфіденційність', 'Відхилити', 'Прийняти', 'Вибір cookie']
+    };
+
+    function bannerText() {
+        var wanted = [document.documentElement.lang];
+        if (/\/whiteboard\//.test(location.pathname)) {
+            var saved = null;
+            try { saved = localStorage.getItem('wd-lang'); } catch (e) { /* storage blocked */ }
+            var linked = /[#&]lang=([a-z]{2})/.exec(location.hash);
+            wanted = [linked && linked[1], saved].concat(navigator.languages || [navigator.language]);
+        }
+        for (var i = 0; i < wanted.length; i++) {
+            var code = String(wanted[i] || '').toLowerCase().split('-')[0];
+            if (Object.prototype.hasOwnProperty.call(TEXT, code)) return TEXT[code];
+        }
+        return TEXT.en;
+    }
+
     var bannerEl = null;
     function showBanner() {
         if (bannerEl) return;
@@ -103,13 +130,13 @@
         bannerEl = document.createElement('div');
         bannerEl.className = 'wd-consent' + (/\/whiteboard\//.test(location.pathname) ? ' on-board' : '');
         bannerEl.setAttribute('role', 'region');
-        bannerEl.setAttribute('aria-label', 'Cookie choice');
+        var text = bannerText();
+        bannerEl.setAttribute('aria-label', text[4]);
         bannerEl.innerHTML =
-            '<p>We use Google Analytics cookies to see which parts of the site people use. ' +
-            'Your boards are never tracked. <a href="' + privacyHref + '">Privacy</a></p>' +
+            '<p>' + text[0] + ' <a href="' + privacyHref + '">' + text[1] + '</a></p>' +
             '<div class="wd-consent-buttons">' +
-            '<button type="button" class="wd-consent-decline">Decline</button>' +
-            '<button type="button" class="wd-consent-accept">Accept</button>' +
+            '<button type="button" class="wd-consent-decline">' + text[2] + '</button>' +
+            '<button type="button" class="wd-consent-accept">' + text[3] + '</button>' +
             '</div>';
         bannerEl.querySelector('.wd-consent-accept').addEventListener('click', function () { choose('granted'); });
         bannerEl.querySelector('.wd-consent-decline').addEventListener('click', function () { choose('denied'); });

@@ -26,6 +26,9 @@ function createFooter() {
         }
     }
 
+    const pageLang = (document.documentElement.lang || 'en').slice(0, 2);
+    const boardHash = pageLang === 'en' ? '' : '#lang=' + pageLang;
+
     const footerHTML = `
     <footer class="footer">
         <div class="footer-content">
@@ -42,7 +45,7 @@ function createFooter() {
             <div class="footer-section">
                 <h3 class="footer-section-title">Quick Links</h3>
                 <ul class="footer-links">
-                    <li><a href="${basePath}whiteboard/" class="footer-link">Whiteboard</a></li>
+                    <li><a href="${basePath}whiteboard/${boardHash}" class="footer-link">Whiteboard</a></li>
                     <li><a href="${basePath}dojo/" class="footer-link">Dojo</a></li>
                     <li><a href="${basePath}docs/" class="footer-link">Docs</a></li>
                     <li><a href="${basePath}ai/" class="footer-link">AI diagrams</a></li>
@@ -110,8 +113,9 @@ if (document.readyState === 'loading') {
 
     const src = (document.querySelector('script[src*="footer.js"]') || {}).getAttribute?.('src') || '';
     const base = src.startsWith('../../') ? '../../' : src.startsWith('../') ? '../' : '';
-    const board = base + 'whiteboard/';
     const lang = (document.documentElement.lang || 'en').slice(0, 2);
+    // The board opens in the language of the page the visitor came from
+    const board = base + 'whiteboard/' + (lang === 'en' ? '' : '#lang=' + lang);
     const openLabel = { pt: 'Abrir o quadro branco', es: 'Abrir la pizarra', de: 'Whiteboard öffnen', ja: 'ホワイトボードを開く', ru: 'Открыть доску' }[lang] || 'Open the whiteboard';
     const challenge = { href: base + 'dojo/', label: 'Get a practice challenge', track: 'challenge' };
     const extras = {
