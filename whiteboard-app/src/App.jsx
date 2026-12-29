@@ -35,6 +35,7 @@ import {
 import BoardsPanel from "./BoardsPanel.jsx";
 import ChallengeTimer from "./ChallengeTimer.jsx";
 import LiveDialog from "./LiveDialog.jsx";
+import Survey from "./Survey.jsx";
 import { clearDiagramFromUrl, diagramElements, diagramText, normalizeLinear, readDiagramFromUrl, readTemplateSlugFromUrl } from "./diagram.js";
 import TEMPLATE_GROUPS from "./templates.json";
 import { staleBindingFixes } from "./bindings.js";
@@ -798,6 +799,13 @@ export default function App() {
           onClose={() => setLiveDialog(false)}
         />
       )}
+
+      <Survey
+        api={api}
+        hasEdited={() => editedThisSession.current.size > 0}
+        busy={liveDialog || templatesOpen}
+        live={live?.peerCount > 0}
+      />
 
       <input
         ref={fileInput}

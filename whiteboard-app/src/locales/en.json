@@ -64,5 +64,20 @@
   "pause": "Pause",
   "resume": "Resume",
   "reset": "Reset",
-  "hideTimer": "Hide timer (bring it back from the menu)"
+  "hideTimer": "Hide timer (bring it back from the menu)",
+  "askTitle": "What are you using the board for?",
+  "askTeach": "Teaching",
+  "askLearn": "Learning or studying",
+  "askWork": "Work or a meeting",
+  "askInterview": "An interview",
+  "askPersonal": "Personal or for fun",
+  "askOther": "Something else",
+  "askNote": "Your answer helps us make it better. It's anonymous, and we never see your board.",
+  "askThanks": "Thanks, that helps!",
+  "askMessage": "Is there anything you'd like to tell us?",
+  "askPlaceholder": "What's missing, what gets in your way, what you like…",
+  "askReply": "Optional. Add your email if you'd like a reply.",
+  "askSend": "Send",
+  "askSent": "Got it. Thank you!",
+  "askFailed": "That didn't send. Please try again."
 }

@@ -1,0 +1,18 @@
+# Collects the whiteboard's one-question survey and mails the answers. Runs on the
+# Workers Free plan. The inbox address is a secret (MAIL_TO), because this repo is public.
+name = "whiteboard-dojo-survey"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "api.whiteboarddojo.com", custom_domain = true }]
+
+[triggers]
+crons = ["0 7 * * MON"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "whiteboard-dojo-survey"
+database_id = "c440eb04-8052-4a53-b9f1-06fedd8d0923"
+
+[[send_email]]
+name = "MAIL"

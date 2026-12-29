@@ -583,3 +583,68 @@ html, body, #root, .wd-app {
   font: inherit;
   cursor: pointer;
 }
+
+/* One-question survey, bottom right, clear of the help button */
+.wd-survey {
+  position: fixed;
+  right: 16px;
+  bottom: 68px;
+  z-index: 10;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  padding: 18px;
+  border: 1px solid var(--wd-border);
+  border-radius: 12px;
+  background: var(--wd-surface);
+  color: var(--wd-text);
+  box-shadow: var(--wd-shadow);
+  font-family: var(--wd-font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+.wd-survey h2 {
+  margin: 0 32px 12px 0;
+  font-family: var(--wd-font-display);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.wd-survey h2[role="status"] { margin: 0; }
+.wd-survey .wd-dialog-close { top: 10px; right: 10px; }
+.wd-survey-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.wd-survey-option {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--wd-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wd-text);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.wd-survey-option:hover, .wd-survey-option:focus-visible { border-color: var(--wd-brand); background: var(--wd-hover); }
+.wd-survey label { display: block; margin-bottom: 6px; }
+.wd-survey textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--wd-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wd-text);
+  font: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.wd-survey textarea::placeholder { color: var(--wd-muted); }
+.wd-survey-note { margin: 12px 0 0; font-size: 12.5px; color: var(--wd-muted); }
+.wd-survey form .wd-survey-note { margin: 8px 0 12px; }
+.wd-survey-error { margin: 0 0 12px; font-size: 13px; color: var(--wd-brand); }
+.wd-app[data-theme="dark"] .wd-survey-error { color: #ff8a8a; }
+.wd-survey .wd-btn-primary { height: 36px; padding: 0 16px; }
+/* iOS zooms the page when a field's text is under 16px */
+@media (max-width: 730px) { .wd-survey textarea { font-size: 16px; } }
