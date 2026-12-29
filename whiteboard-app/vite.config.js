@@ -50,30 +50,62 @@ const writeServiceWorker = {
   },
 };
 
-// Connects src/canvasBudget.js to the bitmap cache inside Excalidraw, which has no setting
-// for it. The build stops if an Excalidraw update moves this code.
-const limitCanvasMemory = {
-  name: "limit-canvas-memory",
+// Two changes inside Excalidraw that it has no setting for. The build stops if an Excalidraw
+// update moves this code.
+const PATCHES = [
+  {
+    // Connects src/canvasBudget.js to its bitmap cache.
+    file: /chunk-[^/]+\.js$/,
+    has: "containingFrameOpacity!==",
+    find: /let (\w+)=(\w+)\((\w+),(\w+),(\w+),(\w+),(\w+)\);return \1\?\((\w+)\.set\(\3,\1\),\1\):null\}return (\w+)\}/g,
+    replace: (_, made, draw, element, map, zoom, config, state, cache, kept) => (
+      `let ${made}=${draw}(${element},${map},${zoom},${config},${state});return ${made}?(${cache}.set(${element},${made}),wdMade(${made},${cache},${config}?.imageCache)):null}return wdRemember(${kept},${cache})}`
+    ),
+    head: `import{made as wdMade,remember as wdRemember}from${JSON.stringify(fromHere("src/canvasBudget.js"))};`,
+  },
+  {
+    // Leaves pen strokes to src/eraser.js. On a slow device Excalidraw's eraser skips ahead
+    // in a straight line and would take whole pieces that nobody rubbed over.
+    file: /index\.js$/,
+    has: "handleEraser",
+    find: /if\((\w+)\.locked\)return;(?=if\(\w+\.altKey\?this\.elementsPendingErasure)/g,
+    replace: (match, element) => `${match}if(wdIsStroke(${element}))continue;`,
+    head: `import{isCuttable as wdIsStroke}from${JSON.stringify(fromHere("src/strokes.js"))};`,
+  },
+  {
+    file: /index\.js$/,
+    has: "handleEraser",
+    find: /\.forEach\((\w+)=>this\.elementsPendingErasure\.add\(\1\.id\)\)/g,
+    replace: (_, element) => `.forEach(${element}=>wdIsStroke(${element})||this.elementsPendingErasure.add(${element}.id))`,
+    head: "",
+  },
+];
+
+const patchExcalidraw = {
+  name: "patch-excalidraw",
   apply: "build",
+  buildStart() { patchExcalidraw.applied = new Set(); },
   transform(code, id) {
-    if (!/@excalidraw\/excalidraw\/dist\/prod\/chunk-[^/]+\.js$/.test(id) || !code.includes("containingFrameOpacity!==")) return null;
-    let found = 0;
-    const patched = code.replace(/let (\w+)=(\w+)\((\w+),(\w+),(\w+),(\w+),(\w+)\);return \1\?\((\w+)\.set\(\3,\1\),\1\):null\}return (\w+)\}/g, (_, made, draw, element, map, zoom, config, state, cache, kept) => {
-      found += 1;
-      return `let ${made}=${draw}(${element},${map},${zoom},${config},${state});return ${made}?(${cache}.set(${element},${made}),wdMade(${made},${cache},${config}?.imageCache)):null}return wdRemember(${kept},${cache})}`;
-    });
-    if (found !== 1) this.error(`Excalidraw's bitmap cache was found ${found} times, expected once`);
-    limitCanvasMemory.done = true;
-    return { code: `import{made as wdMade,remember as wdRemember}from${JSON.stringify(fromHere("src/canvasBudget.js"))};${patched}`, map: null };
+    if (!id.includes("@excalidraw/excalidraw/dist/prod/")) return null;
+    let patched = code;
+    for (const patch of PATCHES) {
+      if (!patch.file.test(id) || !code.includes(patch.has)) continue;
+      let found = 0;
+      patched = patched.replace(patch.find, (...match) => { found += 1; return patch.replace(...match); });
+      if (found !== 1) this.error(`Excalidraw patch "${patch.has}" matched ${found} times, expected once`);
+      patched = patch.head + patched;
+      patchExcalidraw.applied.add(patch);
+    }
+    return patched === code ? null : { code: patched, map: null };
   },
   buildEnd(error) {
-    if (!error && !limitCanvasMemory.done) this.error("Excalidraw's bitmap cache wasn't found");
+    if (!error && patchExcalidraw.applied.size !== PATCHES.length) this.error("Not every Excalidraw patch was applied");
   },
 };
 
 export default defineConfig({
   base: "./",
-  plugins: [react(), limitCanvasMemory, useOutDir, copyExcalidrawFonts, copyPdfFiles, writeServiceWorker],
+  plugins: [react(), patchExcalidraw, useOutDir, copyExcalidrawFonts, copyPdfFiles, writeServiceWorker],
   define: { "process.env.IS_PREACT": JSON.stringify("false") },
   // Schools keep iPads for a long time: iPadOS 15 is the last one for many of them.
   build: { outDir, emptyOutDir: true, target: ["es2021", "safari15", "chrome100", "firefox100"] },

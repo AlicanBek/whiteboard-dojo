@@ -1,12 +1,12 @@
 // Lets the eraser rub out part of a pen stroke. Excalidraw's own eraser removes any stroke
 // it touches as a whole.
 //
-// While the eraser moves, the strokes under it are cut just ahead of Excalidraw, so its
-// eraser finds nothing there to remove. Shapes, text, images and grouped strokes still go
-// the way they always did.
+// Excalidraw's eraser is told to skip these strokes (see strokes.js). Shapes, text, images
+// and grouped strokes still go the way they always did.
 import { CaptureUpdateAction, newElementWith, viewportCoordsToSceneCoords } from "@excalidraw/excalidraw";
+import { isCuttable } from "./strokes.js";
 
-const RADIUS = 10; // screen pixels; Excalidraw's own reach is 8, so a cut always clears it
+const RADIUS = 10; // screen pixels
 const STEP = 1.5; // how finely a stroke is measured near the eraser
 const PINCH_MS = 400; // a second finger this soon means the first one was the start of a pinch
 const MIN_LENGTH = 3; // crumbs shorter than this are dropped
@@ -108,7 +108,7 @@ export function installStrokeEraser(api) {
     let changed = false;
     const next = [];
     for (const el of api.getSceneElementsIncludingDeleted()) {
-      if (el.type !== "freedraw" || el.isDeleted || el.locked || el.groupIds.length || el.points.length < 2) {
+      if (el.isDeleted || !isCuttable(el)) {
         next.push(el);
         continue;
       }
