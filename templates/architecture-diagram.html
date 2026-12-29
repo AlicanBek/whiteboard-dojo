@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Analytics: Cloudflare (cookieless) for everyone, Google Analytics after Accept in Europe and Brazil, by default elsewhere -->
+    <script src="../js/consent.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A free software architecture diagram template for a typical web app, from CDN to database and job queue. Edit it in your browser with no sign-up.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.whiteboarddojo.com/templates/architecture-diagram">
+    <meta property="og:title" content="Free Software Architecture Diagram Template | Whiteboard Dojo">
+    <meta property="og:description" content="A free software architecture diagram template for a typical web app, from CDN to database and job queue. Edit it in your browser with no sign-up.">
+    <meta property="og:image" content="https://www.whiteboarddojo.com/images/templates/architecture.webp">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.whiteboarddojo.com/templates/architecture-diagram">
+    <meta property="twitter:title" content="Free Software Architecture Diagram Template | Whiteboard Dojo">
+    <meta property="twitter:description" content="A free software architecture diagram template for a typical web app, from CDN to database and job queue. Edit it in your browser with no sign-up.">
+    <meta property="twitter:image" content="https://www.whiteboarddojo.com/images/templates/architecture.webp">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.whiteboarddojo.com/templates/architecture-diagram">
+
+    <title>Free Software Architecture Diagram Template | Whiteboard Dojo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Free Software Architecture Diagram Template",
+      "description": "A free software architecture diagram template for a typical web app, from CDN to database and job queue. Edit it in your browser with no sign-up.",
+      "image": "https://www.whiteboarddojo.com/images/templates/architecture.webp",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://www.whiteboarddojo.com/templates/architecture-diagram",
+      "author": {
+        "@type": "Organization",
+        "name": "Whiteboard Dojo",
+        "url": "https://www.whiteboarddojo.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Whiteboard Dojo",
+        "url": "https://www.whiteboarddojo.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.whiteboarddojo.com/images/logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Whiteboard Dojo",
+          "item": "https://www.whiteboarddojo.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Templates",
+          "item": "https://www.whiteboarddojo.com/templates/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Software Architecture Diagram Template",
+          "item": "https://www.whiteboarddojo.com/templates/architecture-diagram"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this template free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. There's no paid plan and no account. The template opens as a new board in your browser and saves there as you work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there AWS or Google Cloud icons?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They aren't built in. You can drop any icon onto the canvas as an image, or keep plain boxes with clear names, which most people read faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my coding assistant draw it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Claude Code and other tools can use the free Whiteboard Dojo MCP server to turn Mermaid into an editable board."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="../" class="logo">
+                <img src="../images/logo.svg" alt="Whiteboard Dojo Logo" class="logo-image">
+                <span class="logo-text">Whiteboard Dojo</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../whiteboard/" class="nav-link nav-cta" data-track="nav_whiteboard">Open whiteboard</a></li>
+                <li><a href="../dojo/" class="nav-link" data-track="nav_dojo">Dojo</a></li>
+                <li><a href="../docs/" class="nav-link" data-track="nav_docs">Docs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="doc-container">
+        <div class="doc-header">
+            <h1 class="doc-title">Free Software Architecture Diagram Template</h1>
+            <p class="doc-meta">A typical web app, from the CDN to the database and job queue</p>
+        </div>
+
+        <div class="doc-content">
+            <p>An architecture diagram shows the parts of a system and how they connect. You need one when someone joins the team, when you plan a change, or in a system design interview. This template has the parts most web apps share, so you can delete what you don't have and add what's missing.</p>
+
+            <figure class="doc-figure">
+                <a href="../whiteboard/#template=architecture" data-track="tpl_architecture_diagram_image" target="_blank" rel="noopener"><img src="../images/templates/architecture.webp" width="1200" height="750" alt="Software architecture diagram template with users, a CDN, a web app, an API, services, a database and a job queue"></a>
+                <figcaption>Requests come in at the top, storage and background work sit at the bottom.</figcaption>
+            </figure>
+
+            <h2>What's in the template</h2>
+            <ul>
+                <li><strong>Users and CDN</strong>: where requests come in and where static files are served from.</li>
+                <li><strong>Web app and API</strong>: what people see, and what answers it.</li>
+                <li><strong>Services</strong>: the parts of the backend that do one job each, here logins and orders.</li>
+                <li><strong>Database, queue and worker</strong>: where data lives, and the work that happens later, such as sending an email.</li>
+            </ul>
+
+            <h2>How to use it</h2>
+            <ol>
+                <li>Rename the boxes with your real service names.</li>
+                <li>Delete what you don't have. A small app may only need the web app, API and database.</li>
+                <li>Add a box by selecting one and pressing <kbd>Cmd</kbd> + an arrow key (<kbd>Ctrl</kbd> on Windows). It comes connected.</li>
+                <li>Double-click an arrow to write what goes through it, such as "HTTPS" or "order events".</li>
+                <li>Put a frame around parts that run in the same place, such as one cloud account.</li>
+            </ol>
+
+            <h2>Tips for clear architecture diagrams</h2>
+            <ul>
+                <li><strong>Pick one level.</strong> Either whole systems or the inside of one service. Mixing both confuses people.</li>
+                <li><strong>Say what arrows mean.</strong> Request, data or event. Use dashed lines for anything that happens in the background.</li>
+                <li><strong>Mark what you don't control.</strong> Draw outside services in gray.</li>
+                <li><strong>Date it.</strong> Systems change faster than diagrams.</li>
+            </ul>
+
+            <h2>For system design interviews</h2>
+            <p>Start from this template to practice, then try from an empty board. Say your assumptions out loud, draw the path of one request first, and only then talk about scale. If you're the one interviewing, here's <a href="../docs/remote-whiteboard-interview">how to run a remote whiteboard interview</a>.</p>
+
+            <h2>Common questions</h2>
+            <h3>Is this template free?</h3>
+            <p>Yes. There's no paid plan and no account. The template opens as a new board in your browser and saves there as you work.</p>
+            <h3>Are there AWS or Google Cloud icons?</h3>
+            <p>They aren't built in. You can drop any icon onto the canvas as an image, or keep plain boxes with clear names, which most people read faster.</p>
+            <h3>Can my coding assistant draw it?</h3>
+            <p>Yes. Claude Code and other tools can use the free Whiteboard Dojo MCP server to turn Mermaid into an editable board.</p>
+
+            <h2>Related templates</h2>
+            <div class="tpl-grid">
+                <a class="tpl-card tpl-open" href="sequence-diagram" data-track="tpl_architecture_diagram_related_login_sequence">
+                    <img src="../images/templates/login-sequence.webp" width="1200" height="750" loading="lazy" alt="Login with a one-time code template">
+                    <span class="tpl-name">Login with a one-time code</span>
+                    <span class="tpl-desc">A one-time code login between user, app, server and email.</span>
+                    <span class="tpl-cta">See the template →</span>
+                </a>
+                <a class="tpl-card tpl-open" href="customer-support-flowchart" data-track="tpl_architecture_diagram_related_support_flow">
+                    <img src="../images/templates/support-flow.webp" width="1200" height="750" loading="lazy" alt="Support ticket flow template">
+                    <span class="tpl-name">Support ticket flow</span>
+                    <span class="tpl-desc">Route a ticket from help docs to escalation to closed.</span>
+                    <span class="tpl-cta">See the template →</span>
+                </a>
+                <a class="tpl-card tpl-open" href="user-flow" data-track="tpl_architecture_diagram_related_signup_flow">
+                    <img src="../images/templates/signup-flow.webp" width="1200" height="750" loading="lazy" alt="Signup and onboarding template">
+                    <span class="tpl-name">Signup and onboarding</span>
+                    <span class="tpl-desc">Sign up or log in, verify the email, reach the first win.</span>
+                    <span class="tpl-cta">See the template →</span>
+                </a>
+            </div>
+
+            <div class="doc-cta">
+                <p>Open the template and make it yours. No sign-up, nothing to install.</p>
+                <a href="../whiteboard/#template=architecture" class="doc-link-btn" data-track="tpl_architecture_diagram_cta_template" target="_blank" rel="noopener">Open the template</a>
+                <a href="../whiteboard/" class="doc-link-btn secondary" data-track="tpl_architecture_diagram_cta_board" target="_blank" rel="noopener">Open a blank board</a>
+            </div>
+        </div>
+
+        <div class="doc-links">
+            <a href="./" class="doc-link-btn secondary">← All templates</a>
+            <a href="product-launch-plan" class="doc-link-btn">Next template →</a>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+    <script src="../js/footer.js"></script>
+</body>
+</html>

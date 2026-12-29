@@ -1,19 +1,15 @@
-import { useEffect } from "react";
 import { t, templateGroup, templateText } from "./i18n.js";
 import TEMPLATE_GROUPS from "./templates.json";
+import { useDialog } from "./useDialog.js";
 
 // Ready-made diagrams. Picking one opens it as a new board of editable shapes, the same
 // way a diagram link does. The previews are shared with the /ai page.
 export default function TemplatesDialog({ onPick, onClose }) {
-  useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  const dialog = useDialog(onClose);
 
   return (
     <div className="wd-dialog-backdrop" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="wd-dialog wd-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="wd-templates-title">
+      <div className="wd-dialog wd-dialog-wide" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="wd-templates-title">
         <button className="wd-dialog-close" onClick={onClose} aria-label={t("close")}>×</button>
         <h2 id="wd-templates-title">{t("startFromTemplate")}</h2>
         <p>{t("templatesIntro")}</p>

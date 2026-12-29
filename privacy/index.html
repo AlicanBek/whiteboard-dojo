@@ -67,7 +67,7 @@
             <p>Whiteboard Dojo is a small independent project. For anything about your data, including the requests described below, contact <a href="mailto:hello@whiteboarddojo.com">hello@whiteboarddojo.com</a>. A person reads and answers every email.</p>
 
             <h2>Your boards</h2>
-            <p>Everything you draw, including shapes, text, images and your shape library, is saved in your browser's own storage (IndexedDB) on your device. It is never uploaded to us and there is no database of boards on our side. If you clear your browser data, your boards are deleted with it. You can keep a copy at any time with <strong>Save board to file</strong> in the menu.</p>
+            <p>Everything you draw or add, including shapes, text, images, PDF pages and your shape library, is saved in your browser's own storage (IndexedDB) on your device. It is never uploaded to us and there is no database of boards on our side. If you clear your browser data, your boards are deleted with it. You can keep a copy at any time with <strong>Save board to file</strong> in the menu.</p>
 
             <h2>Live sessions</h2>
             <p>When you start a live session, your browser creates a random room and a random encryption key and puts both in the link. The key is in the part of the link after the <code>#</code>, which browsers never send to a server. Every change, cursor position and the name you type is encrypted in your browser before it is sent.</p>
@@ -100,6 +100,7 @@
                     </thead>
                     <tbody>
                         <tr><td>whiteboard-dojo (IndexedDB)</td><td>Browser storage</td><td>Your boards and shape library</td></tr>
+                        <tr><td>wd-board (Cache Storage)</td><td>Browser storage</td><td>A copy of the whiteboard app itself, so it opens faster and works without internet</td></tr>
                         <tr><td>wd-last-board, wd-theme</td><td>Local storage</td><td>Reopen your last board in the theme you chose</td></tr>
                         <tr><td>wd-name, wd-live-boards</td><td>Local storage</td><td>Your name in live sessions, and which board belongs to which session</td></tr>
                         <tr><td>wd-lang</td><td>Local storage</td><td>The language you use the whiteboard in</td></tr>

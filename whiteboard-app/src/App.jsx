@@ -54,7 +54,10 @@ import {
   templateText,
   translateSkeleton,
 } from "./i18n.js";
-import { DiceIcon, PencilIcon, PeopleIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
+import { installStrokeEraser } from "./eraser.js";
+import { DiceIcon, PdfIcon, PencilIcon, PeopleIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
+import { isPdf, pageElements } from "./pdf.js";
+import PdfDialog from "./PdfDialog.jsx";
 import TemplatesDialog from "./TemplatesDialog.jsx";
 import { track } from "./track.js";
 
@@ -76,6 +79,12 @@ const FULL_SYNC_PER_PERSON_MS = 4000;
 const NEWCOMER_REPLY_MS = 200;
 const NEWCOMER_BACKUP_MS = 1500; // how long the next person in line waits before stepping in
 const MAX_LIVE_MESSAGE_CHARS = 1_500_000; // the relay drops anything over 2 MB
+// Pictures travel one per message and paced, so a long PDF stays under the relay's 8 MB in
+// 10 seconds and drawing keeps getting through in between.
+const FILE_CHARS_PER_MS = 500;
+const FILE_GAP_MS = 150;
+const MAX_UNSENT_BYTES = 400_000;
+const FILE_QUIET_MS = 6000; // no picture for this long means the missing ones aren't on their way
 // New boards start clean: the "Normal" font and straight "Architect" lines
 // instead of Excalidraw's handwritten, sketchy defaults.
 const EMPTY_VIEW = {
@@ -165,6 +174,7 @@ export default function App() {
   const [liveDialog, setLiveDialog] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [boardsOpen, setBoardsOpen] = useState(false);
+  const [pdfFile, setPdfFile] = useState(null); // the PDF being added
   const [notice, setNotice] = useState(null); // shown in the boards browser: { text, onUndo }
   const [name, setName] = useState(readName);
   const [language, setLanguage] = useState(currentLanguage);
@@ -175,6 +185,7 @@ export default function App() {
   const shownBoardId = useRef(null); // the board the canvas is showing right now
   const initialData = useRef(null);
   const fileInput = useRef(null);
+  const pdfInput = useRef(null);
   const editedThisSession = useRef(new Set());
   // Programmatic changes (loading a board, placing a challenge card, font refreshes) also
   // change the scene, so an edit only counts once the person has touched the page.
@@ -322,6 +333,10 @@ export default function App() {
   const pointerTimer = useRef(null);
   const newcomerTimer = useRef(null);
   const collaboratorFrame = useRef(null);
+  const fileQueue = useRef(new Set()); // picture ids waiting to be sent
+  const fileTimer = useRef(null);
+  const lastFileAt = useRef(0); // when a picture last arrived, or was last asked for
+  const askRound = useRef(0);
   const activeAt = useRef(new Map()); // peer id -> when they last drew or moved
   const lastPointer = useRef(null);
   const warnedLarge = useRef(false);
@@ -336,32 +351,72 @@ export default function App() {
     return count;
   }, []);
 
-  // A full send carries the whole board. Images the room already has are only repeated
-  // when withFiles is set, because they're the heavy part.
-  const sendScene = useCallback((full = false, withFiles = full) => {
+  // Sends the waiting pictures one at a time. They go out as scene messages without
+  // elements, which every version of the board understands.
+  const pumpFiles = useCallback(() => {
+    if (fileTimer.current) return;
+    const s = session.current;
+    if (!api || !s?.isOpen || !s.peers.size) return fileQueue.current.clear();
+    const files = api.getFiles();
+    let wait = FILE_GAP_MS;
+    if (s.ws.bufferedAmount < MAX_UNSENT_BYTES) {
+      const [id] = fileQueue.current;
+      if (!id) return;
+      fileQueue.current.delete(id);
+      const size = files[id]?.dataURL.length ?? 0;
+      if (size > MAX_LIVE_MESSAGE_CHARS) {
+        if (!warnedLarge.current) {
+          warnedLarge.current = true;
+          window.alert(t("alertImages"));
+        }
+      } else if (size) {
+        s.send({ type: "scene", full: false, elements: [], files: { [id]: files[id] } });
+        wait += size / FILE_CHARS_PER_MS;
+      }
+    }
+    fileTimer.current = setTimeout(() => {
+      fileTimer.current = null;
+      pumpFiles();
+    }, wait);
+  }, [api]);
+
+  const queueFiles = useCallback((ids) => {
+    for (const id of ids) fileQueue.current.add(id);
+    if (fileQueue.current.size) pumpFiles();
+  }, [pumpFiles]);
+
+  // A full send carries every element. Pictures are the heavy part: each goes out once when
+  // it's added, and again only when someone who doesn't have it asks.
+  const sendScene = useCallback((full = false) => {
     const s = session.current;
     if (!api || !s?.isOpen) return;
-    const files = api.getFiles();
     const elements = api.getSceneElementsIncludingDeleted().filter(
       (el) => full || el.version > (roomVersions.current.get(el.id) ?? -1),
     );
     if (!elements.length) return;
-    const newFiles = {};
-    for (const el of elements) {
-      if (el.isDeleted || !el.fileId || !files[el.fileId]) continue;
-      if (withFiles || !roomFiles.current.has(el.fileId)) newFiles[el.fileId] = files[el.fileId];
-    }
-    let payload = { type: "scene", full, elements, files: newFiles };
-    if (JSON.stringify(payload).length > MAX_LIVE_MESSAGE_CHARS) {
-      payload = { type: "scene", full, elements, files: {} };
-      if (!warnedLarge.current) {
-        warnedLarge.current = true;
-        window.alert(t("alertImages"));
-      }
-    }
+    s.send({ type: "scene", full, elements, files: {} });
     for (const el of elements) roomVersions.current.set(el.id, Math.max(el.version, roomVersions.current.get(el.id) ?? -1));
-    for (const id of Object.keys(payload.files)) roomFiles.current.add(id);
-    s.send(payload);
+    if (!s.peers.size) return;
+    const files = api.getFiles();
+    const fresh = elements.filter((el) => !el.isDeleted && el.fileId && files[el.fileId] && !roomFiles.current.has(el.fileId)).map((el) => el.fileId);
+    for (const id of fresh) roomFiles.current.add(id);
+    queueFiles(fresh);
+  }, [api, queueFiles]);
+
+  // After a full copy of the board arrives: ask for the pictures this browser doesn't have.
+  // The person who has been here the longest answers. Each round without luck, the next in
+  // line answers too.
+  const askForFiles = useCallback(() => {
+    const files = api.getFiles();
+    const missing = [...new Set(api.getSceneElements().filter((el) => el.fileId && !files[el.fileId]).map((el) => el.fileId))];
+    if (!missing.length) {
+      askRound.current = 0;
+      return;
+    }
+    if (Date.now() - lastFileAt.current < FILE_QUIET_MS) return;
+    lastFileAt.current = Date.now();
+    session.current?.send({ type: "need", ids: missing, round: askRound.current });
+    askRound.current += 1;
   }, [api]);
 
   const scheduleSend = useCallback(() => {
@@ -401,6 +456,11 @@ export default function App() {
 
   const applyRemote = useCallback((payload, from) => {
     if (!api) return;
+    if (payload.type === "need") {
+      if ((session.current?.seniors.size ?? 0) > payload.round) return;
+      const files = api.getFiles();
+      return queueFiles(payload.ids.filter((id) => files[id]));
+    }
     if (!payload.full) activeAt.current.set(from, Date.now());
     if (payload.type === "scene") {
       if (payload.full) cancelAnswer();
@@ -408,9 +468,13 @@ export default function App() {
       for (const el of remote) roomVersions.current.set(el.id, Math.max(el.version, roomVersions.current.get(el.id) ?? -1));
       const fileList = Object.values(payload.files || {});
       for (const f of fileList) roomFiles.current.add(f.id);
-      if (fileList.length) api.addFiles(fileList);
+      if (fileList.length) {
+        lastFileAt.current = Date.now();
+        api.addFiles(fileList);
+      }
       const merged = reconcileElements(api.getSceneElementsIncludingDeleted(), remote, api.getAppState());
       api.updateScene({ elements: merged, captureUpdate: CaptureUpdateAction.NEVER });
+      if (payload.full) askForFiles();
     } else if (payload.type === "pointer") {
       collaborators.current.set(from, {
         id: from,
@@ -422,7 +486,7 @@ export default function App() {
       });
       showCollaborators();
     }
-  }, [api, cancelAnswer, showCollaborators]);
+  }, [api, cancelAnswer, showCollaborators, queueFiles, askForFiles]);
 
   const removeCollaborator = useCallback((id) => {
     activeAt.current.delete(id);
@@ -435,6 +499,9 @@ export default function App() {
     activeAt.current = new Map();
     roomVersions.current = new Map();
     roomFiles.current = new Set();
+    fileQueue.current.clear();
+    lastFileAt.current = 0;
+    askRound.current = 0;
     collaborators.current = new Map();
     setRoomInUrl(room);
     rememberLiveBoard(room.roomId, boardId);
@@ -485,7 +552,7 @@ export default function App() {
   }, [live, current, stopSession]);
 
   // A periodic full sync repairs anything a dropped message missed. The more people, the
-  // longer each waits. Only the person who has been here the longest repeats the images.
+  // longer each waits.
   useEffect(() => {
     if (live?.status !== "connected") return;
     let timer;
@@ -493,7 +560,7 @@ export default function App() {
       const people = (session.current?.peers.size ?? 0) + 1;
       const wait = Math.max(FULL_SYNC_MS, people * FULL_SYNC_PER_PERSON_MS) * (0.8 + Math.random() * 0.4);
       timer = setTimeout(() => {
-        sendScene(true, session.current?.seniors.size === 0);
+        sendScene(true);
         next();
       }, wait);
     };
@@ -572,6 +639,39 @@ export default function App() {
     }, 0);
   }, [api]);
 
+  useEffect(() => (api ? installStrokeEraser(api) : undefined), [api]);
+
+  // A PDF dropped or pasted anywhere on the board. Excalidraw would only say it can't open it.
+  useEffect(() => {
+    const take = (event) => {
+      const files = (event.dataTransfer || event.clipboardData)?.files;
+      const pdf = files && [...files].find(isPdf);
+      if (!pdf) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setBoardsOpen(false);
+      setPdfFile(pdf);
+    };
+    window.addEventListener("drop", take, true);
+    window.addEventListener("paste", take, true);
+    return () => {
+      window.removeEventListener("drop", take, true);
+      window.removeEventListener("paste", take, true);
+    };
+  }, []);
+
+  const closePdf = useCallback(() => setPdfFile(null), []);
+
+  const addPdfPages = useCallback((pages) => {
+    closePdf();
+    const { elements, files } = pageElements(pages, api.getSceneElements());
+    api.addFiles(files);
+    api.updateScene({ elements: [...api.getSceneElementsIncludingDeleted(), ...elements], captureUpdate: CaptureUpdateAction.IMMEDIATELY });
+    api.scrollToContent(elements[0], { fitToViewport: true, viewportZoomFactor: 0.85 });
+    api.setToast({ message: t("pdfAdded"), closable: true, duration: 8000 });
+    track("pdf_added", { pdf_pages: pages.length });
+  }, [api, closePdf]);
+
   const onChange = useCallback((elements, appState, files) => {
     const boardId = shownBoardId.current;
     if (!boardId) return;
@@ -604,6 +704,7 @@ export default function App() {
     event.target.value = "";
     if (!file) return;
     setBoardsOpen(false);
+    if (isPdf(file)) return setPdfFile(file);
     try {
       const backup = await readBackup(file);
       if (backup) {
@@ -773,6 +874,7 @@ export default function App() {
     <div className="wd-app" data-theme={theme} data-lang={language.code}>
       <Excalidraw
         excalidrawAPI={setApi}
+        autoFocus // so "press 1 to 9" and the other shortcuts work before the first click
         langCode={language.excalidraw}
         initialData={initialData.current}
         onChange={onChange}
@@ -807,6 +909,7 @@ export default function App() {
           <MainMenu.Separator />
           <MainMenu.Item onSelect={() => saveBoardToFile(current.id)}>{t("saveToFile")}</MainMenu.Item>
           <MainMenu.Item onSelect={importBoard}>{t("openFromFile")}</MainMenu.Item>
+          <MainMenu.Item onSelect={() => pdfInput.current?.click()}>{t("addPdf")}</MainMenu.Item>
           <MainMenu.DefaultItems.SaveAsImage />
           <MainMenu.Separator />
           {challenge?.hidden && (
@@ -854,6 +957,9 @@ export default function App() {
               </WelcomeScreen.Center.MenuItem>
               <WelcomeScreen.Center.MenuItem onSelect={() => setTemplatesOpen(true)} icon={<TemplateIcon />}>
                 {t("startFromTemplate")}
+              </WelcomeScreen.Center.MenuItem>
+              <WelcomeScreen.Center.MenuItem onSelect={() => pdfInput.current?.click()} icon={<PdfIcon />}>
+                {t("writeOnPdf")}
               </WelcomeScreen.Center.MenuItem>
               <WelcomeScreen.Center.MenuItemLink href="../dojo/" icon={<DiceIcon />}>
                 {t("getChallenge")}
@@ -923,14 +1029,27 @@ export default function App() {
       <Survey
         api={api}
         hasEdited={() => editedThisSession.current.size > 0}
-        busy={liveDialog || templatesOpen || boardsOpen}
+        busy={liveDialog || templatesOpen || boardsOpen || Boolean(pdfFile)}
         live={live?.peerCount > 0}
       />
 
+      {pdfFile && api && <PdfDialog key={`${pdfFile.name}:${pdfFile.lastModified}`} file={pdfFile} onAdd={addPdfPages} onClose={closePdf} />}
+
+      <input
+        ref={pdfInput}
+        type="file"
+        accept=".pdf,application/pdf"
+        hidden
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = "";
+          if (file) setPdfFile(file);
+        }}
+      />
       <input
         ref={fileInput}
         type="file"
-        accept=".excalidraw,.json,application/json"
+        accept=".excalidraw,.json,application/json,.pdf,application/pdf"
         hidden
         onChange={onImportFile}
       />

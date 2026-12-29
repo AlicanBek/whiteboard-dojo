@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { t } from "./i18n.js";
+import { useDialog } from "./useDialog.js";
 
 const STATUS_KEYS = {
   connecting: "statusConnecting",
@@ -17,11 +18,7 @@ export default function LiveDialog({ live, name, onNameChange, onStart, onStop, 
   const [copied, setCopied] = useState(false);
   const linkInput = useRef(null);
 
-  useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  const dialog = useDialog(onClose);
 
   const copy = async () => {
     try {
@@ -36,7 +33,7 @@ export default function LiveDialog({ live, name, onNameChange, onStart, onStop, 
 
   return (
     <div className="wd-dialog-backdrop" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="wd-dialog" role="dialog" aria-modal="true" aria-labelledby="wd-live-title">
+      <div className="wd-dialog" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="wd-live-title">
         <button className="wd-dialog-close" onClick={onClose} aria-label={t("close")}>×</button>
         <h2 id="wd-live-title">{t(live ? "youAreLive" : "liveTitle")}</h2>
 

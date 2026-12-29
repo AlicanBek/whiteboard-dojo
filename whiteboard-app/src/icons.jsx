@@ -40,6 +40,16 @@ export function UploadIcon() {
   );
 }
 
+export function PdfIcon() {
+  return (
+    <Icon>
+      <path d="M13 4H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9z" />
+      <path d="M13 4v5h5" />
+      <path d="M9 16.5c1.2-2.2 2-2.2 2.6-.8s1.3 1.3 2.9-.7" />
+    </Icon>
+  );
+}
+
 export function PeopleIcon() {
   return (
     <Icon>

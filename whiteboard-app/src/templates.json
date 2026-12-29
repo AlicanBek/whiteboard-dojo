@@ -17,8 +17,720 @@
       {
         "slug": "customer-journey",
         "title": "Customer journey map",
-        "description": "From hearing about you to inviting a friend.",
-        "source": "flowchart LR\n  A[Sees a friend's post] --> B[Visits the website]\n  B --> C[Starts a free trial]\n  C --> D{Finds it useful in week one?}\n  D -- Yes --> E[Pays for a plan]\n  D -- No --> F[Gets a reminder email]\n  F --> C\n  E --> G([Invites a friend])\n  class A,B idea\n  class C,F step\n  class D ask\n  class E brand\n  class G done\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+        "description": "Five stages with actions, feelings, problems and ideas.",
+        "skeleton": [
+          {
+            "type": "text",
+            "id": "t1",
+            "x": 0,
+            "y": -150,
+            "text": "Customer journey map",
+            "fontSize": 36,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t2",
+            "x": 0,
+            "y": -96,
+            "text": "Who: Ana, runs a small bakery, wants to take orders online",
+            "fontSize": 20,
+            "strokeColor": "#5f6670",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r3",
+            "x": 188,
+            "y": -40,
+            "width": 264,
+            "height": 54,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Discover",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r4",
+            "x": 468,
+            "y": -40,
+            "width": 264,
+            "height": 54,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Compare",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r5",
+            "x": 748,
+            "y": -40,
+            "width": 264,
+            "height": 54,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Sign up",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r6",
+            "x": 1028,
+            "y": -40,
+            "width": 264,
+            "height": 54,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "First order",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r7",
+            "x": 1308,
+            "y": -40,
+            "width": 264,
+            "height": 54,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#fde8e8",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Recommend",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "text",
+            "id": "t8",
+            "x": 0,
+            "y": 67.0,
+            "text": "What she\ndoes",
+            "fontSize": 20,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r9",
+            "x": 188,
+            "y": 40,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Asks another baker what they use",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r10",
+            "x": 468,
+            "y": 40,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Reads two pricing pages",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r11",
+            "x": 748,
+            "y": 40,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Creates an account on her phone",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r12",
+            "x": 1028,
+            "y": 40,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Gets an order on a Saturday",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r13",
+            "x": 1308,
+            "y": 40,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Shows it to a friend",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "text",
+            "id": "t14",
+            "x": 0,
+            "y": 198.0,
+            "text": "Where",
+            "fontSize": 20,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r15",
+            "x": 188,
+            "y": 170,
+            "width": 264,
+            "height": 84,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Instagram, word of mouth",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r16",
+            "x": 468,
+            "y": 170,
+            "width": 264,
+            "height": 84,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Website",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r17",
+            "x": 748,
+            "y": 170,
+            "width": 264,
+            "height": 84,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "App",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r18",
+            "x": 1028,
+            "y": 170,
+            "width": 264,
+            "height": 84,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "App, email",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r19",
+            "x": 1308,
+            "y": 170,
+            "width": 264,
+            "height": 84,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "In person",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "text",
+            "id": "t20",
+            "x": 0,
+            "y": 336.0,
+            "text": "How she\nfeels",
+            "fontSize": 20,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "line",
+            "id": "l21",
+            "x": 188,
+            "y": 364.0,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1384,
+                0
+              ]
+            ],
+            "strokeColor": "#d0d5dd",
+            "strokeWidth": 1
+          },
+          {
+            "type": "line",
+            "id": "l22",
+            "x": 320.0,
+            "y": 374,
+            "points": [
+              [
+                0.0,
+                0
+              ],
+              [
+                280.0,
+                22
+              ],
+              [
+                560.0,
+                40
+              ],
+              [
+                840.0,
+                -60
+              ],
+              [
+                1120.0,
+                -78
+              ]
+            ],
+            "strokeColor": "#e32727",
+            "strokeWidth": 4,
+            "roundness": {
+              "type": 2
+            }
+          },
+          {
+            "type": "ellipse",
+            "id": "e23",
+            "x": 309.0,
+            "y": 363,
+            "width": 22,
+            "height": 22,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 3,
+            "opacity": 100
+          },
+          {
+            "type": "ellipse",
+            "id": "e24",
+            "x": 589.0,
+            "y": 385,
+            "width": 22,
+            "height": 22,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 3,
+            "opacity": 100
+          },
+          {
+            "type": "ellipse",
+            "id": "e25",
+            "x": 869.0,
+            "y": 403,
+            "width": 22,
+            "height": 22,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 3,
+            "opacity": 100
+          },
+          {
+            "type": "ellipse",
+            "id": "e26",
+            "x": 1149.0,
+            "y": 303,
+            "width": 22,
+            "height": 22,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 3,
+            "opacity": 100
+          },
+          {
+            "type": "ellipse",
+            "id": "e27",
+            "x": 1429.0,
+            "y": 285,
+            "width": 22,
+            "height": 22,
+            "strokeColor": "#e32727",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 3,
+            "opacity": 100
+          },
+          {
+            "type": "text",
+            "id": "t28",
+            "x": 0,
+            "y": 501.0,
+            "text": "What gets\nin the way",
+            "fontSize": 20,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r29",
+            "x": 188,
+            "y": 474,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Too many options",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r30",
+            "x": 468,
+            "y": 474,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Fees are hard to compare",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r31",
+            "x": 748,
+            "y": 474,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Photo upload is slow",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r32",
+            "x": 1028,
+            "y": 474,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "No sound when an order arrives",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r33",
+            "x": 1308,
+            "y": 474,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "No easy way to share it",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "text",
+            "id": "t34",
+            "x": 0,
+            "y": 631.0,
+            "text": "What we\ncan do",
+            "fontSize": 20,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r35",
+            "x": 188,
+            "y": 604,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Show a bakery as an example",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r36",
+            "x": 468,
+            "y": 604,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "One price, one page",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r37",
+            "x": 748,
+            "y": 604,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Let her add photos later",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r38",
+            "x": 1028,
+            "y": 604,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Turn on alerts at setup",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r39",
+            "x": 1308,
+            "y": 604,
+            "width": 264,
+            "height": 110,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "A referral link",
+              "fontSize": 17,
+              "strokeColor": "#1e1e1e"
+            }
+          }
+        ]
       }
     ]
   },
@@ -3929,14 +4641,744 @@
       {
         "slug": "kanban",
         "title": "Kanban board",
-        "description": "To do, in progress and done.",
-        "source": "flowchart TD\n  T([To do]) ~~~ t1[Write release notes] ~~~ t2[Design pricing page] ~~~ t3[Plan team offsite]\n  D([In progress]) ~~~ d1[Fix login bug] ~~~ d2[Interview candidates]\n  X([Done]) ~~~ x1[Ship dark mode] ~~~ x2[Update the roadmap]\n  class T,t1,t2,t3 ask\n  class D,d1,d2 step\n  class X,x1,x2 done\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+        "description": "To do, in progress, review and done, with cards to drag.",
+        "skeleton": [
+          {
+            "type": "text",
+            "id": "t1",
+            "x": 0,
+            "y": -90,
+            "text": "Kanban board",
+            "fontSize": 36,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r2",
+            "x": 0,
+            "y": 0,
+            "width": 296,
+            "height": 620,
+            "strokeColor": "#d0d5dd",
+            "backgroundColor": "#f7f7f8",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "locked": true
+          },
+          {
+            "type": "rectangle",
+            "id": "r3",
+            "x": 16,
+            "y": 16,
+            "width": 264,
+            "height": 52,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "To do",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r4",
+            "x": 16,
+            "y": 88,
+            "width": 264,
+            "height": 90,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Write release notes",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r5",
+            "x": 16,
+            "y": 194,
+            "width": 264,
+            "height": 90,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Design the pricing page",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r6",
+            "x": 16,
+            "y": 300,
+            "width": 264,
+            "height": 90,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Plan the team offsite",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r7",
+            "x": 320,
+            "y": 0,
+            "width": 296,
+            "height": 620,
+            "strokeColor": "#d0d5dd",
+            "backgroundColor": "#f7f7f8",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "locked": true
+          },
+          {
+            "type": "rectangle",
+            "id": "r8",
+            "x": 336,
+            "y": 16,
+            "width": 264,
+            "height": 52,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#e8efff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "In progress",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r9",
+            "x": 336,
+            "y": 88,
+            "width": 264,
+            "height": 90,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Fix the login bug",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r10",
+            "x": 336,
+            "y": 194,
+            "width": 264,
+            "height": 90,
+            "strokeColor": "#3b6ee0",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Interview candidates",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r11",
+            "x": 640,
+            "y": 0,
+            "width": 296,
+            "height": 620,
+            "strokeColor": "#d0d5dd",
+            "backgroundColor": "#f7f7f8",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "locked": true
+          },
+          {
+            "type": "rectangle",
+            "id": "r12",
+            "x": 656,
+            "y": 16,
+            "width": 264,
+            "height": 52,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Review",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r13",
+            "x": 656,
+            "y": 88,
+            "width": 264,
+            "height": 90,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Homepage copy",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r14",
+            "x": 960,
+            "y": 0,
+            "width": 296,
+            "height": 620,
+            "strokeColor": "#d0d5dd",
+            "backgroundColor": "#f7f7f8",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "locked": true
+          },
+          {
+            "type": "rectangle",
+            "id": "r15",
+            "x": 976,
+            "y": 16,
+            "width": 264,
+            "height": 52,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Done",
+              "fontSize": 22,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r16",
+            "x": 976,
+            "y": 88,
+            "width": 264,
+            "height": 90,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Ship dark mode",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r17",
+            "x": 976,
+            "y": 194,
+            "width": 264,
+            "height": 90,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#ffffff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Update the roadmap",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          }
+        ]
       },
       {
         "slug": "retro",
         "title": "Sprint retro",
-        "description": "Went well, to improve and action items.",
-        "source": "flowchart TD\n  R((Sprint retro)) --> G[Went well]\n  R --> B[To improve]\n  R --> A[Action items]\n  G --> G1[Shipped on time]\n  G --> G2[Good teamwork]\n  B --> B1[Too many meetings]\n  B --> B2[Unclear specs]\n  A --> A1[No-meeting Wednesdays]\n  A --> A2[Spec review before kickoff]\n  class R brand\n  class G,G1,G2 done\n  class B,B1,B2 ask\n  class A,A1,A2 idea\n  classDef brand fill:#fde8e8,stroke:#e32727\n  classDef step fill:#e8efff,stroke:#3b6ee0\n  classDef ask fill:#fff4d6,stroke:#c98a00\n  classDef done fill:#e3f5ea,stroke:#2f9e5a\n  classDef idea fill:#f1e9ff,stroke:#7c4dff\n  classDef muted fill:#f4f4f5,stroke:#71717a"
+        "description": "Went well, to improve and action items, with notes to fill in.",
+        "skeleton": [
+          {
+            "type": "text",
+            "id": "t1",
+            "x": 0,
+            "y": -120,
+            "text": "Sprint retro",
+            "fontSize": 36,
+            "strokeColor": "#1e1e1e",
+            "textAlign": "left"
+          },
+          {
+            "type": "text",
+            "id": "t2",
+            "x": 0,
+            "y": -66,
+            "text": "Add your own notes first, then talk them through together.",
+            "fontSize": 18,
+            "strokeColor": "#5f6670",
+            "textAlign": "left"
+          },
+          {
+            "type": "rectangle",
+            "id": "r3",
+            "x": 0,
+            "y": 0,
+            "width": 420,
+            "height": 640,
+            "strokeColor": "#d0d5dd",
+            "backgroundColor": "#f7f7f8",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "locked": true
+          },
+          {
+            "type": "rectangle",
+            "id": "r4",
+            "x": 16,
+            "y": 16,
+            "width": 388,
+            "height": 56,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Went well",
+              "fontSize": 24,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r5",
+            "x": 16,
+            "y": 92,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "label": {
+              "text": "We shipped on time",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r6",
+            "x": 216,
+            "y": 92,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "label": {
+              "text": "Pairing on the hard parts",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r7",
+            "x": 16,
+            "y": 270,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r8",
+            "x": 216,
+            "y": 270,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r9",
+            "x": 16,
+            "y": 448,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r10",
+            "x": 216,
+            "y": 448,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#2f9e5a",
+            "backgroundColor": "#e3f5ea",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r11",
+            "x": 444,
+            "y": 0,
+            "width": 420,
+            "height": 640,
+            "strokeColor": "#d0d5dd",
+            "backgroundColor": "#f7f7f8",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "locked": true
+          },
+          {
+            "type": "rectangle",
+            "id": "r12",
+            "x": 460,
+            "y": 16,
+            "width": 388,
+            "height": 56,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "To improve",
+              "fontSize": 24,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r13",
+            "x": 460,
+            "y": 92,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "label": {
+              "text": "Too many meetings",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r14",
+            "x": 660,
+            "y": 92,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "label": {
+              "text": "Specs were unclear",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r15",
+            "x": 460,
+            "y": 270,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r16",
+            "x": 660,
+            "y": 270,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r17",
+            "x": 460,
+            "y": 448,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r18",
+            "x": 660,
+            "y": 448,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#c98a00",
+            "backgroundColor": "#fff4d6",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r19",
+            "x": 888,
+            "y": 0,
+            "width": 420,
+            "height": 640,
+            "strokeColor": "#d0d5dd",
+            "backgroundColor": "#f7f7f8",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "locked": true
+          },
+          {
+            "type": "rectangle",
+            "id": "r20",
+            "x": 904,
+            "y": 16,
+            "width": 388,
+            "height": 56,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 2,
+            "opacity": 100,
+            "roundness": {
+              "type": 3
+            },
+            "label": {
+              "text": "Action items",
+              "fontSize": 24,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r21",
+            "x": 904,
+            "y": 92,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "label": {
+              "text": "No-meeting Wednesdays (Mia)",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r22",
+            "x": 1104,
+            "y": 92,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100,
+            "label": {
+              "text": "Review specs before kickoff (Leo)",
+              "fontSize": 18,
+              "strokeColor": "#1e1e1e"
+            }
+          },
+          {
+            "type": "rectangle",
+            "id": "r23",
+            "x": 904,
+            "y": 270,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r24",
+            "x": 1104,
+            "y": 270,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r25",
+            "x": 904,
+            "y": 448,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          },
+          {
+            "type": "rectangle",
+            "id": "r26",
+            "x": 1104,
+            "y": 448,
+            "width": 188,
+            "height": 162,
+            "strokeColor": "#7c4dff",
+            "backgroundColor": "#f1e9ff",
+            "fillStyle": "solid",
+            "strokeWidth": 1,
+            "opacity": 100
+          }
+        ]
       },
       {
         "slug": "org-chart",

@@ -61,6 +61,7 @@ function createFooter() {
             <div class="footer-section">
                 <h3 class="footer-section-title">Free Tools</h3>
                 <ul class="footer-links">
+                    <li><a href="${basePath}templates/" class="footer-link">All templates</a></li>
                     <li><a href="${basePath}docs/free-flowchart-maker" class="footer-link">Flowchart maker</a></li>
                     <li><a href="${basePath}docs/mind-map-maker" class="footer-link">Mind map maker</a></li>
                     <li><a href="${basePath}docs/org-chart-maker" class="footer-link">Org chart maker</a></li>
@@ -68,6 +69,7 @@ function createFooter() {
                     <li><a href="${basePath}docs/venn-diagram-maker" class="footer-link">Venn diagram maker</a></li>
                     <li><a href="${basePath}docs/free-wireframing-tool" class="footer-link">Wireframing tool</a></li>
                     <li><a href="${basePath}mermaid/" class="footer-link">Mermaid live editor</a></li>
+                    <li><a href="${basePath}docs/annotate-pdf-online" class="footer-link">Write on a PDF</a></li>
                     <li><a href="${basePath}docs/online-whiteboard-for-teachers" class="footer-link">Whiteboard for teachers</a></li>
                     <li><a href="${basePath}docs/online-whiteboard-for-tutoring" class="footer-link">Whiteboard for tutoring</a></li>
                 </ul>
@@ -108,6 +110,7 @@ if (document.readyState === 'loading') {
     const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '/index');
     const slug = path.split('/').pop();
     const inDocs = /\/docs\//.test(path);
+    const inTemplates = /\/templates\//.test(path);
     const isContent = !!document.querySelector('main.doc-container') || (inDocs && slug === 'index');
     if (!isContent || /\/(mermaid|privacy)\//.test(path)) return;
 
@@ -119,6 +122,16 @@ if (document.readyState === 'loading') {
     const openLabel = { pt: 'Abrir o quadro branco', es: 'Abrir la pizarra', de: 'Whiteboard öffnen', ja: 'ホワイトボードを開く', ru: 'Открыть доску' }[lang] || 'Open the whiteboard';
     const challenge = { href: base + 'dojo/', label: 'Get a practice challenge', track: 'challenge' };
     const extras = {
+        'kanban-board': { tpl: 'kanban', label: 'Open the template', first: true },
+        'customer-journey-map': { tpl: 'customer-journey', label: 'Open the template', first: true },
+        'sprint-retrospective': { tpl: 'retro', label: 'Open the template', first: true },
+        'product-roadmap': { tpl: 'roadmap', label: 'Open the template', first: true },
+        'decision-tree': { tpl: 'feature-decision', label: 'Open the template', first: true },
+        'user-flow': { tpl: 'signup-flow', label: 'Open the template', first: true },
+        'sequence-diagram': { tpl: 'login-sequence', label: 'Open the template', first: true },
+        'architecture-diagram': { tpl: 'architecture', label: 'Open the template', first: true },
+        'product-launch-plan': { tpl: 'launch-plan', label: 'Open the template', first: true },
+        'customer-support-flowchart': { tpl: 'support-flow', label: 'Open the template', first: true },
         'free-flowchart-maker': { tpl: 'signup-flow', label: 'Start from a flowchart' },
         'mind-map-maker': { tpl: 'mind-map', label: 'Start from a mind map' },
         'org-chart-maker': { tpl: 'org-chart', label: 'Start from an org chart' },
@@ -131,6 +144,7 @@ if (document.readyState === 'loading') {
         'is-miro-free': { tpl: 'kanban', label: 'Start from a kanban board' },
         'online-drawing-whiteboard': { tpl: 'brainstorm', label: 'Start from a brainstorm board' },
         'online-dry-erase-board': { tpl: 'brainstorm', label: 'Start from a brainstorm board' },
+        'annotate-pdf-online': { tpl: 'tutoring-lesson', label: 'Start from the tutoring board' },
         'online-whiteboard-for-tutoring': { tpl: 'tutoring-lesson', label: 'Start from the tutoring board' },
         'online-whiteboard-for-teachers': { tpl: 'class-answers', label: 'Start from the class board' },
         'running-team-practice-sessions': { tpl: 'retro', label: 'Start from a retro board' },
@@ -151,16 +165,21 @@ if (document.readyState === 'loading') {
     // Quick start row inside the title block (English docs only; the localized pages have their own).
     const pen = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
     const header = document.querySelector('.doc-header');
-    if (header && inDocs && lang === 'en') {
+    if (header && (inDocs || (inTemplates && slug !== 'index')) && lang === 'en') {
         const row = document.createElement('div');
         row.className = 'doc-quickstart';
-        const main = link(board, 'Open a blank board', 'doc-quickstart-main', 'quickstart_board_' + slug);
+        const extra = extras[slug];
+        // On a template's own page the template is the main button, elsewhere the blank board is
+        const main = extra && extra.first
+            ? link(board + '#template=' + extra.tpl, extra.label, 'doc-quickstart-main', 'quickstart_template_' + slug)
+            : link(board, 'Open a blank board', 'doc-quickstart-main', 'quickstart_board_' + slug);
         main.insertAdjacentHTML('afterbegin', pen);
         row.appendChild(main);
-        const extra = extras[slug];
-        const alt = extra
-            ? link(board + '#template=' + extra.tpl, extra.label + ' \u2192', 'doc-quickstart-alt', 'quickstart_template_' + slug)
-            : link(challenge.href, challenge.label + ' \u2192', 'doc-quickstart-alt', 'quickstart_challenge_' + slug);
+        const alt = extra && extra.first
+            ? link(board, 'Or a blank board \u2192', 'doc-quickstart-alt', 'quickstart_board_' + slug)
+            : extra
+                ? link(board + '#template=' + extra.tpl, extra.label + ' \u2192', 'doc-quickstart-alt', 'quickstart_template_' + slug)
+                : link(challenge.href, challenge.label + ' \u2192', 'doc-quickstart-alt', 'quickstart_challenge_' + slug);
         row.appendChild(alt);
         const note = document.createElement('span');
         note.className = 'doc-quickstart-note';

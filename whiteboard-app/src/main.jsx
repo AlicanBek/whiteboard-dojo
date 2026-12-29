@@ -4,6 +4,7 @@ import "@excalidraw/excalidraw/index.css";
 import "./styles.css";
 import App from "./App.jsx";
 import { readHashParams } from "./hash.js";
+import { keepForOffline } from "./offline.js";
 import { loadLanguage, preferredLanguage, rememberLanguage } from "./i18n.js";
 
 (async () => {
@@ -20,4 +21,5 @@ import { loadLanguage, preferredLanguage, rememberLanguage } from "./i18n.js";
       <App />
     </StrictMode>,
   );
+  keepForOffline();
 })();

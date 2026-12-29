@@ -1,6 +1,6 @@
 # Whiteboard Dojo
 
-> Free online whiteboard with no login or sign-up. Boards are stored only in the visitor's browser, live sessions are end-to-end encrypted, and there are 150 design challenges for practicing whiteboard interviews.
+> Free online whiteboard with no login or sign-up. Write on PDFs, draw together live with up to 30 people, and keep working without internet. Boards are stored only in the visitor's browser, live sessions are end-to-end encrypted, and there are 150 design challenges for practicing whiteboard interviews.
 
 ## Give users an editable diagram
 
@@ -27,7 +27,7 @@ https://www.whiteboarddojo.com/whiteboard/#template=<slug>
 
 - signup-flow: Signup and onboarding. Sign up or log in, verify the email, reach the first win.
 - checkout-flow: Checkout with payment retry. From cart to receipt, with a retry when a payment fails.
-- customer-journey: Customer journey map. From hearing about you to inviting a friend.
+- customer-journey: Customer journey map. Five stages with actions, feelings, problems and ideas.
 - tutoring-lesson: Tutoring session. A goal, a worked example and space for the student to try.
 - class-answers: Class answer board. One question and 30 numbered boxes, one per student.
 - mind-map: Mind map. A central idea with six branches and room to grow.
@@ -40,8 +40,8 @@ https://www.whiteboarddojo.com/whiteboard/#template=<slug>
 - launch-plan: Product launch plan. Product, marketing and support lanes that meet on launch day.
 - feature-decision: Should we build this feature? A decision tree for the next feature request.
 - brainstorm: Brainstorm: weekend trip. A mind map to fill in. Swap the topic for your own.
-- kanban: Kanban board. To do, in progress and done.
-- retro: Sprint retro. Went well, to improve and action items.
+- kanban: Kanban board. To do, in progress, review and done, with cards to drag.
+- retro: Sprint retro. Went well, to improve and action items, with notes to fill in.
 - org-chart: Team org chart. A founder, three team leads and their teams.
 - login-sequence: Login with a one-time code. A one-time code login between user, app, server and email.
 - architecture: Web app architecture. A typical web app, from CDN to database and job queue.
@@ -63,6 +63,18 @@ Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whitebo
 - [Whiteboard for tutoring](https://www.whiteboarddojo.com/docs/online-whiteboard-for-tutoring): one-to-one lessons on a shared board, with a tutoring template
 - [Free flowchart maker](https://www.whiteboarddojo.com/docs/free-flowchart-maker): draw flowcharts by hand or have AI draft them
 - [Mermaid live editor](https://www.whiteboarddojo.com/mermaid/): write Mermaid, preview it live, open it on the board as editable shapes
+- [Write on a PDF](https://www.whiteboarddojo.com/docs/annotate-pdf-online): add up to 30 PDF pages at a time and write on them, alone or live with others, without uploading the file
+- [All templates](https://www.whiteboarddojo.com/templates/): 22 editable whiteboard templates
+- [Free Kanban Board Template](https://www.whiteboarddojo.com/templates/kanban-board)
+- [Free Customer Journey Map Template](https://www.whiteboarddojo.com/templates/customer-journey-map)
+- [Free Sprint Retrospective Template](https://www.whiteboarddojo.com/templates/sprint-retrospective)
+- [Free Product Roadmap Template](https://www.whiteboarddojo.com/templates/product-roadmap)
+- [Free Decision Tree Template](https://www.whiteboarddojo.com/templates/decision-tree)
+- [Free User Flow Template](https://www.whiteboarddojo.com/templates/user-flow)
+- [Free Sequence Diagram Template](https://www.whiteboarddojo.com/templates/sequence-diagram)
+- [Free Software Architecture Diagram Template](https://www.whiteboarddojo.com/templates/architecture-diagram)
+- [Free Product Launch Plan Template](https://www.whiteboarddojo.com/templates/product-launch-plan)
+- [Free Customer Support Flowchart Template](https://www.whiteboarddojo.com/templates/customer-support-flowchart)
 - [Mind map maker](https://www.whiteboarddojo.com/docs/mind-map-maker): mind map templates and how to branch out on the board
 - [Org chart maker](https://www.whiteboarddojo.com/docs/org-chart-maker): org chart template, or have AI draw a large one
 - [Timeline maker](https://www.whiteboarddojo.com/docs/timeline-maker): horizontal project timeline and quarterly roadmap templates
