@@ -1084,13 +1084,14 @@ a.door .door-buttons {
     border-bottom: none;
 }
 
-/* Two-column tables, and Japanese text in general, fit a phone without scrolling sideways */
+/* Tables with up to three columns, and Japanese text in general, fit a phone without scrolling sideways */
 @media (max-width: 600px) {
-    .doc-table-wrap table:not(:has(th:nth-child(3))),
+    .doc-table-wrap table:not(:has(th:nth-child(4))),
     :lang(ja) .doc-table-wrap table {
         min-width: 0;
         font-size: 0.82rem;
     }
+    .doc-table-wrap table:not(:has(th:nth-child(4))) :is(th, td),
     :lang(ja) .doc-table-wrap th,
     :lang(ja) .doc-table-wrap td {
         padding: 0.6rem 0.5rem;

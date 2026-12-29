@@ -73,6 +73,7 @@ Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whitebo
 - [Free Miro alternatives](https://www.whiteboarddojo.com/docs/free-miro-alternatives): honest comparison of free whiteboards
 - [Private online whiteboard](https://www.whiteboarddojo.com/docs/private-online-whiteboard): how boards stay in the browser
 - [Is Miro free?](https://www.whiteboarddojo.com/docs/is-miro-free): what Miro's free plan includes and its limits
+- [Miro Lite alternative](https://www.whiteboarddojo.com/docs/miro-lite-alternative): Miro Lite deletes boards after 24 hours unless you sign up, Whiteboard Dojo keeps them in the browser with no account
 - [Whiteboards without an account](https://www.whiteboarddojo.com/docs/whiteboard-without-account): which whiteboards let you and your guests draw without signing up
 - [Share a whiteboard with a link](https://www.whiteboarddojo.com/docs/share-whiteboard-link): live link, image or file
 - [Drawing whiteboard](https://www.whiteboarddojo.com/docs/online-drawing-whiteboard): freehand drawing in the browser

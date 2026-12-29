@@ -127,6 +127,7 @@ if (document.readyState === 'loading') {
         'free-wireframing-tool': { tpl: 'wireframe-landing', label: 'Start from a wireframe' },
         'free-collaborative-whiteboard': { tpl: 'brainstorm', label: 'Start from a brainstorm board' },
         'free-miro-alternatives': { tpl: 'kanban', label: 'Start from a kanban board' },
+        'miro-lite-alternative': { tpl: 'kanban', label: 'Start from a kanban board' },
         'is-miro-free': { tpl: 'kanban', label: 'Start from a kanban board' },
         'online-drawing-whiteboard': { tpl: 'brainstorm', label: 'Start from a brainstorm board' },
         'online-dry-erase-board': { tpl: 'brainstorm', label: 'Start from a brainstorm board' },
