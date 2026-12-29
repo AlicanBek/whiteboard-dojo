@@ -1,15 +1,42 @@
 // All boards live in this browser's IndexedDB. No server, no accounts.
-import { get, set, del, createStore } from "idb-keyval";
+import { get, set, del } from "idb-keyval";
 import { DEFAULT_TITLE } from "./i18n.js";
 
-const store = createStore("whiteboard-dojo", "boards");
+// A tab that comes back from the background on an iPad can find its connection to IndexedDB
+// gone. Every save after that would fail, so a failed one tries again on a new connection.
+let connection = null;
+
+function connect() {
+  const opening = new Promise((resolve, reject) => {
+    const request = indexedDB.open("whiteboard-dojo");
+    request.onupgradeneeded = () => request.result.createObjectStore("boards");
+    request.onsuccess = () => {
+      request.result.onclose = () => { if (connection === opening) connection = null; };
+      resolve(request.result);
+    };
+    request.onerror = () => reject(request.error);
+  });
+  return opening;
+}
+
+async function store(mode, work) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      connection ??= connect();
+      return await work((await connection).transaction("boards", mode).objectStore("boards"));
+    } catch (error) {
+      connection = null;
+      if (attempt === 2) throw error;
+    }
+  }
+}
 const INDEX_KEY = "index";
 const LAST_KEY = "wd-last-board";
 
 // Serialize index writes so concurrent saves can't clobber each other.
 let queue = Promise.resolve();
 function updateIndex(fn) {
-  queue = queue.then(async () => {
+  queue = queue.catch(() => {}).then(async () => {
     const list = (await get(INDEX_KEY, store)) || [];
     const next = fn(list);
     await set(INDEX_KEY, next, store);
@@ -19,7 +46,7 @@ function updateIndex(fn) {
 }
 
 export async function listBoards() {
-  await queue;
+  await queue.catch(() => {});
   const list = (await get(INDEX_KEY, store)) || [];
   return [...list].sort((a, b) => b.updatedAt - a.updatedAt);
 }

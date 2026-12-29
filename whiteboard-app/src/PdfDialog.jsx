@@ -40,7 +40,7 @@ export default function PdfDialog({ file, onAdd, onClose }) {
         setTo(String(Math.min(doc.pageCount, MAX_PDF_PAGES)));
         if (doc.pageCount === 1) add(doc, 1, 1);
       } catch (e) {
-        if (!cancelled.current) setError(t(e?.name === "PasswordException" ? "pdfLocked" : "pdfFailed"));
+        if (!cancelled.current) setError(t({ PasswordException: "pdfLocked", ReaderError: "pdfNoReader" }[e?.name] ?? "pdfFailed"));
       }
     })();
     return () => {

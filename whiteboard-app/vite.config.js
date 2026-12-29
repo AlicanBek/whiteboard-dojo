@@ -50,9 +50,31 @@ const writeServiceWorker = {
   },
 };
 
+// Connects src/canvasBudget.js to the bitmap cache inside Excalidraw, which has no setting
+// for it. The build stops if an Excalidraw update moves this code.
+const limitCanvasMemory = {
+  name: "limit-canvas-memory",
+  apply: "build",
+  transform(code, id) {
+    if (!/@excalidraw\/excalidraw\/dist\/prod\/chunk-[^/]+\.js$/.test(id) || !code.includes("containingFrameOpacity!==")) return null;
+    let found = 0;
+    const patched = code.replace(/let (\w+)=(\w+)\((\w+),(\w+),(\w+),(\w+),(\w+)\);return \1\?\((\w+)\.set\(\3,\1\),\1\):null\}return (\w+)\}/g, (_, made, draw, element, map, zoom, config, state, cache, kept) => {
+      found += 1;
+      return `let ${made}=${draw}(${element},${map},${zoom},${config},${state});return ${made}?(${cache}.set(${element},${made}),wdMade(${made},${cache},${config}?.imageCache)):null}return wdRemember(${kept},${cache})}`;
+    });
+    if (found !== 1) this.error(`Excalidraw's bitmap cache was found ${found} times, expected once`);
+    limitCanvasMemory.done = true;
+    return { code: `import{made as wdMade,remember as wdRemember}from${JSON.stringify(fromHere("src/canvasBudget.js"))};${patched}`, map: null };
+  },
+  buildEnd(error) {
+    if (!error && !limitCanvasMemory.done) this.error("Excalidraw's bitmap cache wasn't found");
+  },
+};
+
 export default defineConfig({
   base: "./",
-  plugins: [react(), useOutDir, copyExcalidrawFonts, copyPdfFiles, writeServiceWorker],
+  plugins: [react(), limitCanvasMemory, useOutDir, copyExcalidrawFonts, copyPdfFiles, writeServiceWorker],
   define: { "process.env.IS_PREACT": JSON.stringify("false") },
-  build: { outDir, emptyOutDir: true },
+  // Schools keep iPads for a long time: iPadOS 15 is the last one for many of them.
+  build: { outDir, emptyOutDir: true, target: ["es2021", "safari15", "chrome100", "firefox100"] },
 });

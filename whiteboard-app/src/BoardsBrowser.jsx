@@ -7,6 +7,9 @@ import {
 import TEMPLATE_GROUPS from "./templates.json";
 import { boardThumbnail } from "./thumbnails.js";
 
+// Every browser on an iPhone or iPad is Safari underneath and clears storage the same way.
+const SAFARI = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent);
+
 const SORTS = {
   edited: ["sortEdited", (a, b) => b.updatedAt - a.updatedAt],
   created: ["sortCreated", (a, b) => b.createdAt - a.createdAt],
@@ -218,7 +221,7 @@ export default function BoardsBrowser(props) {
         </div>
 
         <footer className="wd-browser-foot">
-          <p>{t("boardsNote")}</p>
+          <p>{t("boardsNote")}{SAFARI && ` ${t("safariNote")}`}</p>
           <button className="wd-btn wd-btn-icon" onClick={props.onBackup}><DownloadIcon />{t("backUpAll")}</button>
         </footer>
 

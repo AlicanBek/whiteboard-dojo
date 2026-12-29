@@ -8,6 +8,7 @@ import { CaptureUpdateAction, newElementWith, viewportCoordsToSceneCoords } from
 
 const RADIUS = 10; // screen pixels; Excalidraw's own reach is 8, so a cut always clears it
 const STEP = 1.5; // how finely a stroke is measured near the eraser
+const PINCH_MS = 400; // a second finger this soon means the first one was the start of a pinch
 const MIN_LENGTH = 3; // crumbs shorter than this are dropped
 
 function distanceToSegment(px, py, ax, ay, bx, by) {
@@ -97,7 +98,7 @@ function strokeShape(el, run) {
 
 // Returns a function that removes the listeners.
 export function installStrokeEraser(api) {
-  let gesture = null; // { pointerId, last, originals: Map(id -> element), pieces: Set(id) }
+  let gesture = null; // { pointerId, pointerType, startedAt, last, start, originals: Map(id -> element), pieces: Set(id) }
   let spaceHeld = false;
 
   const boardPoint = (event) => viewportCoordsToSceneCoords(event, api.getAppState());
@@ -158,14 +159,38 @@ export function installStrokeEraser(api) {
     api.updateScene({ elements: after, captureUpdate: CaptureUpdateAction.IMMEDIATELY });
   };
 
+  // Puts everything back the way it was when the finger came down, including shapes that
+  // Excalidraw's own eraser took. Versions go up, so people in a live session get it too.
+  const restore = ({ start, pieces }) => {
+    let changed = false;
+    const elements = api.getSceneElementsIncludingDeleted().map((el) => {
+      if (pieces.has(el.id)) { changed = true; return newElementWith(el, { isDeleted: true }); }
+      const before = start.get(el.id);
+      if (!before || before.isDeleted || (!el.isDeleted && el.points === before.points)) return el;
+      changed = true;
+      return { ...before, version: el.version + 1, versionNonce: Math.floor(Math.random() * 2 ** 31), updated: Date.now() };
+    });
+    if (changed) api.updateScene({ elements, captureUpdate: CaptureUpdateAction.NEVER });
+  };
+
   const onDown = (event) => {
-    if (gesture) return finish(); // a second finger: it's a pinch, not an eraser
+    // Once a pencil is used, Excalidraw stops drawing with fingers. A resting hand must not
+    // erase either.
+    if (event.pointerType === "touch" && api.getAppState().penMode) return;
+    if (gesture) {
+      const pinch = event.pointerType === "touch" && performance.now() - gesture.startedAt < PINCH_MS;
+      const over = gesture;
+      if (!pinch) return finish();
+      gesture = null;
+      setTimeout(() => restore(over)); // after Excalidraw has ended its own erasing
+      return;
+    }
     if (!event.target.closest?.(".excalidraw canvas") || spaceHeld || event.altKey) return;
     const penEraser = event.button === 5;
     const { activeTool, viewModeEnabled } = api.getAppState();
     if (viewModeEnabled || !(penEraser || (activeTool.type === "eraser" && event.button === 0))) return;
     const point = boardPoint(event);
-    gesture = { pointerId: event.pointerId, last: point, originals: new Map(), pieces: new Set() };
+    gesture = { pointerId: event.pointerId, pointerType: event.pointerType, startedAt: performance.now(), last: point, start: new Map(api.getSceneElementsIncludingDeleted().map((el) => [el.id, el])), originals: new Map(), pieces: new Set() };
     cut(point, point);
   };
 

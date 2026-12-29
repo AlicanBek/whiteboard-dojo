@@ -15,9 +15,12 @@ export function isPdf(file) {
   return file?.type === "application/pdf" || /\.pdf$/i.test(file?.name || "");
 }
 
-// Throws { name: "PasswordException" } for a locked PDF.
+const readerError = (cause) => Object.assign(new Error("PDF reader didn't load", { cause }), { name: "ReaderError" });
+
+// Throws { name: "PasswordException" } for a locked PDF and { name: "ReaderError" } when
+// pdf.js itself couldn't be downloaded.
 export async function openPdf(file) {
-  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.min.mjs");
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.min.mjs").catch((e) => { throw readerError(e); });
   pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
   const support = new URL("./pdf/", document.baseURI).href;
   const task = pdfjs.getDocument({
@@ -29,7 +32,7 @@ export async function openPdf(file) {
     wasmUrl: `${support}wasm/`,
     iccUrl: `${support}iccs/`,
   });
-  const doc = await task.promise;
+  const doc = await task.promise.catch((e) => { throw /worker/i.test(e?.message) ? readerError(e) : e; });
   return {
     pageCount: doc.numPages,
     renderPage: (number) => renderPage(doc, number),

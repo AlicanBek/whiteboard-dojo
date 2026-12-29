@@ -55,6 +55,7 @@ import {
   translateSkeleton,
 } from "./i18n.js";
 import { installStrokeEraser } from "./eraser.js";
+import { installPalmGuard } from "./palm.js";
 import { DiceIcon, PdfIcon, PencilIcon, PeopleIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
 import { isPdf, pageElements } from "./pdf.js";
 import PdfDialog from "./PdfDialog.jsx";
@@ -167,6 +168,8 @@ async function readBackup(file) {
 
 export default function App() {
   const [api, setApi] = useState(null);
+  const apiRef = useRef(null);
+  useEffect(() => { apiRef.current = api; }, [api]);
   const [boards, setBoards] = useState([]);
   const [current, setCurrent] = useState(null); // { id, data, isNew }
   const [theme, setTheme] = useState(readTheme);
@@ -181,6 +184,7 @@ export default function App() {
 
   const pending = useRef(null);
   const saveTimer = useRef(null);
+  const saveFailed = useRef(false);
   const baselineVersion = useRef(null);
   const shownBoardId = useRef(null); // the board the canvas is showing right now
   const initialData = useRef(null);
@@ -211,7 +215,17 @@ export default function App() {
     if (!p) return;
     pending.current = null;
     if (p.changed) baselineVersion.current = p.version;
-    await saveBoard(p.id, toStoredScene(p.elements, p.appState, p.files), { touch: p.changed });
+    try {
+      await saveBoard(p.id, toStoredScene(p.elements, p.appState, p.files), { touch: p.changed });
+    } catch {
+      // Storage is full or blocked. Keep the change for the next try, and say so.
+      pending.current ??= p;
+      if (!saveFailed.current) apiRef.current?.setToast({ message: t("saveFailed"), closable: true, duration: Infinity });
+      saveFailed.current = true;
+      return;
+    }
+    if (saveFailed.current) apiRef.current?.setToast(null);
+    saveFailed.current = false;
     if (p.changed) refreshBoards();
   }, [refreshBoards]);
 
@@ -639,7 +653,11 @@ export default function App() {
     }, 0);
   }, [api]);
 
-  useEffect(() => (api ? installStrokeEraser(api) : undefined), [api]);
+  useEffect(() => {
+    if (!api) return undefined;
+    const removers = [installPalmGuard(), installStrokeEraser(api)]; // in this order: the eraser never sees a resting hand
+    return () => removers.forEach((remove) => remove());
+  }, [api]);
 
   // A PDF dropped or pasted anywhere on the board. Excalidraw would only say it can't open it.
   useEffect(() => {
@@ -686,6 +704,9 @@ export default function App() {
     if (changed && userInteracted.current && !editedThisSession.current.has(boardId)) {
       editedThisSession.current.add(boardId);
       track("board_edited");
+      // Asks the browser not to clear boards when the device runs low on space. Firefox would
+      // show a permission question for it, so it's left out there.
+      if (!/firefox/i.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {});
     }
     if (changed) scheduleSend();
     pending.current = { id: boardId, elements, appState, files, version, changed };
@@ -750,7 +771,9 @@ export default function App() {
   // reads it back as a new board, on this browser or any other.
   const saveBoardToFile = useCallback(async (id) => {
     await flush();
-    const data = await loadBoard(id);
+    // What's still waiting here couldn't be stored, so it's newer than the stored board.
+    const unsaved = pending.current?.id === id ? pending.current : null;
+    const data = unsaved || await loadBoard(id);
     if (!data) return;
     const title = (await listBoards()).find((b) => b.id === id)?.title;
     const json = serializeAsJSON(data.elements, data.appState, data.files, "local");
