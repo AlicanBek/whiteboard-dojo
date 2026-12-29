@@ -24,11 +24,12 @@ export async function listBoards() {
   return [...list].sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
-export async function createBoard({ title = DEFAULT_TITLE, scene = {}, challenge = null, diagram = null } = {}) {
+export async function createBoard({
+  title = DEFAULT_TITLE, scene = {}, challenge = null, diagram = null, createdAt = Date.now(), updatedAt = Date.now(), pinned = false,
+} = {}) {
   const id = crypto.randomUUID();
-  const now = Date.now();
   await set(`board:${id}`, { elements: [], appState: {}, files: {}, ...scene, challenge, diagram }, store);
-  await updateIndex((list) => [{ id, title, createdAt: now, updatedAt: now }, ...list]);
+  await updateIndex((list) => [{ id, title, createdAt, updatedAt, pinned }, ...list]);
   return id;
 }
 
@@ -40,6 +41,7 @@ export async function saveBoard(id, data, { touch = true } = {}) {
   const prev = await get(`board:${id}`, store);
   if (!prev) return; // deleted while a save was pending
   await set(`board:${id}`, { ...prev, ...data }, store);
+  if (data.elements) await dropThumbnails(id);
   if (touch) await updateIndex((list) => list.map((b) => (b.id === id ? { ...b, updatedAt: Date.now() } : b)));
 }
 
@@ -47,9 +49,51 @@ export function renameBoard(id, title) {
   return updateIndex((list) => list.map((b) => (b.id === id ? { ...b, title } : b)));
 }
 
+export function pinBoard(id, pinned) {
+  return updateIndex((list) => list.map((b) => (b.id === id ? { ...b, pinned } : b)));
+}
+
+export async function duplicateBoard(id, title) {
+  const data = await loadBoard(id);
+  return data && createBoard({ title, scene: data, challenge: data.challenge, diagram: data.diagram });
+}
+
+// Returns everything restoreBoard needs to undo it.
 export async function deleteBoard(id) {
+  const data = await loadBoard(id);
+  const entry = (await listBoards()).find((b) => b.id === id);
   await del(`board:${id}`, store);
+  await dropThumbnails(id);
   await updateIndex((list) => list.filter((b) => b.id !== id));
+  return { entry, data };
+}
+
+export async function restoreBoard({ entry, data }) {
+  if (!entry || !data) return;
+  await set(`board:${entry.id}`, data, store);
+  await updateIndex((list) => [entry, ...list.filter((b) => b.id !== entry.id)]);
+}
+
+// Preview pictures are kept until the board is saved again. `saves` stops a picture that
+// was still being drawn from the old version from being stored after a newer save.
+const saves = new Map();
+const thumbKey = (id, dark) => `thumb:${id}:${dark ? "dark" : "light"}`;
+
+async function dropThumbnails(id) {
+  saves.set(id, saveCount(id) + 1);
+  await Promise.all([del(thumbKey(id, false), store), del(thumbKey(id, true), store)]);
+}
+
+export function saveCount(id) {
+  return saves.get(id) ?? 0;
+}
+
+export function readThumbnail(id, dark) {
+  return get(thumbKey(id, dark), store);
+}
+
+export async function writeThumbnail(id, dark, blob, count) {
+  if (saveCount(id) === count) await set(thumbKey(id, dark), blob, store);
 }
 
 export function getLastBoardId() {

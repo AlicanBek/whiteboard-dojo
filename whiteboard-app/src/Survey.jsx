@@ -5,7 +5,7 @@ import { currentLanguage, t } from "./i18n.js";
 // Then an optional message. survey-worker/ saves the answer. Nothing from the board is sent.
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8789";
 const STORE_KEY = "wd-survey"; // { active: seconds of use, shown: times shown, done: true }
-const ASK_AFTER_S = 4 * 60;
+const ASK_AFTER_S = 2 * 60;
 const TICK_S = 5;
 const IDLE_AFTER_MS = 60_000;
 const MAX_SHOWN = 2; // ignored twice means no

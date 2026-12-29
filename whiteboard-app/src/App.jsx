@@ -3,8 +3,8 @@ import {
   CaptureUpdateAction,
   Excalidraw,
   MainMenu,
-  Sidebar,
   WelcomeScreen,
+  exportToBlob,
   getSceneVersion,
   loadFromBlob,
   reconcileElements,
@@ -15,11 +15,14 @@ import {
 import {
   createBoard,
   deleteBoard,
+  duplicateBoard,
   getLastBoardId,
   libraryAdapter,
   listBoards,
   loadBoard,
+  pinBoard,
   renameBoard,
+  restoreBoard,
   saveBoard,
   setLastBoardId,
 } from "./storage.js";
@@ -32,7 +35,7 @@ import {
   readChallengeFromUrl,
   waitForCardFont,
 } from "./challenge.js";
-import BoardsPanel from "./BoardsPanel.jsx";
+import BoardsBrowser from "./BoardsBrowser.jsx";
 import ChallengeTimer from "./ChallengeTimer.jsx";
 import LiveDialog from "./LiveDialog.jsx";
 import Survey from "./Survey.jsx";
@@ -58,6 +61,7 @@ import { track } from "./track.js";
 const THEME_KEY = "wd-theme";
 const SAVE_DELAY_MS = 600;
 const NAME_KEY = "wd-name";
+const BACKUP_TYPE = "whiteboard-dojo-backup";
 const LIVE_BOARDS_KEY = "wd-live-boards"; // room id -> board id, so rejoining reopens the same board
 // One person drawing nonstop has to stay under the relay's 30 messages a second.
 const SEND_DELAY_MS = 100;
@@ -126,6 +130,32 @@ function toStoredScene(elements, appState, files) {
   return { elements: storedElements, appState: storedAppState, files: storedFiles };
 }
 
+function download(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function boardFileName(title) {
+  return boardTitle(title).replace(/[\\/:*?"<>|]+/g, " ").trim() || "board";
+}
+
+// A file made by "Back up all boards", or null for anything else.
+async function readBackup(file) {
+  if (!/\.json$/i.test(file.name)) return null;
+  try {
+    const data = JSON.parse(await file.text());
+    return data?.type === BACKUP_TYPE && Array.isArray(data.boards) ? data.boards : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
   const [api, setApi] = useState(null);
   const [boards, setBoards] = useState([]);
@@ -134,6 +164,8 @@ export default function App() {
   const [live, setLive] = useState(null); // { room, boardId, link, status, peerCount }
   const [liveDialog, setLiveDialog] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  const [boardsOpen, setBoardsOpen] = useState(false);
+  const [notice, setNotice] = useState(null); // shown in the boards browser: { text, onUndo }
   const [name, setName] = useState(readName);
   const [language, setLanguage] = useState(currentLanguage);
 
@@ -571,7 +603,25 @@ export default function App() {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
+    setBoardsOpen(false);
     try {
+      const backup = await readBackup(file);
+      if (backup) {
+        for (const board of backup) {
+          const scene = await loadFromBlob(new Blob([JSON.stringify(board.scene)], { type: "application/json" }), null, null);
+          await createBoard({
+            title: String(board.title || DEFAULT_TITLE),
+            createdAt: Number(board.createdAt) || undefined,
+            updatedAt: Number(board.updatedAt) || undefined,
+            pinned: board.pinned === true,
+            scene: toStoredScene(scene.elements, scene.appState, scene.files),
+          });
+        }
+        await refreshBoards();
+        track("boards_restored");
+        setNotice({ text: t("boardsRestored", { count: backup.length }) });
+        return setBoardsOpen(true);
+      }
       const scene = await loadFromBlob(file, null, null);
       const id = await createBoard({
         title: file.name.replace(/\.(excalidraw|json)$/i, "") || t("importedBoard"),
@@ -582,36 +632,65 @@ export default function App() {
     } catch {
       window.alert(t("alertFile"));
     }
-  }, [openBoard]);
+  }, [openBoard, refreshBoards]);
 
   const importBoard = useCallback(() => fileInput.current?.click(), []);
 
   // A template opens as a new board and is drawn the same way a diagram link is.
   const openTemplate = useCallback(async (template) => {
     setTemplatesOpen(false);
-    api?.toggleSidebar({ name: "boards", force: false });
+    setBoardsOpen(false);
     const id = await createBoard({ title: templateText(template).title, diagram: templateDiagram(template) });
     track("board_created", { board_source: "template", template: template.slug });
     openBoard(id, { isNew: true });
-  }, [api, openBoard]);
+  }, [openBoard]);
 
   // Downloads the whole board, images included, as one file. "Open board from file"
   // reads it back as a new board, on this browser or any other.
-  const saveBoardToFile = useCallback(() => {
-    if (!api) return;
-    const json = serializeAsJSON(api.getSceneElements(), api.getAppState(), api.getFiles(), "local");
-    const name = boardTitle(boards.find((b) => b.id === current?.id)?.title)
-      .replace(/[\\/:*?"<>|]+/g, " ")
-      .trim();
-    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${name || "board"}.excalidraw`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const saveBoardToFile = useCallback(async (id) => {
+    await flush();
+    const data = await loadBoard(id);
+    if (!data) return;
+    const title = (await listBoards()).find((b) => b.id === id)?.title;
+    const json = serializeAsJSON(data.elements, data.appState, data.files, "local");
+    download(new Blob([json], { type: "application/json" }), `${boardFileName(title)}.excalidraw`);
     track("board_saved_to_file");
+  }, [flush]);
+
+  // Every board in one file. "Open from file" recognizes it and brings them all back.
+  const backUpBoards = useCallback(async () => {
+    await flush();
+    const saved = [];
+    for (const { id, title, createdAt, updatedAt, pinned } of await listBoards()) {
+      const data = await loadBoard(id);
+      if (!data) continue;
+      const scene = JSON.parse(serializeAsJSON(data.elements, data.appState, data.files, "local"));
+      saved.push({ title, createdAt, updatedAt, pinned, scene });
+    }
+    const json = JSON.stringify({ type: BACKUP_TYPE, version: 1, boards: saved });
+    download(new Blob([json], { type: "application/json" }), `whiteboard-dojo-${new Date().toISOString().slice(0, 10)}.json`);
+    track("boards_backed_up");
+  }, [flush]);
+
+  // The open board gets the full export dialog (PNG, SVG, clipboard), the others a PNG.
+  const exportBoardImage = useCallback(async (id) => {
+    if (id === current?.id) {
+      setBoardsOpen(false);
+      return api?.updateScene({ appState: { openDialog: { name: "imageExport" } } });
+    }
+    const data = await loadBoard(id);
+    const elements = restoreElements(data?.elements, null).filter((el) => !el.isDeleted);
+    if (!elements.length) return setNotice({ text: t("emptyBoard") });
+    const title = boards.find((b) => b.id === id)?.title;
+    const blob = await exportToBlob({
+      elements,
+      files: data.files,
+      appState: { exportBackground: true, viewBackgroundColor: data.appState?.viewBackgroundColor || "#ffffff" },
+      exportPadding: 24,
+      mimeType: "image/png",
+      getDimensions: (width, height) => ({ width: width * 2, height: height * 2, scale: 2 }),
+    });
+    download(blob, `${boardFileName(title)}.png`);
   }, [api, boards, current]);
 
   const onRename = useCallback(async (id, title) => {
@@ -619,13 +698,38 @@ export default function App() {
     refreshBoards();
   }, [refreshBoards]);
 
+  const onDuplicate = useCallback(async (id) => {
+    await flush();
+    const title = boardTitle(boards.find((b) => b.id === id)?.title);
+    await duplicateBoard(id, t("copyOf", { title }));
+    track("board_created", { board_source: "duplicate" });
+    refreshBoards();
+  }, [boards, flush, refreshBoards]);
+
+  const onPin = useCallback(async (id, pinned) => {
+    await pinBoard(id, pinned);
+    refreshBoards();
+  }, [refreshBoards]);
+
+  // Deleting is undone from the notice, so it only asks first when it would end a session.
   const onDelete = useCallback(async (id) => {
+    const title = boardTitle(boards.find((b) => b.id === id)?.title);
+    if (live && id === current?.id && !window.confirm(t("deleteLiveConfirm", { title }))) return;
+    await flush();
     if (id === current?.id) pending.current = null;
-    await deleteBoard(id);
+    const deleted = await deleteBoard(id);
     const list = await listBoards();
     setBoards(list);
-    if (id === current?.id) openBoard(list[0]?.id ?? (await createBoard()));
-  }, [current, openBoard]);
+    if (id === current?.id) await openBoard(list[0]?.id ?? (await createBoard()));
+    setNotice({
+      text: t("deletedNote", { title }),
+      onUndo: async () => {
+        await restoreBoard(deleted);
+        setNotice(null);
+        refreshBoards();
+      },
+    });
+  }, [boards, live, current, flush, openBoard, refreshBoards]);
 
   const setChallengeHidden = useCallback(async (hidden) => {
     if (!current?.data.challenge) return;
@@ -641,7 +745,13 @@ export default function App() {
     track("language_changed", { board_language: loaded });
   }, []);
 
-  const toggleBoards = useCallback(() => api?.toggleSidebar({ name: "boards" }), [api]);
+  // Saves first, so the previews and dates are up to date.
+  const showBoards = useCallback(async () => {
+    await flush();
+    await refreshBoards();
+    setNotice(null);
+    setBoardsOpen(true);
+  }, [flush, refreshBoards]);
 
   if (!current) return null;
 
@@ -682,7 +792,7 @@ export default function App() {
               <span>{t(live ? "live" : "drawTogether")}</span>
               {live?.peerCount > 0 && <span className="wd-share-count">{live.peerCount + 1}</span>}
             </button>
-            <button className="wd-board-pill" onClick={toggleBoards} title={t("myBoards")}>
+            <button className="wd-board-pill" onClick={showBoards} title={t("myBoards")}>
               <span className="wd-board-pill-title">{title}</span>
               <span aria-hidden="true">▾</span>
             </button>
@@ -692,10 +802,10 @@ export default function App() {
         <MainMenu>
           <MainMenu.Item onSelect={newBoard}>{t("newBoard")}</MainMenu.Item>
           <MainMenu.Item onSelect={() => setTemplatesOpen(true)}>{t("templates")}</MainMenu.Item>
-          <MainMenu.Item onSelect={toggleBoards}>{t("myBoards")}</MainMenu.Item>
+          <MainMenu.Item onSelect={showBoards}>{t("myBoards")}</MainMenu.Item>
           <MainMenu.Item onSelect={() => setLiveDialog(true)}>{t(live ? "liveSession" : "startLive")}</MainMenu.Item>
           <MainMenu.Separator />
-          <MainMenu.Item onSelect={saveBoardToFile}>{t("saveToFile")}</MainMenu.Item>
+          <MainMenu.Item onSelect={() => saveBoardToFile(current.id)}>{t("saveToFile")}</MainMenu.Item>
           <MainMenu.Item onSelect={importBoard}>{t("openFromFile")}</MainMenu.Item>
           <MainMenu.DefaultItems.SaveAsImage />
           <MainMenu.Separator />
@@ -758,24 +868,6 @@ export default function App() {
             </p>
           </WelcomeScreen.Center>
         </WelcomeScreen>
-
-        <Sidebar name="boards">
-          <Sidebar.Header>{t("myBoards")}</Sidebar.Header>
-          <BoardsPanel
-            boards={boards}
-            currentId={current.id}
-            onOpen={(id) => id !== current.id && openBoard(id)}
-            onNew={newBoard}
-            onImport={importBoard}
-            onTemplates={() => setTemplatesOpen(true)}
-            live={Boolean(live)}
-            onSave={saveBoardToFile}
-            onExportImage={() => api?.updateScene({ appState: { openDialog: { name: "imageExport" } } })}
-            onDrawTogether={() => setLiveDialog(true)}
-            onRename={onRename}
-            onDelete={onDelete}
-          />
-        </Sidebar>
       </Excalidraw>
 
       <a className="wd-brand" href="../" title={t("home")}>
@@ -785,6 +877,34 @@ export default function App() {
 
       {challenge && !challenge.hidden && (
         <ChallengeTimer key={current.id} challenge={challenge} onClose={() => setChallengeHidden(true)} />
+      )}
+
+      {boardsOpen && (
+        <BoardsBrowser
+          boards={boards}
+          currentId={current.id}
+          live={Boolean(live)}
+          dark={theme === "dark"}
+          notice={notice}
+          onClose={() => setBoardsOpen(false)}
+          onOpen={(id) => { setBoardsOpen(false); if (id !== current.id) openBoard(id); }}
+          onNew={() => { setBoardsOpen(false); newBoard(); }}
+          onImport={importBoard}
+          onTemplates={() => { setBoardsOpen(false); setTemplatesOpen(true); }}
+          onPickTemplate={(slug) => openTemplate(findTemplate(slug))}
+          onDrawTogether={async (id) => {
+            setBoardsOpen(false);
+            if (id !== current.id) await openBoard(id);
+            setLiveDialog(true);
+          }}
+          onRename={onRename}
+          onDuplicate={onDuplicate}
+          onPin={onPin}
+          onSave={saveBoardToFile}
+          onExportImage={exportBoardImage}
+          onBackup={backUpBoards}
+          onDelete={onDelete}
+        />
       )}
 
       {templatesOpen && <TemplatesDialog onPick={openTemplate} onClose={() => setTemplatesOpen(false)} />}
@@ -803,7 +923,7 @@ export default function App() {
       <Survey
         api={api}
         hasEdited={() => editedThisSession.current.size > 0}
-        busy={liveDialog || templatesOpen}
+        busy={liveDialog || templatesOpen || boardsOpen}
         live={live?.peerCount > 0}
       />
 
