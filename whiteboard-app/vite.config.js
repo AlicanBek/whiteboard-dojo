@@ -50,7 +50,7 @@ const writeServiceWorker = {
   },
 };
 
-// Two changes inside Excalidraw that it has no setting for. The build stops if an Excalidraw
+// Changes inside Excalidraw that it has no setting for. The build stops if an Excalidraw
 // update moves this code.
 const PATCHES = [
   {
@@ -79,6 +79,67 @@ const PATCHES = [
     replace: (_, element) => `.forEach(${element}=>wdIsStroke(${element})||this.elementsPendingErasure.add(${element}.id))`,
     head: "",
   },
+  // The board's paper, src/paper.js: on the canvas, then in an exported SVG.
+  {
+    file: /chunk-[^/]+\.js$/,
+    has: "containingFrameOpacity!==",
+    find: /isExporting:(\w+)\}=\w+,\[(\w+),(\w+)\]=.{0,220}?(\w+)\.scale\((\w+)\.zoom\.value,\5\.zoom\.value\),/g,
+    replace: (match, exporting, width, height, context, state) => (
+      `${match}wdDrawPaper(${context},${state},${width}/${state}.zoom.value,${height}/${state}.zoom.value,${exporting}),`
+    ),
+    head: `import{drawPaper as wdDrawPaper,addPaperToSvg as wdPaperSvg}from${JSON.stringify(fromHere("src/paper.js"))};`,
+  },
+  {
+    file: /chunk-[^/]+\.js$/,
+    has: "containingFrameOpacity!==",
+    find: /(\w+)\.exportBackground&&\w+\)\{let (\w+)=(\w+)\.ownerDocument.{0,160}?"width",`\$\{(\w+)\}`.{0,40}?`\$\{(\w+)\}`\),\2\.setAttribute\("fill",\w+\),\3\.appendChild\(\2\)(?=\}.{0,200}?offsetX:(\w+),offsetY:(\w+))/g,
+    replace: (match, state, rect, svg, width, height, x, y) => `${match},wdPaperSvg(${svg},${state},${x},${y},${width},${height})`,
+    head: "",
+  },
+  // Pencil and highlighter, src/penStrokes.js: their shape, color and blending, the same
+  // in an exported SVG, and the mark a new stroke gets.
+  {
+    file: /chunk-[^/]+\.js$/,
+    has: "containingFrameOpacity!==",
+    find: /=(\{simulatePressure:(\w+)\.simulatePressure,size:\2\.strokeWidth\*4\.25,.{0,160}?lastCommittedPoint\})/g,
+    replace: (_, options, element) => `=wdStrokeOptions(${element},${options})`,
+    head: `import{strokeOptions as wdStrokeOptions,setInk as wdSetInk,setBlend as wdSetBlend,setSvgInk as wdSvgInk}from${JSON.stringify(fromHere("src/penStrokes.js"))};`,
+  },
+  {
+    file: /chunk-[^/]+\.js$/,
+    has: "containingFrameOpacity!==",
+    find: /(\w+)\.fillStyle=(\w+)\.strokeColor,(?=\1\.fill\(\w+\),\1\.restore\(\))/g,
+    replace: (_, context, element) => `wdSetInk(${context},${element}),`,
+    head: "",
+  },
+  {
+    file: /chunk-[^/]+\.js$/,
+    has: "containingFrameOpacity!==",
+    find: /case"freedraw":\{if\((?=\w+\.generateElementShape\((\w+),null\),(\w+)\.isExporting\)\{.{0,400}?if\(!(\w+)\)return;\w+\(\3,(\w+),\2,(\w+),\w+\))/g,
+    replace: (match, element, config, _, context, state) => `${match}wdSetBlend(${context},${element},${config}.isExporting,${state}.theme),`,
+    head: "",
+  },
+  {
+    file: /chunk-[^/]+\.js$/,
+    has: "containingFrameOpacity!==",
+    find: /(\w+)\.globalAlpha=1(?=\},\w+=new WeakMap\(\[\]\))/g,
+    replace: (match, context) => `${match},${context}.globalCompositeOperation="source-over"`,
+    head: "",
+  },
+  {
+    file: /chunk-[^/]+\.js$/,
+    has: "containingFrameOpacity!==",
+    find: /let (\w+)=(\w+)\.ownerDocument\.createElementNS\(\w+,"path"\);\1\.setAttribute\("fill",(\w+)\.strokeColor\),\1\.setAttribute\("d",\w+\(\3\)\),(\w+)\.appendChild\(\1\);/g,
+    replace: (match, path, svg, element, group) => `${match}wdSvgInk(${path},${group},${svg},${element});`,
+    head: "",
+  },
+  {
+    file: /index\.js$/,
+    has: "handleEraser",
+    find: /simulatePressure:(\w+),locked:!1,/g,
+    replace: (match) => `${match}customData:wdNewStroke(),`,
+    head: `import{newStrokeData as wdNewStroke}from${JSON.stringify(fromHere("src/penStrokes.js"))};`,
+  },
 ];
 
 const patchExcalidraw = {
@@ -92,7 +153,7 @@ const patchExcalidraw = {
       if (!patch.file.test(id) || !code.includes(patch.has)) continue;
       let found = 0;
       patched = patched.replace(patch.find, (...match) => { found += 1; return patch.replace(...match); });
-      if (found !== 1) this.error(`Excalidraw patch "${patch.has}" matched ${found} times, expected once`);
+      if (found !== 1) this.error(`Excalidraw patch ${patch.find} matched ${found} times, expected once`);
       patched = patch.head + patched;
       patchExcalidraw.applied.add(patch);
     }

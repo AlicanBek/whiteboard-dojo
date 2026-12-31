@@ -64,11 +64,19 @@ export function loadBoard(id) {
   return get(`board:${id}`, store);
 }
 
-export async function saveBoard(id, data, { touch = true } = {}) {
+// One at a time: each save adds to what the one before it stored.
+let saving = Promise.resolve();
+export function saveBoard(id, data, options) {
+  const result = saving.then(() => save(id, data, options));
+  saving = result.catch(() => {});
+  return result;
+}
+
+async function save(id, data, { touch = true } = {}) {
   const prev = await get(`board:${id}`, store);
   if (!prev) return; // deleted while a save was pending
   await set(`board:${id}`, { ...prev, ...data }, store);
-  if (data.elements) await dropThumbnails(id);
+  if (data.elements || data.paper) await dropThumbnails(id);
   if (touch) await updateIndex((list) => list.map((b) => (b.id === id ? { ...b, updatedAt: Date.now() } : b)));
 }
 

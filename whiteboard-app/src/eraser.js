@@ -4,6 +4,7 @@
 // Excalidraw's eraser is told to skip these strokes (see strokes.js). Shapes, text, images
 // and grouped strokes still go the way they always did.
 import { CaptureUpdateAction, newElementWith, viewportCoordsToSceneCoords } from "@excalidraw/excalidraw";
+import { strokeSize } from "./penStrokes.js";
 import { isCuttable } from "./strokes.js";
 
 const RADIUS = 10; // screen pixels
@@ -112,7 +113,7 @@ export function installStrokeEraser(api) {
         next.push(el);
         continue;
       }
-      const radius = RADIUS / zoom + el.strokeWidth;
+      const radius = RADIUS / zoom + strokeSize(el) / 4;
       const points = boardPoints(el);
       const runs = cutStroke(points, a, b, radius);
       if (!runs) {

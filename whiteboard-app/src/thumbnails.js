@@ -2,6 +2,7 @@
 // the saved board and kept next to it, so each one is only drawn again after an edit.
 import { exportToBlob, restoreElements } from "@excalidraw/excalidraw";
 import { normalizeLinear } from "./diagram.js";
+import { paperForExport } from "./paper.js";
 import { loadBoard, readThumbnail, saveCount, writeThumbnail } from "./storage.js";
 
 const MAX_SIZE = 720;
@@ -30,6 +31,7 @@ async function draw(id, dark) {
       exportBackground: true,
       exportWithDarkMode: dark,
       viewBackgroundColor: data.appState?.viewBackgroundColor || "#ffffff",
+      ...paperForExport(data.paper?.kind),
     },
     exportPadding: 24,
     maxWidthOrHeight: MAX_SIZE,

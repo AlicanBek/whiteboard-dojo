@@ -30,6 +30,27 @@ export function PencilIcon() {
   );
 }
 
+export function PenIcon() {
+  return (
+    <Icon>
+      <path d="M12 20l7-7-6.5-6.5L4.5 9 4 20l1-.1L15 18" />
+      <path d="M4.5 19.5l6-6" />
+      <circle cx="11.5" cy="12.5" r="1.4" />
+      <path d="M12.5 6.5l2.5-2.5 6.5 6.5-2.5 2.5" />
+    </Icon>
+  );
+}
+
+export function HighlighterIcon() {
+  return (
+    <Icon>
+      <path d="M9 14.5l-1.5-1.5a1 1 0 0 1 0-1.4L15 4l5 5-7.6 7.5a1 1 0 0 1-1.4 0L9 14.5z" />
+      <path d="M8 13.5L5.5 16l2.5 2.5 2.5-2.5" />
+      <path d="M4 21h16" strokeWidth="2.5" />
+    </Icon>
+  );
+}
+
 export function UploadIcon() {
   return (
     <Icon>

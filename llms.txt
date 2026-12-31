@@ -1,6 +1,6 @@
 # Whiteboard Dojo
 
-> Free online whiteboard with no login or sign-up. Write on PDFs, draw together live with up to 30 people, and keep working without internet. Boards are stored only in the visitor's browser, live sessions are end-to-end encrypted, and there are 150 design challenges for practicing whiteboard interviews.
+> Free online whiteboard with no login or sign-up. Write on PDFs, draw with a pen, pencil or highlighter on plain, squared, lined or dotted paper, draw together live with up to 30 people, and keep working without internet. Boards are stored only in the visitor's browser, live sessions are end-to-end encrypted, and there are 150 design challenges for practicing whiteboard interviews.
 
 ## Give users an editable diagram
 

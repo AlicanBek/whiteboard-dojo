@@ -57,8 +57,12 @@ import {
 import { installStrokeEraser } from "./eraser.js";
 import { installPalmGuard } from "./palm.js";
 import { DiceIcon, PdfIcon, PencilIcon, PeopleIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
+import { paperForExport, showPaper, validPaper } from "./paper.js";
+import PaperPicker from "./PaperPicker.jsx";
 import { isPdf, pageElements } from "./pdf.js";
 import PdfDialog from "./PdfDialog.jsx";
+import PenPicker from "./PenPicker.jsx";
+import { followTool, ordinaryStyle, penAction, putPenDown } from "./pens.jsx";
 import TemplatesDialog from "./TemplatesDialog.jsx";
 import { track } from "./track.js";
 
@@ -138,6 +142,11 @@ function toStoredScene(elements, appState, files) {
   const used = new Set(elements.filter((el) => !el.isDeleted && el.fileId).map((el) => el.fileId));
   const storedFiles = Object.fromEntries(Object.entries(files || {}).filter(([id]) => used.has(id)));
   return { elements: storedElements, appState: storedAppState, files: storedFiles };
+}
+
+// The paper a board file was saved with, in the form boards keep it.
+function storedPaper(file) {
+  return file?.paper ? { paper: { kind: validPaper(file.paper), at: Date.now() } } : null;
 }
 
 function download(blob, filename) {
@@ -306,9 +315,10 @@ export default function App() {
     const { elements = [], appState = {}, files = {} } = current.data;
     shownBoardId.current = current.id;
     baselineVersion.current = null;
+    showPaper(current.data.paper?.kind);
     api.updateScene({
       elements: restoreElements(elements.map(normalizeLinear), null),
-      appState: { ...EMPTY_VIEW, ...appState },
+      appState: { ...EMPTY_VIEW, ...putPenDown(), ...appState },
       captureUpdate: CaptureUpdateAction.NEVER,
     });
     const fileList = Object.values(files);
@@ -334,6 +344,29 @@ export default function App() {
       setCurrent((c) => (c.id === current.id ? { ...c, data: { ...c.data, challenge: placed } } : c));
     })();
   }, [api, current]);
+
+  // ---- Paper ---------------------------------------------------------------------------
+  // Saved with the board as { kind, at }. In a live session everyone sees the same paper, and
+  // the latest pick wins.
+  const paperRef = useRef(null);
+  paperRef.current = current?.data.paper;
+
+  const putPaper = useCallback((paper) => {
+    const id = shownBoardId.current;
+    paperRef.current = paper;
+    showPaper(paper.kind);
+    // The same elements again: that's what makes Excalidraw paint the board.
+    api?.updateScene({ elements: api.getSceneElementsIncludingDeleted(), captureUpdate: CaptureUpdateAction.NEVER });
+    setCurrent((c) => (c.id === id ? { ...c, data: { ...c.data, paper } } : c));
+    saveBoard(id, { paper }).catch(() => {}); // full storage already shows its own warning
+  }, [api]);
+
+  const pickPaper = useCallback((kind) => {
+    const paper = { kind, at: Date.now() };
+    putPaper(paper);
+    session.current?.send({ type: "paper", paper });
+    track("paper_changed", { paper: kind });
+  }, [putPaper]);
 
   // ---- Live session ----------------------------------------------------------------
   // Each element is sent when its version moves past what the room already has, and
@@ -407,8 +440,9 @@ export default function App() {
     const elements = api.getSceneElementsIncludingDeleted().filter(
       (el) => full || el.version > (roomVersions.current.get(el.id) ?? -1),
     );
-    if (!elements.length) return;
-    s.send({ type: "scene", full, elements, files: {} });
+    const paper = full ? paperRef.current : undefined;
+    if (!elements.length && !paper) return;
+    s.send({ type: "scene", full, elements, files: {}, paper });
     for (const el of elements) roomVersions.current.set(el.id, Math.max(el.version, roomVersions.current.get(el.id) ?? -1));
     if (!s.peers.size) return;
     const files = api.getFiles();
@@ -476,6 +510,7 @@ export default function App() {
       return queueFiles(payload.ids.filter((id) => files[id]));
     }
     if (!payload.full) activeAt.current.set(from, Date.now());
+    if (payload.paper?.at > (paperRef.current?.at ?? 0)) putPaper({ kind: validPaper(payload.paper.kind), at: payload.paper.at });
     if (payload.type === "scene") {
       if (payload.full) cancelAnswer();
       const remote = restoreElements(payload.elements, null);
@@ -500,7 +535,7 @@ export default function App() {
       });
       showCollaborators();
     }
-  }, [api, cancelAnswer, showCollaborators, queueFiles, askForFiles]);
+  }, [api, cancelAnswer, showCollaborators, queueFiles, askForFiles, putPaper]);
 
   const removeCollaborator = useCallback((id) => {
     activeAt.current.delete(id);
@@ -655,6 +690,7 @@ export default function App() {
 
   useEffect(() => {
     if (!api) return undefined;
+    api.registerAction(penAction(PenPicker));
     const removers = [installPalmGuard(), installStrokeEraser(api)]; // in this order: the eraser never sees a resting hand
     return () => removers.forEach((remove) => remove());
   }, [api]);
@@ -693,6 +729,7 @@ export default function App() {
   const onChange = useCallback((elements, appState, files) => {
     const boardId = shownBoardId.current;
     if (!boardId) return;
+    followTool(api, appState);
     if (appState.theme !== theme) {
       setTheme(appState.theme);
       try { localStorage.setItem(THEME_KEY, appState.theme); } catch { /* storage blocked */ }
@@ -709,10 +746,10 @@ export default function App() {
       if (!/firefox/i.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {});
     }
     if (changed) scheduleSend();
-    pending.current = { id: boardId, elements, appState, files, version, changed };
+    pending.current = { id: boardId, elements, appState: ordinaryStyle(appState), files, version, changed };
     clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(flush, SAVE_DELAY_MS);
-  }, [theme, flush, scheduleSend]);
+  }, [api, theme, flush, scheduleSend]);
 
   const newBoard = useCallback(async () => {
     const id = await createBoard();
@@ -736,7 +773,7 @@ export default function App() {
             createdAt: Number(board.createdAt) || undefined,
             updatedAt: Number(board.updatedAt) || undefined,
             pinned: board.pinned === true,
-            scene: toStoredScene(scene.elements, scene.appState, scene.files),
+            scene: { ...toStoredScene(scene.elements, scene.appState, scene.files), ...storedPaper(board.scene) },
           });
         }
         await refreshBoards();
@@ -745,9 +782,10 @@ export default function App() {
         return setBoardsOpen(true);
       }
       const scene = await loadFromBlob(file, null, null);
+      const paper = storedPaper(await file.text().then(JSON.parse).catch(() => null));
       const id = await createBoard({
         title: file.name.replace(/\.(excalidraw|json)$/i, "") || t("importedBoard"),
-        scene: toStoredScene(scene.elements, scene.appState, scene.files),
+        scene: { ...toStoredScene(scene.elements, scene.appState, scene.files), ...paper },
       });
       track("board_created", { board_source: "import" });
       openBoard(id, { isNew: true });
@@ -776,7 +814,9 @@ export default function App() {
     const data = unsaved || await loadBoard(id);
     if (!data) return;
     const title = (await listBoards()).find((b) => b.id === id)?.title;
-    const json = serializeAsJSON(data.elements, data.appState, data.files, "local");
+    const { paper } = id === shownBoardId.current ? { paper: paperRef.current } : data;
+    const scene = JSON.parse(serializeAsJSON(data.elements, data.appState, data.files, "local"));
+    const json = JSON.stringify({ ...scene, ...(paper && { paper: paper.kind }) }, null, 2);
     download(new Blob([json], { type: "application/json" }), `${boardFileName(title)}.excalidraw`);
     track("board_saved_to_file");
   }, [flush]);
@@ -789,6 +829,7 @@ export default function App() {
       const data = await loadBoard(id);
       if (!data) continue;
       const scene = JSON.parse(serializeAsJSON(data.elements, data.appState, data.files, "local"));
+      if (data.paper) scene.paper = data.paper.kind;
       saved.push({ title, createdAt, updatedAt, pinned, scene });
     }
     const json = JSON.stringify({ type: BACKUP_TYPE, version: 1, boards: saved });
@@ -809,7 +850,7 @@ export default function App() {
     const blob = await exportToBlob({
       elements,
       files: data.files,
-      appState: { exportBackground: true, viewBackgroundColor: data.appState?.viewBackgroundColor || "#ffffff" },
+      appState: { exportBackground: true, viewBackgroundColor: data.appState?.viewBackgroundColor || "#ffffff", ...paperForExport(data.paper?.kind) },
       exportPadding: 24,
       mimeType: "image/png",
       getDimensions: (width, height) => ({ width: width * 2, height: height * 2, scale: 2 }),
@@ -881,6 +922,7 @@ export default function App() {
 
   if (!initialData.current) {
     const { elements = [], appState = {}, files = {} } = current.data;
+    showPaper(current.data.paper?.kind);
     initialData.current = {
       elements: elements.map(normalizeLinear),
       appState: { ...EMPTY_VIEW, ...appState, theme },
@@ -943,6 +985,9 @@ export default function App() {
           <MainMenu.Separator />
           <MainMenu.DefaultItems.ClearCanvas />
           <MainMenu.DefaultItems.ToggleTheme />
+          <MainMenu.ItemCustom className="wd-menu-paper">
+            <PaperPicker value={validPaper(current.data.paper?.kind)} onChange={pickPaper} />
+          </MainMenu.ItemCustom>
           <MainMenu.DefaultItems.ChangeCanvasBackground />
           <MainMenu.ItemCustom className="wd-menu-language">
             <label>
