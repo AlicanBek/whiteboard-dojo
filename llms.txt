@@ -92,6 +92,7 @@ Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whitebo
 - [Online dry erase board](https://www.whiteboarddojo.com/docs/online-dry-erase-board): write, draw and wipe clean for class, meetings and games
 - In other languages: [Português](https://www.whiteboarddojo.com/pt/), [Español](https://www.whiteboarddojo.com/es/), [Deutsch](https://www.whiteboarddojo.com/de/), [日本語](https://www.whiteboarddojo.com/ja/), [Русский](https://www.whiteboarddojo.com/ru/), [Miro 無料版の制限 (日本語)](https://www.whiteboarddojo.com/ja/miro-free), [Miro の料金プラン (日本語)](https://www.whiteboarddojo.com/ja/miro-pricing), [Quadro online para dar aula (Português)](https://www.whiteboarddojo.com/pt/quadro-online-para-dar-aula)
 - The board itself is available in English, 日本語, Português, Deutsch, Español, Русский and Українська. It follows the browser language and can be changed from the menu
+- [What's new](https://www.whiteboarddojo.com/changelog/): dated list of changes to the whiteboard and the site
 - [Docs](https://www.whiteboarddojo.com/docs/): all guides on whiteboard challenges, interviews and practice
 
 ## Contact

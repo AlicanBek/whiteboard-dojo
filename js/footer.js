@@ -86,6 +86,7 @@ function createFooter() {
         <div class="footer-bottom">
             <p>&copy; 2026 Whiteboard Dojo. Built with love for the craft of building ❤️</p>
             <p class="footer-legal">
+                <a href="${basePath}changelog/" class="footer-link">What's new</a> ·
                 <a href="${basePath}privacy/" class="footer-link">Privacy</a> ·
                 <a href="${basePath}terms/" class="footer-link">Terms</a> ·
                 <a href="#" class="footer-link" onclick="window.wdCookieSettings && window.wdCookieSettings(); return false;">Cookie settings</a>
