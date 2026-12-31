@@ -37,6 +37,8 @@ import {
 } from "./challenge.js";
 import BoardsBrowser from "./BoardsBrowser.jsx";
 import ChallengeTimer from "./ChallengeTimer.jsx";
+import LibraryPanel, { libraryChanged } from "./LibraryPanel.jsx";
+import { setLibraryPanel } from "./librarySlot.js";
 import LiveDialog from "./LiveDialog.jsx";
 import Survey from "./Survey.jsx";
 import { clearDiagramFromUrl, diagramElements, diagramText, normalizeLinear, readDiagramFromUrl, readTemplateSlugFromUrl } from "./diagram.js";
@@ -65,6 +67,8 @@ import PenPicker from "./PenPicker.jsx";
 import { followTool, ordinaryStyle, penAction, putPenDown } from "./pens.jsx";
 import TemplatesDialog from "./TemplatesDialog.jsx";
 import { track } from "./track.js";
+
+setLibraryPanel((app) => <LibraryPanel app={app} />);
 
 const THEME_KEY = "wd-theme";
 const SAVE_DELAY_MS = 600;
@@ -215,6 +219,7 @@ export default function App() {
 
   // Keeps the shape library across reloads.
   useHandleLibrary({ excalidrawAPI: api, adapter: libraryAdapter });
+  useEffect(libraryChanged, [language]);
 
   const refreshBoards = useCallback(async () => setBoards(await listBoards()), []);
 
@@ -945,6 +950,7 @@ export default function App() {
         onChange={onChange}
         onPointerUpdate={onPointerUpdate}
         onPointerUp={onPointerUp}
+        onLibraryChange={libraryChanged}
         isCollaborating={Boolean(live)}
         UIOptions={{ canvasActions: { loadScene: false } }}
         // Phones get no room up there; "Live session" and "My boards" are in the menu instead.

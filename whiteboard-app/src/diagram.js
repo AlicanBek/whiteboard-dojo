@@ -45,7 +45,7 @@ function convert(convertToExcalidrawElements, elements) {
 
 // Templates can also be drawn straight from Excalidraw element skeletons, for layouts
 // Mermaid can't express (mind maps, Venn diagrams, wireframes, timelines).
-async function skeletonElements(skeleton) {
+export async function drawSkeleton(skeleton) {
   const { convertToExcalidrawElements } = await import("@excalidraw/excalidraw");
   return { elements: convert(convertToExcalidrawElements, skeleton), files: {} };
 }
@@ -60,7 +60,7 @@ export function diagramText({ skeleton, source }) {
 // Accepts a Mermaid string, or a diagram object with either `source` or `skeleton`.
 export async function diagramElements(diagram) {
   if (diagram && typeof diagram === "object") {
-    if (Array.isArray(diagram.skeleton)) return skeletonElements(diagram.skeleton);
+    if (Array.isArray(diagram.skeleton)) return drawSkeleton(diagram.skeleton);
     diagram = diagram.source;
   }
   const source = diagram;

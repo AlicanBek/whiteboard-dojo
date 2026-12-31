@@ -96,6 +96,14 @@ const PATCHES = [
     replace: (match, state, rect, svg, width, height, x, y) => `${match},wdPaperSvg(${svg},${state},${x},${y},${width},${height})`,
     head: "",
   },
+  {
+    // Shows our library, src/LibraryPanel.jsx, in place of Excalidraw's.
+    file: /index\.js$/,
+    has: "handleEraser",
+    find: /(\w+=\w+\(\(\)=>\{)(?=let (\w+)=(\w+)\(\),\{onInsertElements:\w+\}=\2,\w+=\w+\(\),)/g,
+    replace: (match, start, app, useApp) => `${start}return wdLibrary(${useApp}());`,
+    head: `import{renderLibrary as wdLibrary}from${JSON.stringify(fromHere("src/librarySlot.js"))};`,
+  },
   // Pencil and highlighter, src/penStrokes.js: their shape, color and blending, the same
   // in an exported SVG, and the mark a new stroke gets.
   {
