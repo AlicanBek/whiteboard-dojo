@@ -84,7 +84,7 @@ function createFooter() {
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 Whiteboard Dojo. Built with love for the craft of building ❤️</p>
+            <p>&copy; ${new Date().getFullYear()} Whiteboard Dojo. Built with love for the craft of building ❤️</p>
             <p class="footer-legal">
                 <a href="${basePath}changelog/" class="footer-link">What's new</a> ·
                 <a href="${basePath}privacy/" class="footer-link">Privacy</a> ·

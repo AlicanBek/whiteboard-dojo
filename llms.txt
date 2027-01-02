@@ -75,6 +75,10 @@ Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whitebo
 - [Free Software Architecture Diagram Template](https://www.whiteboarddojo.com/templates/architecture-diagram)
 - [Free Product Launch Plan Template](https://www.whiteboarddojo.com/templates/product-launch-plan)
 - [Free Customer Support Flowchart Template](https://www.whiteboarddojo.com/templates/customer-support-flowchart)
+- [Free KWL Chart Template](https://www.whiteboarddojo.com/templates/kwl-chart): three columns for what students know, want to know and learned, for a whole class to fill in live
+- [Free Frayer Model Template](https://www.whiteboarddojo.com/templates/frayer-model): four boxes around one word, with definition, characteristics, examples and non-examples
+- [Free Cornell Notes Template](https://www.whiteboarddojo.com/templates/cornell-notes): cue column, notes area and summary box for typed or handwritten notes
+- [Free Coordinate Plane Template](https://www.whiteboarddojo.com/templates/coordinate-plane): a locked grid from -10 to 10 for plotting points and graphing lines together
 - [Mind map maker](https://www.whiteboarddojo.com/docs/mind-map-maker): mind map templates and how to branch out on the board
 - [Org chart maker](https://www.whiteboarddojo.com/docs/org-chart-maker): org chart template, or have AI draw a large one
 - [Timeline maker](https://www.whiteboarddojo.com/docs/timeline-maker): horizontal project timeline and quarterly roadmap templates
