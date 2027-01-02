@@ -224,6 +224,38 @@
     "dinner": [
       "Що сьогодні на вечерю?",
       "Дерево рішень для найскладнішого запитання дня."
+    ],
+    "coordinate-plane": [
+      "Координатна площина",
+      "Сітка від -10 до 10, яка не зсувається, поки ви позначаєте точки й прямі."
+    ],
+    "number-line": [
+      "Числова пряма і дроби",
+      "Числова пряма від -10 до 10 і смужки дробів, які можна рухати."
+    ],
+    "vocabulary-lesson": [
+      "Урок нових слів",
+      "П'ять слів зі значенням, прикладом і реченням учня."
+    ],
+    "frayer-model": [
+      "Модель Фреєр",
+      "Визначення, ознаки, приклади й контрприклади одного поняття."
+    ],
+    "kwl-chart": [
+      "Таблиця ЗХД",
+      "Що знаємо, що хочемо дізнатися і що дізналися."
+    ],
+    "cornell-notes": [
+      "Конспект за Корнеллом",
+      "Ліворуч ключові слова, праворуч записи, внизу підсумок."
+    ],
+    "lesson-plan": [
+      "План уроку",
+      "Мета, матеріали й урок на 50 хвилин у п'ять етапів."
+    ],
+    "study-planner": [
+      "План навчання на тиждень",
+      "Сім днів, по картці на заняття, внизу цілі й терміни."
     ]
   },
   "templateContent": {
@@ -245,6 +277,110 @@
       "Class answer board": "Дошка відповідей класу",
       "Find your number, write your name and answer inside your box.": "Знайдіть свій номер, напишіть ім’я та відповідь у своєму полі.",
       "Question: what is 3/4 of 20? Show how you got there.": "Запитання: скільки буде 3/4 від 20? Покажіть хід розв’язання."
+    },
+    "coordinate-plane": {
+      "Coordinate plane": "Координатна площина",
+      "Plot points, draw lines and read them together. Delete the example when you start.": "Позначайте точки, будуйте прямі й розбирайте їх разом. Приклад можна видалити.",
+      "A (3, 5)": "A (3; 5)",
+      "B (-4, -2)": "B (-4; -2)",
+      "Try it": "Спробуйте",
+      "1)  Plot C (-6, 3) and D (4, -5)": "1)  Позначте C (-6; 3) і D (4; -5)",
+      "2)  Draw the line y = 2x - 1": "2)  Побудуйте пряму y = 2x - 1",
+      "3)  Where does it cross y = x + 2?": "3)  Де вона перетинає y = x + 2?",
+      "Work it out here": "Місце для розв'язку"
+    },
+    "number-line": {
+      "Number line and fractions": "Числова пряма і дроби",
+      "Jump along the line, then slide the bars next to each other to compare fractions.": "Крокуйте по прямій і ставте смужки поруч, щоб порівнювати дроби.",
+      "Which is bigger, 2/3 or 3/4? Slide the bars to show it.": "Що більше, 2/3 чи 3/4? Покажіть на смужках."
+    },
+    "vocabulary-lesson": {
+      "Vocabulary lesson": "Урок нових слів",
+      "Five new words. Fill in the meanings together, then the student writes the last column.": "П'ять нових слів. Значення заповнюємо разом, останній стовпець пише учень.",
+      "Word": "Слово",
+      "Meaning": "Значення",
+      "wanting to know more": "допитливий",
+      "Example": "Приклад",
+      "Your sentence": "Своє речення",
+      "Review: cover the meanings and say each word in a new sentence": "Повторення: закрийте значення і складіть з кожним словом нове речення"
+    },
+    "frayer-model": {
+      "Frayer model": "Модель Фреєр",
+      "One word or idea in the middle, four ways to understand it.": "Слово або поняття в центрі та чотири способи його зрозуміти.",
+      "Definition": "Визначення",
+      "A flat shape with three\nstraight sides": "Плоска фігура з трьома\nпрямими сторонами",
+      "Characteristics": "Ознаки",
+      "3 sides and 3 corners\nThe angles add up to 180°": "3 сторони і 3 кути\nСума кутів дорівнює 180°",
+      "Examples": "Приклади",
+      "A slice of pizza\nA road sign\nA sail": "Шматок піци\nДорожній знак\nВітрило",
+      "Non-examples": "Контрприклади",
+      "A square\nA circle\nA cube": "Квадрат\nКруг\nКуб",
+      "Triangle": "Трикутник"
+    },
+    "kwl-chart": {
+      "KWL chart": "Таблиця ЗХД",
+      "Fill in K and W before the lesson. Come back to L at the end.": "Заповніть З і Х до уроку. До стовпця Д поверніться наприкінці.",
+      "Topic: the water cycle": "Тема: кругообіг води",
+      "K\nWhat I know": "З\nЩо я знаю",
+      "Rain comes from clouds": "Дощ іде з хмар",
+      "Water can turn into steam": "Вода може перетворюватися на пару",
+      "W\nWhat I want to know": "Х\nЩо хочу дізнатися",
+      "Why is the sea salty?": "Чому море солоне?",
+      "Where does the rain go?": "Куди дівається дощова вода?",
+      "L\nWhat I learned": "Д\nЩо я дізнався",
+      "Fill this in at the end": "Це заповнюємо наприкінці"
+    },
+    "cornell-notes": {
+      "Cornell notes": "Конспект за Корнеллом",
+      "Notes on the right, questions on the left, a short summary at the bottom.": "Праворуч записи, ліворуч запитання, внизу короткий підсумок.",
+      "Topic:": "Тема:",
+      "Date:": "Дата:",
+      "Cues and questions": "Ключові слова і запитання",
+      "What is the main idea?\nKey words\nQuestions to test yourself": "У чому головна думка?\nКлючові слова\nЗапитання для самоперевірки",
+      "Notes": "Записи",
+      "Write short notes during the lesson.\nUse your own words, sketches and arrows.": "Робіть короткі записи на уроці.\nПишіть своїми словами, малюйте схеми і стрілки.",
+      "Summary": "Підсумок",
+      "After the lesson: two or three sentences that sum it up.": "Після уроку: два або три речення про найголовніше."
+    },
+    "lesson-plan": {
+      "Lesson plan": "План уроку",
+      "A 50-minute lesson in five steps. Change the minutes and the steps to fit yours.": "Урок на 50 хвилин у п'ять етапів. Змінюйте час і етапи під свій урок.",
+      "Goal\nAdd fractions with the\nsame denominator": "Мета\nДодавати дроби з\nоднаковим знаменником",
+      "Materials\nFraction bars\nWorksheet": "Матеріали\nСмужки дробів\nРобочий аркуш",
+      "Homework\nPage 42, questions 1 to 6": "Домашнє завдання\nСтор. 42, завдання з 1 по 6",
+      "5 min": "5 хв",
+      "15 min": "15 хв",
+      "10 min": "10 хв",
+      "Warm-up": "Розминка",
+      "Quick quiz on the last lesson": "Коротке опитування за минулим уроком",
+      "New idea": "Нова тема",
+      "Show two examples on the board": "Показати два приклади на дошці",
+      "Practice together": "Розв'язуємо разом",
+      "Solve three problems as a class": "Розв'язати три задачі всім класом",
+      "On your own": "Самостійно",
+      "Everyone solves two alone": "Кожен розв'язує дві задачі сам",
+      "Wrap-up": "Підсумок уроку",
+      "One thing you learned today": "Що нового ви дізналися сьогодні"
+    },
+    "study-planner": {
+      "Weekly study plan": "План навчання на тиждень",
+      "Pick what to study each day and delete a card when it's done.": "Вирішіть, що вчити кожного дня, і видаляйте картку, коли справу зроблено.",
+      "Monday": "Понеділок",
+      "Tuesday": "Вівторок",
+      "Wednesday": "Середа",
+      "Thursday": "Четвер",
+      "Friday": "П'ятниця",
+      "Saturday": "Субота",
+      "Sunday": "Неділя",
+      "Maths\nChapter 3": "Математика\nРозділ 3",
+      "English\n20 new words": "Англійська\n20 нових слів",
+      "Science\nLab report": "Фізика\nЛабораторна",
+      "Maths\nPractice test": "Математика\nПробний тест",
+      "History\nPages 40 to 55": "Історія\nРозділи 4 і 5",
+      "Review the week": "Повторити тиждень",
+      "Rest": "Відпочинок",
+      "This week's goal\nFinish chapter 3 and learn 20 words": "Мета тижня\nЗакінчити розділ 3 і вивчити 20 слів",
+      "Tests and deadlines\nMaths test on Friday": "Контрольні й терміни\nКонтрольна з математики в п'ятницю"
     }
   },
   "library": "Бібліотека",

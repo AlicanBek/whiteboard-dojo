@@ -312,12 +312,242 @@ def class_answers():
     return b.out()
 
 
+LIGHT = "#ced4da"
+
+
+def _lock(*els):
+    """Background pieces people draw over shouldn't move when a pen or finger touches them."""
+    for el in els:
+        el["locked"] = True
+
+
+def _num(b, cx, y, label, size=16, color=GREY):
+    """A short number roughly centred on cx (text has no anchor, so estimate its width)."""
+    width = sum(0.36 if ch in "-/" else 0.58 for ch in label) * size
+    return b.text(cx - width / 2, y, label, size, color)
+
+
+def _head(b, title, hint):
+    b.text(0, 0, title, 36)
+    b.text(0, 52, hint, 18, GREY)
+
+
+def coordinate_plane():
+    b = Builder()
+    _head(b, "Coordinate plane", "Plot points, draw lines and read them together. Delete the example when you start.")
+    u, n = 30, 10
+    ox, oy = 40 + n * u, 130 + n * u  # the origin
+    px = lambda x: ox + x * u
+    py = lambda y: oy - y * u
+    for i in range(-n, n + 1):
+        if i == 0:
+            continue
+        _lock(b.line(px(i), py(-n), px(i), py(n), color=LIGHT, width=1), b.line(px(-n), py(i), px(n), py(i), color=LIGHT, width=1))
+    xa = b.line(px(-n) - 14, oy, px(n) + 22, oy, color=INK, width=2, kind="arrow")
+    ya = b.line(ox, py(-n) + 14, ox, py(n) - 22, color=INK, width=2, kind="arrow")
+    xa["endArrowhead"] = ya["endArrowhead"] = "triangle"
+    _lock(xa, ya, b.text(px(n) + 30, oy - 13, "x", 20), b.text(ox - 6, py(n) - 54, "y", 20))
+    for i in range(-n, n + 1, 2):
+        if i == 0:
+            continue
+        _lock(_num(b, px(i), oy + 6, str(i), 14), _num(b, ox - 16, py(i) - 9, str(i), 14))
+    _lock(_num(b, ox - 12, oy + 6, "0", 14))
+    # The example: a line and two points on it.
+    blue, red = PALETTE["step"][1], PALETTE["brand"][1]
+    b.line(px(-9), py(-7), px(8), py(10), color=blue, width=2)
+    b.text(px(1.6), py(9.7), "y = x + 2", 20, blue)
+    for name, x, y in [("A", 3, 5), ("B", -4, -2)]:
+        b.shape("ellipse", px(x), py(y), 14, 14, "", "brand")
+        b.text(px(x) + 14, py(y) - 2, f"{name} ({x}, {y})", 18, red)
+    # Right: tasks and room to work.
+    left, w = 720, 580
+    b.shape("rectangle", left + w / 2, 240, w, 220, color="ask", fill=False)
+    b.text(left + 24, 148, "Try it", 24)
+    for i, task in enumerate(["Plot C (-6, 3) and D (4, -5)", "Draw the line y = 2x - 1", "Where does it cross y = x + 2?"]):
+        b.text(left + 24, 200 + i * 44, f"{i + 1})  {task}", 20)
+    b.shape("rectangle", left + w / 2, 550, w, 360, color="done", fill=False)
+    b.text(left + 24, 388, "Work it out here", 24)
+    return b.out()
+
+
+def number_line():
+    b = Builder()
+    _head(b, "Number line and fractions", "Jump along the line, then slide the bars next to each other to compare fractions.")
+    u, x0, y = 60, 50, 210
+    px = lambda v: x0 + (v + 10) * u
+    axis = b.line(px(-10) - 30, y, px(10) + 30, y, color=INK, width=2, kind="arrow")
+    axis["endArrowhead"] = axis["startArrowhead"] = "triangle"
+    _lock(axis)
+    for v in range(-10, 11):
+        big = v % 5 == 0
+        _lock(b.line(px(v), y - (14 if big else 9), px(v), y + (14 if big else 9), color=INK, width=2 if big else 1))
+        _lock(_num(b, px(v) - (3 if v < 0 else 0), y + 22, str(v), 18, INK if big else GREY))
+    blue = PALETTE["step"][1]
+    jump = b.line(px(2), y - 44, px(7), y - 44, color=blue, width=2, kind="arrow")
+    jump["endArrowhead"] = "triangle"
+    b.text(px(3.6), y - 82, "2 + 5 = 7", 20, blue)
+    # Fraction wall: every bar is a loose piece.
+    top, h, total = 330, 54, 1200
+    for r, (parts, color) in enumerate([(1, "brand"), (2, "step"), (3, "ask"), (4, "done"), (6, "idea"), (8, "muted")]):
+        w = total / parts
+        for i in range(parts):
+            b.shape("rectangle", x0 + i * w + w / 2, top + r * (h + 8) + h / 2, w - 6, h, "1" if parts == 1 else f"1/{parts}", color, size=20)
+    b.shape("rectangle", x0 + total / 2, top + 6 * (h + 8) + 50, total, 70, "Which is bigger, 2/3 or 3/4? Slide the bars to show it.", "muted", size=20, fill=False)
+    return b.out()
+
+
+def vocabulary_lesson():
+    b = Builder()
+    _head(b, "Vocabulary lesson", "Five new words. Fill in the meanings together, then the student writes the last column.")
+    cols = [("Word", 220), ("Meaning", 320), ("Example", 380), ("Your sentence", 380)]
+    rows = [
+        ("curious", "wanting to know more", "She is curious about space."),
+        ("borrow", "", "Can I borrow your pen?"),
+        ("journey", "", "The journey took two days."),
+        ("improve", "", ""),
+        ("weather", "", ""),
+    ]
+    top, hh, rh = 110, 56, 92
+    x = 0
+    for c, (name, w) in enumerate(cols):
+        b.shape("rectangle", x + w / 2, top + hh / 2, w, hh, name, "done" if c == 3 else "step", size=20, rounded=False)
+        for r, row in enumerate(rows):
+            cy = top + hh + r * rh + rh / 2
+            text = row[c] if c < 3 else ""
+            b.shape("rectangle", x + w / 2, cy, w, rh, text, "brand" if c == 0 else "muted", size=24 if c == 0 else 18, rounded=False, fill=c == 0, stroke_width=1)
+        x += w
+    b.shape("rectangle", 650, top + hh + 5 * rh + 65, 1300, 80, "Review: cover the meanings and say each word in a new sentence", "idea", size=20)
+    return b.out()
+
+
+def frayer_model():
+    b = Builder()
+    _head(b, "Frayer model", "One word or idea in the middle, four ways to understand it.")
+    w, h, gap, top = 640, 290, 20, 110
+    boxes = [
+        ("Definition", "step", "A flat shape with three\nstraight sides"),
+        ("Characteristics", "idea", "3 sides and 3 corners\nThe angles add up to 180°"),
+        ("Examples", "done", "A slice of pizza\nA road sign\nA sail"),
+        ("Non-examples", "brand", "A square\nA circle\nA cube"),
+    ]
+    for i, (name, color, body) in enumerate(boxes):
+        col, row = i % 2, i // 2
+        x, y = col * (w + gap), top + row * (h + gap)
+        b.shape("rectangle", x + w / 2, y + h / 2, w, h, color=color, fill=False)
+        # Keep clear of the word in the middle.
+        tx = x + 28
+        ty = y + 24 if row == 0 else y + 80
+        b.text(tx, ty, name, 24, PALETTE[color][1])
+        b.text(tx, ty + 48, body, 20)
+    b.shape("ellipse", w + gap / 2, top + h + gap / 2, 280, 110, "Triangle", "ask", size=28)
+    return b.out()
+
+
+def kwl_chart():
+    b = Builder()
+    _head(b, "KWL chart", "Fill in K and W before the lesson. Come back to L at the end.")
+    b.shape("rectangle", 650, 150, 1300, 70, "Topic: the water cycle", "brand", size=26)
+    w, gap, top, hh, bh = 420, 20, 205, 90, 410
+    cols = [
+        ("K\nWhat I know", "step", ["Rain comes from clouds", "Water can turn into steam"]),
+        ("W\nWhat I want to know", "ask", ["Why is the sea salty?", "Where does the rain go?"]),
+        ("L\nWhat I learned", "done", []),
+    ]
+    for i, (name, color, notes) in enumerate(cols):
+        x = i * (w + gap)
+        b.shape("rectangle", x + w / 2, top + hh / 2, w, hh, name, color, size=22)
+        b.shape("rectangle", x + w / 2, top + hh + 10 + bh / 2, w, bh, color=color, fill=False)
+        for j, note in enumerate(notes):
+            b.shape("rectangle", x + 30 + 180 + j * 0, top + hh + 40 + 45 + j * 110, 360, 90, note, color, size=18, stroke_width=1)
+    b.text(2 * (w + gap) + 30, top + hh + 40, "Fill this in at the end", 18, GREY)
+    return b.out()
+
+
+def cornell_notes():
+    b = Builder()
+    _head(b, "Cornell notes", "Notes on the right, questions on the left, a short summary at the bottom.")
+    top = 110
+    b.shape("rectangle", 650, top + 30, 1300, 60, color="muted")
+    b.text(24, top + 17, "Topic:", 20)
+    b.text(900, top + 17, "Date:", 20)
+    lw, rw, h, y = 380, 900, 400, top + 80
+    b.shape("rectangle", lw / 2, y + h / 2, lw, h, color="idea", fill=False)
+    b.text(24, y + 18, "Cues and questions", 24, PALETTE["idea"][1])
+    b.text(24, y + 70, "What is the main idea?\nKey words\nQuestions to test yourself", 18, GREY)
+    b.shape("rectangle", lw + 20 + rw / 2, y + h / 2, rw, h, color="step", fill=False)
+    b.text(lw + 44, y + 18, "Notes", 24, PALETTE["step"][1])
+    b.text(lw + 44, y + 70, "Write short notes during the lesson.\nUse your own words, sketches and arrows.", 18, GREY)
+    sy = y + h + 20
+    b.shape("rectangle", 650, sy + 65, 1300, 130, color="done", fill=False)
+    b.text(24, sy + 18, "Summary", 24, PALETTE["done"][1])
+    b.text(24, sy + 66, "After the lesson: two or three sentences that sum it up.", 18, GREY)
+    return b.out()
+
+
+def lesson_plan():
+    b = Builder()
+    _head(b, "Lesson plan", "A 50-minute lesson in five steps. Change the minutes and the steps to fit yours.")
+    top = 110
+    for i, (text, color) in enumerate([
+        ("Goal\nAdd fractions with the\nsame denominator", "brand"),
+        ("Materials\nFraction bars\nWorksheet", "muted"),
+        ("Homework\nPage 42, questions 1 to 6", "idea"),
+    ]):
+        b.shape("rectangle", i * 440 + 210, top + 60, 420, 120, text, color, size=20)
+    steps = [
+        ("5 min", "Warm-up", "Quick quiz on the last lesson", "ask"),
+        ("15 min", "New idea", "Show two examples on the board", "brand"),
+        ("15 min", "Practice together", "Solve three problems as a class", "step"),
+        ("10 min", "On your own", "Everyone solves two alone", "done"),
+        ("5 min", "Wrap-up", "One thing you learned today", "idea"),
+    ]
+    rh, gap, y0 = 82, 12, top + 145
+    for i, (mins, name, what, color) in enumerate(steps):
+        cy = y0 + i * (rh + gap) + rh / 2
+        b.shape("rectangle", 70, cy, 140, rh, mins, "muted", size=22)
+        b.shape("rectangle", 320, cy, 320, rh, name, color, size=22)
+        b.shape("rectangle", 900, cy, 800, rh, what, color, size=20, fill=False)
+    return b.out()
+
+
+def study_planner():
+    b = Builder()
+    _head(b, "Weekly study plan", "Pick what to study each day and delete a card when it's done.")
+    days = [
+        ("Monday", "step", "Maths\nChapter 3"),
+        ("Tuesday", "idea", "English\n20 new words"),
+        ("Wednesday", "ask", "Science\nLab report"),
+        ("Thursday", "step", "Maths\nPractice test"),
+        ("Friday", "done", "History\nPages 40 to 55"),
+        ("Saturday", "muted", "Review the week"),
+        ("Sunday", "muted", "Rest"),
+    ]
+    w, gap, top, hh, bh = 176, 11, 110, 54, 330
+    for i, (day, color, task) in enumerate(days):
+        cx = i * (w + gap) + w / 2
+        b.shape("rectangle", cx, top + hh / 2, w, hh, day, color, size=18)
+        b.shape("rectangle", cx, top + hh + 8 + bh / 2, w, bh, color=color, fill=False)
+        b.shape("rectangle", cx, top + hh + 8 + 14 + 36, w - 20, 72, task, color, size=17, stroke_width=1)
+    y = top + hh + 8 + bh + 20
+    b.shape("rectangle", 320, y + 55, 640, 110, "This week's goal\nFinish chapter 3 and learn 20 words", "brand", size=20)
+    b.shape("rectangle", 979, y + 55, 640, 110, "Tests and deadlines\nMaths test on Friday", "ask", size=20)
+    return b.out()
+
+
 NEW_GROUPS = [
     {
         "group": "Teaching",
         "items": [
             {"slug": "tutoring-lesson", "title": "Tutoring session", "description": "A goal, a worked example and space for the student to try.", "skeleton": tutoring_lesson()},
             {"slug": "class-answers", "title": "Class answer board", "description": "One question and 30 numbered boxes, one per student.", "skeleton": class_answers()},
+            {"slug": "coordinate-plane", "title": "Coordinate plane", "description": "A grid from -10 to 10 that stays put while you plot points and lines.", "skeleton": coordinate_plane()},
+            {"slug": "number-line", "title": "Number line and fractions", "description": "A number line from -10 to 10 and fraction bars you can slide around.", "skeleton": number_line()},
+            {"slug": "vocabulary-lesson", "title": "Vocabulary lesson", "description": "Five words with meaning, example and a sentence from the student.", "skeleton": vocabulary_lesson()},
+            {"slug": "frayer-model", "title": "Frayer model", "description": "Definition, characteristics, examples and non-examples of one idea.", "skeleton": frayer_model()},
+            {"slug": "kwl-chart", "title": "KWL chart", "description": "What we know, what we want to know and what we learned.", "skeleton": kwl_chart()},
+            {"slug": "cornell-notes", "title": "Cornell notes", "description": "Cues on the left, notes on the right, a summary at the bottom.", "skeleton": cornell_notes()},
+            {"slug": "lesson-plan", "title": "Lesson plan", "description": "Goal, materials and a 50-minute lesson in five timed steps.", "skeleton": lesson_plan()},
+            {"slug": "study-planner", "title": "Weekly study plan", "description": "Seven days, one card per study session, goals and deadlines below.", "skeleton": study_planner()},
         ],
     },
     {
@@ -345,5 +575,7 @@ groups = [g for g in groups if g["group"] not in names]
 # Put the new groups right after "Product and UX".
 at = next((i + 1 for i, g in enumerate(groups) if g["group"] == "Product and UX"), 1)
 groups[at:at] = NEW_GROUPS
+# Most people use the board for lessons (in-board survey, January 2027), so those come first.
+groups.sort(key=lambda g: g["group"] != "Teaching")
 TEMPLATES.write_text(json.dumps(groups, indent=2, ensure_ascii=False) + "\n")
 print("groups:", [g["group"] for g in groups])

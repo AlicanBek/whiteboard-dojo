@@ -224,6 +224,38 @@
     "dinner": [
       "今夜なに食べる？",
       "1日でいちばん難しい質問のための決定木。"
+    ],
+    "coordinate-plane": [
+      "座標平面",
+      "-10から10までの方眼。点や直線をかいても動きません。"
+    ],
+    "number-line": [
+      "数直線と分数",
+      "-10から10までの数直線と、動かせる分数バー。"
+    ],
+    "vocabulary-lesson": [
+      "単語レッスン",
+      "単語5つに、意味、例文、生徒が作る文。"
+    ],
+    "frayer-model": [
+      "フレイヤーモデル",
+      "1つの言葉について、定義、特徴、例、例ではないもの。"
+    ],
+    "kwl-chart": [
+      "KWLチャート",
+      "知っていること、知りたいこと、学んだこと。"
+    ],
+    "cornell-notes": [
+      "コーネル式ノート",
+      "左にキーワード、右にノート、下にまとめ。"
+    ],
+    "lesson-plan": [
+      "授業計画",
+      "目標、教材、50分の授業を5つのステップで。"
+    ],
+    "study-planner": [
+      "1週間の学習計画",
+      "7日分の枠に、勉強ごとのカード。下に目標と締め切り。"
     ]
   },
   "templateContent": {
@@ -245,6 +277,108 @@
       "Class answer board": "クラス解答ボード",
       "Find your number, write your name and answer inside your box.": "自分の番号の枠に、名前と答えを書きましょう。",
       "Question: what is 3/4 of 20? Show how you got there.": "問題：20 の 3/4 はいくつですか？考え方も書きましょう。"
+    },
+    "coordinate-plane": {
+      "Coordinate plane": "座標平面",
+      "Plot points, draw lines and read them together. Delete the example when you start.": "点を打ち、直線を引いて、一緒に読み取りましょう。始めるときは例を消してください。",
+      "Try it": "やってみよう",
+      "1)  Plot C (-6, 3) and D (4, -5)": "1)  C (-6, 3) と D (4, -5) を打つ",
+      "2)  Draw the line y = 2x - 1": "2)  直線 y = 2x - 1 を引く",
+      "3)  Where does it cross y = x + 2?": "3)  y = x + 2 との交点はどこ？",
+      "Work it out here": "ここで考えよう"
+    },
+    "number-line": {
+      "Number line and fractions": "数直線と分数",
+      "Jump along the line, then slide the bars next to each other to compare fractions.": "数直線の上を進んだり、バーを並べて分数を比べたりできます。",
+      "Which is bigger, 2/3 or 3/4? Slide the bars to show it.": "2/3 と 3/4、どちらが大きい？バーを動かして確かめよう。"
+    },
+    "vocabulary-lesson": {
+      "Vocabulary lesson": "単語レッスン",
+      "Five new words. Fill in the meanings together, then the student writes the last column.": "新しい単語を5つ。意味を一緒に書き入れ、最後の列は生徒が書きます。",
+      "Word": "単語",
+      "Meaning": "意味",
+      "wanting to know more": "好奇心が強い",
+      "Example": "例文",
+      "Your sentence": "自分の文",
+      "Review: cover the meanings and say each word in a new sentence": "復習: 意味をかくして、それぞれの単語で新しい文を言ってみよう"
+    },
+    "frayer-model": {
+      "Frayer model": "フレイヤーモデル",
+      "One word or idea in the middle, four ways to understand it.": "まん中に言葉や考えを1つ置き、4つの見方で理解します。",
+      "Definition": "定義",
+      "A flat shape with three\nstraight sides": "3本のまっすぐな辺で\nできた平らな図形",
+      "Characteristics": "特徴",
+      "3 sides and 3 corners\nThe angles add up to 180°": "辺が3本、角が3つ\n内角の和は180°",
+      "Examples": "例",
+      "A slice of pizza\nA road sign\nA sail": "ピザの1切れ\n道路標識\nヨットの帆",
+      "Non-examples": "例ではないもの",
+      "A square\nA circle\nA cube": "正方形\n円\n立方体",
+      "Triangle": "三角形"
+    },
+    "kwl-chart": {
+      "KWL chart": "KWLチャート",
+      "Fill in K and W before the lesson. Come back to L at the end.": "授業の前に K と W を書き、最後に L にもどります。",
+      "Topic: the water cycle": "テーマ: 水の循環",
+      "K\nWhat I know": "K\n知っていること",
+      "Rain comes from clouds": "雨は雲から降る",
+      "Water can turn into steam": "水は水蒸気になる",
+      "W\nWhat I want to know": "W\n知りたいこと",
+      "Why is the sea salty?": "海はなぜしょっぱい？",
+      "Where does the rain go?": "降った雨はどこへ行く？",
+      "L\nWhat I learned": "L\n学んだこと",
+      "Fill this in at the end": "ここは最後に書きます"
+    },
+    "cornell-notes": {
+      "Cornell notes": "コーネル式ノート",
+      "Notes on the right, questions on the left, a short summary at the bottom.": "右にノート、左に質問、下に短いまとめを書きます。",
+      "Topic:": "テーマ:",
+      "Date:": "日付:",
+      "Cues and questions": "キーワードと質問",
+      "What is the main idea?\nKey words\nQuestions to test yourself": "一番大事なことは？\nキーワード\n自分をテストする質問",
+      "Notes": "ノート",
+      "Write short notes during the lesson.\nUse your own words, sketches and arrows.": "授業中に短くメモを取ります。\n自分の言葉、図、矢印を使いましょう。",
+      "Summary": "まとめ",
+      "After the lesson: two or three sentences that sum it up.": "授業のあとで、2、3文で全体をまとめます。"
+    },
+    "lesson-plan": {
+      "Lesson plan": "授業計画",
+      "A 50-minute lesson in five steps. Change the minutes and the steps to fit yours.": "50分の授業を5つのステップで。時間と内容は自由に変えられます。",
+      "Goal\nAdd fractions with the\nsame denominator": "目標\n分母が同じ分数の\nたし算ができる",
+      "Materials\nFraction bars\nWorksheet": "教材\n分数バー\nワークシート",
+      "Homework\nPage 42, questions 1 to 6": "宿題\n42ページ、問1から問6",
+      "5 min": "5分",
+      "15 min": "15分",
+      "10 min": "10分",
+      "Warm-up": "ウォームアップ",
+      "Quick quiz on the last lesson": "前回の内容のミニクイズ",
+      "New idea": "新しい内容",
+      "Show two examples on the board": "ボードで例を2つ見せる",
+      "Practice together": "みんなで練習",
+      "Solve three problems as a class": "クラスで3問解く",
+      "On your own": "ひとりで練習",
+      "Everyone solves two alone": "各自で2問解く",
+      "Wrap-up": "ふり返り",
+      "One thing you learned today": "今日学んだことを1つ"
+    },
+    "study-planner": {
+      "Weekly study plan": "1週間の学習計画",
+      "Pick what to study each day and delete a card when it's done.": "毎日なにを勉強するか決めて、終わったらカードを消しましょう。",
+      "Monday": "月曜日",
+      "Tuesday": "火曜日",
+      "Wednesday": "水曜日",
+      "Thursday": "木曜日",
+      "Friday": "金曜日",
+      "Saturday": "土曜日",
+      "Sunday": "日曜日",
+      "Maths\nChapter 3": "数学\n第3章",
+      "English\n20 new words": "英語\n新しい単語20個",
+      "Science\nLab report": "理科\n実験レポート",
+      "Maths\nPractice test": "数学\n模擬テスト",
+      "History\nPages 40 to 55": "歴史\n40から55ページ",
+      "Review the week": "1週間の復習",
+      "Rest": "休み",
+      "This week's goal\nFinish chapter 3 and learn 20 words": "今週の目標\n第3章を終えて、単語を20個覚える",
+      "Tests and deadlines\nMaths test on Friday": "テストと締め切り\n金曜日に数学のテスト"
     }
   },
   "library": "ライブラリ",

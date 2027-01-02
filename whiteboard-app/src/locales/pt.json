@@ -224,6 +224,38 @@
     "dinner": [
       "O que vamos jantar hoje?",
       "Uma árvore de decisão para a pergunta mais difícil do dia."
+    ],
+    "coordinate-plane": [
+      "Plano cartesiano",
+      "Uma malha de -10 a 10 que fica parada enquanto você marca pontos e retas."
+    ],
+    "number-line": [
+      "Reta numérica e frações",
+      "Uma reta numérica de -10 a 10 e barras de frações que você pode mover."
+    ],
+    "vocabulary-lesson": [
+      "Aula de vocabulário",
+      "Cinco palavras com significado, exemplo e uma frase do aluno."
+    ],
+    "frayer-model": [
+      "Modelo Frayer",
+      "Definição, características, exemplos e não exemplos de uma ideia."
+    ],
+    "kwl-chart": [
+      "Quadro SQA",
+      "O que sabemos, o que queremos saber e o que aprendemos."
+    ],
+    "cornell-notes": [
+      "Anotações Cornell",
+      "Pistas à esquerda, anotações à direita e um resumo embaixo."
+    ],
+    "lesson-plan": [
+      "Plano de aula",
+      "Objetivo, materiais e uma aula de 50 minutos em cinco etapas."
+    ],
+    "study-planner": [
+      "Plano de estudos semanal",
+      "Sete dias, um cartão por sessão de estudo, com metas e prazos embaixo."
     ]
   },
   "templateContent": {
@@ -245,6 +277,105 @@
       "Class answer board": "Quadro de respostas da turma",
       "Find your number, write your name and answer inside your box.": "Encontre seu número e escreva seu nome e sua resposta no seu espaço.",
       "Question: what is 3/4 of 20? Show how you got there.": "Pergunta: quanto é 3/4 de 20? Mostre como você chegou lá."
+    },
+    "coordinate-plane": {
+      "Coordinate plane": "Plano cartesiano",
+      "Plot points, draw lines and read them together. Delete the example when you start.": "Marque pontos, trace retas e leia tudo em conjunto. Apague o exemplo ao começar.",
+      "Try it": "Sua vez",
+      "1)  Plot C (-6, 3) and D (4, -5)": "1)  Marque C (-6, 3) e D (4, -5)",
+      "2)  Draw the line y = 2x - 1": "2)  Trace a reta y = 2x - 1",
+      "3)  Where does it cross y = x + 2?": "3)  Onde ela cruza y = x + 2?",
+      "Work it out here": "Resolva aqui"
+    },
+    "number-line": {
+      "Number line and fractions": "Reta numérica e frações",
+      "Jump along the line, then slide the bars next to each other to compare fractions.": "Salte pela reta e coloque as barras lado a lado para comparar frações.",
+      "Which is bigger, 2/3 or 3/4? Slide the bars to show it.": "Qual é maior, 2/3 ou 3/4? Mostre com as barras."
+    },
+    "vocabulary-lesson": {
+      "Vocabulary lesson": "Aula de vocabulário",
+      "Five new words. Fill in the meanings together, then the student writes the last column.": "Cinco palavras novas. Preencham os significados juntos; a última coluna é do aluno.",
+      "Word": "Palavra",
+      "Meaning": "Significado",
+      "wanting to know more": "curioso, com vontade de saber",
+      "Example": "Exemplo",
+      "Your sentence": "Sua frase",
+      "Review: cover the meanings and say each word in a new sentence": "Revisão: cubra os significados e diga cada palavra em uma frase nova"
+    },
+    "frayer-model": {
+      "Frayer model": "Modelo Frayer",
+      "One word or idea in the middle, four ways to understand it.": "Uma palavra ou ideia no centro e quatro jeitos de entender.",
+      "Definition": "Definição",
+      "A flat shape with three\nstraight sides": "Uma figura plana com três\nlados retos",
+      "Characteristics": "Características",
+      "3 sides and 3 corners\nThe angles add up to 180°": "3 lados e 3 vértices\nOs ângulos somam 180°",
+      "Examples": "Exemplos",
+      "A slice of pizza\nA road sign\nA sail": "Uma fatia de pizza\nUma placa de trânsito\nUma vela de barco",
+      "Non-examples": "Não exemplos",
+      "A square\nA circle\nA cube": "Um quadrado\nUm círculo\nUm cubo",
+      "Triangle": "Triângulo"
+    },
+    "kwl-chart": {
+      "KWL chart": "Quadro SQA",
+      "Fill in K and W before the lesson. Come back to L at the end.": "Preencha S e Q antes da aula. Volte ao A no final.",
+      "Topic: the water cycle": "Tema: o ciclo da água",
+      "K\nWhat I know": "S\nO que eu sei",
+      "Rain comes from clouds": "A chuva vem das nuvens",
+      "Water can turn into steam": "A água pode virar vapor",
+      "W\nWhat I want to know": "Q\nO que eu quero saber",
+      "Why is the sea salty?": "Por que o mar é salgado?",
+      "Where does the rain go?": "Para onde vai a chuva?",
+      "L\nWhat I learned": "A\nO que eu aprendi",
+      "Fill this in at the end": "Preencha isto no final"
+    },
+    "cornell-notes": {
+      "Cornell notes": "Anotações Cornell",
+      "Notes on the right, questions on the left, a short summary at the bottom.": "Anotações à direita, perguntas à esquerda e um resumo curto embaixo.",
+      "Topic:": "Tema:",
+      "Date:": "Data:",
+      "Cues and questions": "Pistas e perguntas",
+      "What is the main idea?\nKey words\nQuestions to test yourself": "Qual é a ideia principal?\nPalavras-chave\nPerguntas para se testar",
+      "Notes": "Anotações",
+      "Write short notes during the lesson.\nUse your own words, sketches and arrows.": "Faça anotações curtas durante a aula.\nUse suas palavras, desenhos e setas.",
+      "Summary": "Resumo",
+      "After the lesson: two or three sentences that sum it up.": "Depois da aula: duas ou três frases que resumem tudo."
+    },
+    "lesson-plan": {
+      "Lesson plan": "Plano de aula",
+      "A 50-minute lesson in five steps. Change the minutes and the steps to fit yours.": "Uma aula de 50 minutos em cinco etapas. Ajuste os minutos e as etapas à sua aula.",
+      "Goal\nAdd fractions with the\nsame denominator": "Objetivo\nSomar frações com o\nmesmo denominador",
+      "Materials\nFraction bars\nWorksheet": "Materiais\nBarras de frações\nFolha de exercícios",
+      "Homework\nPage 42, questions 1 to 6": "Lição de casa\nPágina 42, exercícios 1 a 6",
+      "Warm-up": "Aquecimento",
+      "Quick quiz on the last lesson": "Quiz rápido sobre a última aula",
+      "New idea": "Ideia nova",
+      "Show two examples on the board": "Mostrar dois exemplos no quadro",
+      "Practice together": "Prática em grupo",
+      "Solve three problems as a class": "Resolver três problemas com a turma",
+      "On your own": "Por conta própria",
+      "Everyone solves two alone": "Cada um resolve dois sozinho",
+      "Wrap-up": "Fechamento",
+      "One thing you learned today": "Uma coisa que você aprendeu hoje"
+    },
+    "study-planner": {
+      "Weekly study plan": "Plano de estudos semanal",
+      "Pick what to study each day and delete a card when it's done.": "Escolha o que estudar em cada dia e apague o cartão quando terminar.",
+      "Monday": "Segunda",
+      "Tuesday": "Terça",
+      "Wednesday": "Quarta",
+      "Thursday": "Quinta",
+      "Friday": "Sexta",
+      "Saturday": "Sábado",
+      "Sunday": "Domingo",
+      "Maths\nChapter 3": "Matemática\nCapítulo 3",
+      "English\n20 new words": "Inglês\n20 palavras",
+      "Science\nLab report": "Ciências\nRelatório",
+      "Maths\nPractice test": "Matemática\nSimulado",
+      "History\nPages 40 to 55": "História\nPáginas 40 a 55",
+      "Review the week": "Revisar a semana",
+      "Rest": "Descanso",
+      "This week's goal\nFinish chapter 3 and learn 20 words": "Meta da semana\nTerminar o capítulo 3 e aprender 20 palavras",
+      "Tests and deadlines\nMaths test on Friday": "Provas e prazos\nProva de matemática na sexta"
     }
   },
   "library": "Biblioteca",

@@ -64,7 +64,7 @@ Claude Code: claude mcp add --transport http whiteboard-dojo https://mcp.whitebo
 - [Free flowchart maker](https://www.whiteboarddojo.com/docs/free-flowchart-maker): draw flowcharts by hand or have AI draft them
 - [Mermaid live editor](https://www.whiteboarddojo.com/mermaid/): write Mermaid, preview it live, open it on the board as editable shapes
 - [Write on a PDF](https://www.whiteboarddojo.com/docs/annotate-pdf-online): add up to 30 PDF pages at a time and write on them, alone or live with others, without uploading the file
-- [All templates](https://www.whiteboarddojo.com/templates/): 22 editable whiteboard templates
+- [All templates](https://www.whiteboarddojo.com/templates/): 30 editable whiteboard templates, ten of them for lessons (coordinate plane, number line and fractions, vocabulary lesson, Frayer model, KWL chart, Cornell notes, lesson plan, weekly study plan, tutoring session, class answer board). Any of them opens with https://www.whiteboarddojo.com/whiteboard/#template=<slug>, for example #template=coordinate-plane or #template=kwl-chart
 - [Free Kanban Board Template](https://www.whiteboarddojo.com/templates/kanban-board)
 - [Free Customer Journey Map Template](https://www.whiteboarddojo.com/templates/customer-journey-map)
 - [Free Sprint Retrospective Template](https://www.whiteboarddojo.com/templates/sprint-retrospective)
