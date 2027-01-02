@@ -1032,6 +1032,15 @@ export default function App() {
               <WelcomeScreen.Center.MenuItem onSelect={() => setTemplatesOpen(true)} icon={<TemplateIcon />}>
                 {t("startFromTemplate")}
               </WelcomeScreen.Center.MenuItem>
+              <WelcomeScreen.Center.MenuItem
+                onSelect={() => {
+                  setLiveDialog(true);
+                  track("welcome_invite");
+                }}
+                icon={<PeopleIcon />}
+              >
+                {t("inviteOthers")}
+              </WelcomeScreen.Center.MenuItem>
               <WelcomeScreen.Center.MenuItem onSelect={() => pdfInput.current?.click()} icon={<PdfIcon />}>
                 {t("writeOnPdf")}
               </WelcomeScreen.Center.MenuItem>
