@@ -19,13 +19,17 @@ const PURPOSES = {
 };
 const MAX_BODY_CHARS = 5000;
 const MAX_MESSAGE_CHARS = 1000;
-const MAX_ANSWERS_PER_DAY = 1000;
-const MAX_MAILS_PER_DAY = 30; // anything past this still shows up in the Monday summary
+const MAX_ANSWERS_PER_DAY = 300; // a busy day so far is about ten
+const MAX_MAILS_PER_DAY = 20; // anything past this still shows up in the Monday summary
 const KEEP_MESSAGES_DAYS = 365;
 const FROM = "survey@whiteboarddojo.com";
 const DAY_MS = 86_400_000;
 
 const daysAgo = (days) => new Date(Date.now() - days * DAY_MS).toISOString();
+
+// Once a day is full, remember it here so a flood is turned away without asking the
+// database again. Lives only as long as this copy of the Worker does.
+let fullDay = "";
 
 export default {
   async fetch(request, env, ctx) {
@@ -47,10 +51,14 @@ export default {
     if (!answer) return reply(400);
 
     const today = new Date().toISOString().slice(0, 10);
+    if (fullDay === today) return reply(429);
     const { answers, messages } = await env.DB.prepare(
       "SELECT COUNT(*) AS answers, COUNT(message) AS messages FROM answers WHERE created_at >= ?",
     ).bind(today).first();
-    if (answers >= MAX_ANSWERS_PER_DAY) return reply(429);
+    if (answers >= MAX_ANSWERS_PER_DAY) {
+      fullDay = today;
+      return reply(429);
+    }
 
     // The choice arrives first and the message, if any, a bit later with the same id.
     // A message is only ever added once, so one answer can't send more than one mail.

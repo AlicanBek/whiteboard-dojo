@@ -80,12 +80,15 @@ export class Room {
   }
 
   webSocketMessage(ws, message) {
-    // Only encrypted binary payloads are relayed; the server's own events are text.
-    if (typeof message === "string") return;
+    // Only encrypted binary payloads are relayed; the server's own events are text. The board
+    // never sends text, so a socket that does is not the board: drop it before it can keep
+    // waking the room for free.
+    if (typeof message === "string") return ws.close(1003, "Binary only");
     const size = message.byteLength;
     if (size > MAX_MESSAGE_BYTES) return ws.close(1009, "Message too large");
 
     const info = ws.deserializeAttachment();
+    if (!info) return ws.close(1011, "No session");
     const now = Date.now();
     if (now - info.windowStart > RATE_WINDOW_MS) {
       info.windowStart = now;

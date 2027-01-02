@@ -7,3 +7,11 @@ Thumbs.db
 
 # Whiteboard app build deps
 node_modules/
+
+# Secrets and local state of the Workers: never in a public repo
+.dev.vars
+.dev.vars.*
+.wrangler/
+.env.local
+.env.*.local
+*.pem

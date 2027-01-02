@@ -12,6 +12,28 @@ const useOutDir = {
   configResolved(config) { outDir = config.build.outDir; },
 };
 
+// The board reads things other people made: shared links, what others draw in a live session,
+// imported files. This tells the browser to run scripts only from this site and the two
+// analytics hosts, and never a script written into the page, so a hole in any of that can't
+// turn into code running on someone's boards. Build only: the dev server needs inline scripts.
+// 'unsafe-eval' stays because Excalidraw's font code (used when saving an SVG) builds
+// functions at run time; without it the saved file loses its embedded fonts.
+const CSP = [
+  "script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+].join("; ");
+const contentSecurityPolicy = {
+  name: "content-security-policy",
+  apply: "build",
+  transformIndexHtml(html) {
+    if (/<script(?![^>]*\b(src|type="application\/ld\+json"))[^>]*>/.test(html)) {
+      throw new Error("index.html has an inline script, which the Content-Security-Policy would block");
+    }
+    return html.replace("<head>", `<head>\n    <meta http-equiv="Content-Security-Policy" content="${CSP}">`);
+  },
+};
+
 // Self-host Excalidraw's fonts next to the page instead of pulling them from a CDN.
 const copyExcalidrawFonts = {
   name: "copy-excalidraw-fonts",
@@ -174,7 +196,7 @@ const patchExcalidraw = {
 
 export default defineConfig({
   base: "./",
-  plugins: [react(), patchExcalidraw, useOutDir, copyExcalidrawFonts, copyPdfFiles, writeServiceWorker],
+  plugins: [react(), contentSecurityPolicy, patchExcalidraw, useOutDir, copyExcalidrawFonts, copyPdfFiles, writeServiceWorker],
   define: { "process.env.IS_PREACT": JSON.stringify("false") },
   // Schools keep iPads for a long time: iPadOS 15 is the last one for many of them.
   build: { outDir, emptyOutDir: true, target: ["es2021", "safari15", "chrome100", "firefox100"] },
