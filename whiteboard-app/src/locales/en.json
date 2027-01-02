@@ -99,6 +99,7 @@
   "statusClosed": "Disconnected",
   "statusFull": "This session is full. Up to 30 people can join one session.",
   "statusWaiting": "Connected. Waiting for others to join.",
+  "liveAlone": "Nobody else is here right now. Ask the person who sent you this link to open the board again.",
   "statusPeople": "Connected. {count} people are here.",
   "templatesIntro": "Each one opens as a new board. Every box and arrow can be moved, renamed or deleted.",
   "challenge": "Challenge",

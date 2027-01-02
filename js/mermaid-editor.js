@@ -83,8 +83,19 @@
         status.classList.toggle("is-error", !!isError);
     }
 
+    // The board can only draw code that parses, so the two board buttons wait for that.
+    var canOpen = true;
+
+    function setCanOpen(ok) {
+        canOpen = ok;
+        openBtn.classList.toggle("is-disabled", !ok);
+        if (ok) openBtn.removeAttribute("aria-disabled"); else openBtn.setAttribute("aria-disabled", "true");
+        copyBtn.disabled = !ok;
+        updateLink();
+    }
+
     function updateLink() {
-        openBtn.href = boardHref(code.value);
+        if (canOpen) openBtn.href = boardHref(code.value); else openBtn.removeAttribute("href");
     }
 
     async function render() {
@@ -95,8 +106,10 @@
             preview.innerHTML = '<p class="mm-hint">Type some Mermaid code to see it here.</p>';
             lastSvg = "";
             setStatus("");
+            setCanOpen(false);
             return;
         }
+        if (!window.mermaid) { setCanOpen(true); return; }
         var id = "mm-render-" + (++seq);
         var mine = seq;
         try {
@@ -106,8 +119,10 @@
             preview.innerHTML = out.svg;
             lastSvg = out.svg;
             setStatus("");
+            setCanOpen(true);
         } catch (err) {
             if (mine !== seq) return;
+            setCanOpen(false);
             var leftover = document.getElementById("d" + id) || document.getElementById(id);
             if (leftover) leftover.remove();
             var msg = (err && (err.message || err.str)) ? String(err.message || err.str) : "Mermaid couldn't read this code.";
@@ -122,12 +137,14 @@
 
     function openInNewTab(e) {
         e.preventDefault();
+        if (!canOpen) return;
         track("mermaid_open_board", { diagram: titleFor(code.value) });
         var w = window.open(openBtn.href, "_blank", "noopener");
         if (!w) window.location.href = openBtn.href;
     }
 
     async function copyLink() {
+        if (!canOpen) return;
         var url = new URL(boardHref(code.value), window.location.href).href;
         try {
             await navigator.clipboard.writeText(url);

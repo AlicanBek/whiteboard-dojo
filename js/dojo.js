@@ -227,6 +227,8 @@ goToWhiteboardBtn.addEventListener('click', () => {
             toHelp: currentChallenge.toHelp,
             timer: currentTimerValue.toString()
         });
+        // A clock that is already running keeps running on the board.
+        if (isTimerRunning) challengeParams.set('running', '1');
         window.location.href = `../whiteboard/?challenge=${encodeURIComponent(challengeParams.toString())}`;
     } else {
         // No challenge generated - navigate to whiteboard without challenge

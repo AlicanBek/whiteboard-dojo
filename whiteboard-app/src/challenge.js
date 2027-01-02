@@ -2,7 +2,7 @@ import { convertToExcalidrawElements } from "@excalidraw/excalidraw";
 
 export const DEFAULT_TIMER_SECONDS = 15 * 60;
 
-// The Dojo page links here with ?challenge=<urlencoded design/for/toHelp/timer>.
+// The Dojo page links here with ?challenge=<urlencoded design/for/toHelp/timer/running>.
 export function readChallengeFromUrl() {
   const raw = new URLSearchParams(window.location.search).get("challenge");
   if (!raw) return null;
@@ -17,6 +17,7 @@ export function readChallengeFromUrl() {
     for: forValue,
     toHelp,
     timer: Number.isFinite(timer) && timer > 0 ? timer : DEFAULT_TIMER_SECONDS,
+    running: data.get("running") === "1",
   };
 }
 

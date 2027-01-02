@@ -99,6 +99,7 @@
   "statusClosed": "Desconectado",
   "statusFull": "Esta sessão está cheia. Até 30 pessoas podem participar.",
   "statusWaiting": "Conectado. Esperando outras pessoas entrarem.",
+  "liveAlone": "Não há mais ninguém aqui agora. Peça a quem enviou este link para abrir o quadro de novo.",
   "statusPeople": "Conectado. {count} pessoas estão aqui.",
   "templatesIntro": "Cada modelo abre como um novo quadro. Você pode mover, renomear ou apagar qualquer forma ou seta.",
   "challenge": "Desafio",

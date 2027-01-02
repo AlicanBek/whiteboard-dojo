@@ -58,7 +58,7 @@ import {
 } from "./i18n.js";
 import { installStrokeEraser } from "./eraser.js";
 import { installPalmGuard } from "./palm.js";
-import { DiceIcon, PdfIcon, PencilIcon, PeopleIcon, TemplateIcon, UploadIcon } from "./icons.jsx";
+import { DiceIcon, FolderIcon, PdfIcon, PencilIcon, PeopleIcon, TemplateIcon } from "./icons.jsx";
 import { paperForExport, showPaper, validPaper } from "./paper.js";
 import PaperPicker from "./PaperPicker.jsx";
 import { isPdf, pageElements } from "./pdf.js";
@@ -75,6 +75,7 @@ const SAVE_DELAY_MS = 600;
 const NAME_KEY = "wd-name";
 const BACKUP_TYPE = "whiteboard-dojo-backup";
 const LIVE_BOARDS_KEY = "wd-live-boards"; // room id -> board id, so rejoining reopens the same board
+const STARTED_ROOMS_KEY = "wd-live-started";
 // One person drawing nonstop has to stay under the relay's 30 messages a second.
 const SEND_DELAY_MS = 100;
 const POINTER_DELAY_MS = 66;
@@ -127,6 +128,15 @@ function readLiveBoards() {
 
 function rememberLiveBoard(roomId, boardId) {
   try { localStorage.setItem(LIVE_BOARDS_KEY, JSON.stringify({ ...readLiveBoards(), [roomId]: boardId })); } catch { /* storage blocked */ }
+}
+
+// Rooms this browser started. Someone who opens their own link again isn't a late guest.
+function readStartedRooms() {
+  try { return JSON.parse(localStorage.getItem(STARTED_ROOMS_KEY)) || []; } catch { return []; }
+}
+
+function rememberStartedRoom(roomId) {
+  try { localStorage.setItem(STARTED_ROOMS_KEY, JSON.stringify([...readStartedRooms(), roomId].slice(-50))); } catch { /* storage blocked */ }
 }
 
 function readTheme() {
@@ -204,6 +214,10 @@ export default function App() {
   const fileInput = useRef(null);
   const pdfInput = useRef(null);
   const editedThisSession = useRef(new Set());
+  // True while a guest sits alone on an empty board: the drawing lives in the other
+  // people's browsers, so there is nothing to show until one of them is back.
+  const aloneGuest = useRef(false);
+  const runningTimer = useRef(null); // board whose challenge clock was started on the Dojo page
   // Programmatic changes (loading a board, placing a challenge card, font refreshes) also
   // change the scene, so an edit only counts once the person has touched the page.
   const userInteracted = useRef(false);
@@ -283,9 +297,12 @@ export default function App() {
         clearDiagramFromUrl();
         return openBoard(id, { isNew: true });
       }
-      const challenge = readChallengeFromUrl();
-      if (challenge) {
+      const fromDojo = readChallengeFromUrl();
+      if (fromDojo) {
+        // Whether the clock was already running is about this visit, not the board.
+        const { running, ...challenge } = fromDojo;
         const id = await createBoard({ title: challengeTitle(challenge), challenge });
+        if (running) runningTimer.current = id;
         track("board_created", { board_source: "challenge" });
         clearChallengeFromUrl();
         return openBoard(id, { isNew: true });
@@ -559,17 +576,22 @@ export default function App() {
     collaborators.current = new Map();
     setRoomInUrl(room);
     rememberLiveBoard(room.roomId, boardId);
-    setLive({ room, boardId, link: roomLink(room), status: "connecting", peerCount: 0 });
+    setLive({ room, boardId, link: roomLink(room), status: "connecting", peerCount: 0, alone: false });
+    aloneGuest.current = false;
     const update = (patch) => setLive((l) => (l && l.room.roomId === room.roomId ? { ...l, ...patch } : l));
+    const guest = !readStartedRooms().includes(room.roomId);
     session.current = new LiveSession(room, {
       onStatus: (status) => update({ status }),
       onWelcome: (peers) => {
-        update({ peerCount: peers.length });
+        const alone = guest && !peers.length && !api?.getSceneElements().length;
+        aloneGuest.current = alone;
+        update({ peerCount: peers.length, alone });
         // After a dropped connection, share whatever was drawn while offline.
         if (peers.length) scheduleSend();
       },
       onPeerJoined: () => {
-        update({ peerCount: session.current.peers.size });
+        aloneGuest.current = false;
+        update({ peerCount: session.current.peers.size, alone: false });
         answerNewcomer();
       },
       onPeerLeft: (id) => {
@@ -578,11 +600,12 @@ export default function App() {
       },
       onMessage: applyRemote,
     });
-  }, [scheduleSend, answerNewcomer, cancelAnswer, applyRemote, removeCollaborator]);
+  }, [api, scheduleSend, answerNewcomer, cancelAnswer, applyRemote, removeCollaborator]);
 
   const stopSession = useCallback(() => {
     session.current?.close();
     session.current = null;
+    aloneGuest.current = false;
     clearTimeout(sendTimer.current);
     sendTimer.current = null;
     cancelAnswer();
@@ -649,7 +672,9 @@ export default function App() {
   const onStartLive = useCallback(() => {
     if (!current) return;
     track("live_session_started");
-    startSession(newRoom(), current.id);
+    const room = newRoom();
+    rememberStartedRoom(room.roomId);
+    startSession(room, current.id);
   }, [current, startSession]);
 
   // A diagram from a link is drawn once the board is up, for the same font reason as the
@@ -743,6 +768,10 @@ export default function App() {
     const version = getSceneVersion(elements);
     if (baselineVersion.current === null) baselineVersion.current = version;
     const changed = version !== baselineVersion.current;
+    if (changed && aloneGuest.current) {
+      aloneGuest.current = false;
+      setLive((l) => (l ? { ...l, alone: false } : l));
+    }
     if (changed && userInteracted.current && !editedThisSession.current.has(boardId)) {
       editedThisSession.current.add(boardId);
       track("board_edited");
@@ -1047,7 +1076,13 @@ export default function App() {
               <WelcomeScreen.Center.MenuItemLink href="../dojo/" icon={<DiceIcon />}>
                 {t("getChallenge")}
               </WelcomeScreen.Center.MenuItemLink>
-              <WelcomeScreen.Center.MenuItem onSelect={importBoard} icon={<UploadIcon />}>
+              <WelcomeScreen.Center.MenuItem
+                onSelect={() => {
+                  showBoards();
+                  track("welcome_boards");
+                }}
+                icon={<FolderIcon />}
+              >
                 {t("openSaved")}
               </WelcomeScreen.Center.MenuItem>
               <WelcomeScreen.Center.MenuItemHelp />
@@ -1059,13 +1094,26 @@ export default function App() {
         </WelcomeScreen>
       </Excalidraw>
 
+      {live?.alone && live.status === "connected" && (
+        <p className="wd-alone" role="status">
+          <PeopleIcon />
+          <span>{t("liveAlone")}</span>
+        </p>
+      )}
+
       <a className="wd-brand" href="../" title={t("home")}>
         <img src="../images/logo.svg" alt="" />
         <span>Whiteboard Dojo</span>
       </a>
 
       {challenge && !challenge.hidden && (
-        <ChallengeTimer key={current.id} challenge={challenge} onClose={() => setChallengeHidden(true)} />
+        <ChallengeTimer
+          key={current.id}
+          challenge={challenge}
+          autoStart={runningTimer.current === current.id}
+          onAutoStart={() => { runningTimer.current = null; }}
+          onClose={() => setChallengeHidden(true)}
+        />
       )}
 
       {boardsOpen && (

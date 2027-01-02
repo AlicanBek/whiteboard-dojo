@@ -99,6 +99,7 @@
   "statusClosed": "Desconectado",
   "statusFull": "Esta sesión está llena. Pueden participar hasta 30 personas.",
   "statusWaiting": "Conectado. Esperando a que entren otras personas.",
+  "liveAlone": "Ahora mismo no hay nadie más aquí. Pide a quien te envió el enlace que vuelva a abrir la pizarra.",
   "statusPeople": "Conectado. Hay {count} personas aquí.",
   "templatesIntro": "Cada plantilla se abre como una pizarra nueva. Puedes mover, renombrar o borrar cualquier forma o flecha.",
   "challenge": "Reto",

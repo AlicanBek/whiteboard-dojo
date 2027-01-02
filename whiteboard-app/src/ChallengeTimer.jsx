@@ -10,10 +10,17 @@ function formatTime(seconds) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-export default function ChallengeTimer({ challenge, onClose }) {
+export default function ChallengeTimer({ challenge, autoStart, onAutoStart, onClose }) {
   const [total, setTotal] = useState(challenge.timer);
   const [left, setLeft] = useState(challenge.timer);
-  const [running, setRunning] = useState(false);
+  // A clock started on the Dojo page keeps going here, once; reopening the board later doesn't restart it.
+  const [running, setRunning] = useState(Boolean(autoStart));
+
+  useEffect(() => {
+    if (!autoStart) return;
+    track("challenge_timer_started", { minutes: Math.round(challenge.timer / 60), carried_over: true });
+    onAutoStart?.();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!running) return;

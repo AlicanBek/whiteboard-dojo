@@ -99,6 +99,7 @@
   "statusClosed": "Verbindung getrennt",
   "statusFull": "Diese Sitzung ist voll. Bis zu 30 Personen können teilnehmen.",
   "statusWaiting": "Verbunden. Warte auf andere.",
+  "liveAlone": "Gerade ist sonst niemand hier. Bitte die Person, die dir den Link geschickt hat, das Board noch einmal zu öffnen.",
   "statusPeople": "Verbunden. {count} Personen sind hier.",
   "templatesIntro": "Jede Vorlage öffnet sich als neues Board. Alle Formen und Pfeile lassen sich verschieben, umbenennen oder löschen.",
   "challenge": "Challenge",

@@ -914,3 +914,33 @@ html, body, #root, .wd-app {
   .wd-piece-add { transition: none; }
   .wd-piece-add:active { transform: none; }
 }
+
+/* Shown to a guest who opened a live link while nobody else is in the room. */
+.wd-alone {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 120px));
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--wd-border);
+  border-radius: 12px;
+  background: var(--wd-surface);
+  color: var(--wd-text);
+  box-shadow: var(--wd-shadow);
+  font-family: var(--wd-font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.wd-alone svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--wd-brand); }
+@media (max-width: 730px) {
+  .wd-alone { top: 72px; font-size: 13px; }
+}
